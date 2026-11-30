@@ -302,7 +302,7 @@ a.btn{text-decoration:none}
 }
 .test.site{background:transparent;border-bottom:0;justify-content:space-between}.test.site [hidden]{display:none!important}.test.site .back{text-decoration:none}
 </style>
-</head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="98393321-1926-44ba-abeb-f6cce88f39ac" data-domains="www.jifstudio.pt,jifstudio.pt"></script></head>
 <body class="intro-on intro-v">
 <script>try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.body.classList.remove('intro-on','intro-v')}catch(e){}</script>
 <div class="bgp" id="bgp" aria-hidden="true"></div>
@@ -553,7 +553,7 @@ function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('on');c
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('.drawer');if(!b||busy)return;const d=+b.dataset.day;
   if(d>today){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(t().locked(d));return}
-  const first=!opened.has(d);busy=true;
+  const first=!opened.has(d);busy=true;ev('gaveta',{dia:d,tipo:G[d]&&G[d].type,primeira:first});
   /* primeira vez: puxa-se a fita, a gaveta sai, a fita solta-se e a gaveta dá a volta */
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,P=first&&!still?330:0;
   if(P){b.classList.add('pull');setTimeout(()=>b.classList.add('out'),P);setTimeout(()=>b.classList.remove('pull'),P+470)}else b.classList.add('out');
@@ -578,7 +578,7 @@ function showGoodie(d){
     <button class="btn" id="vidDl" type="button">${t().dlVid}</button><p class="note" id="vidNote"></p>`;
   else if(g.type==='stl'&&c.mw){const m=MW[c.mw];body=`<p>${c.d}</p><img class="mw-prev" src="${m.img}" alt="${m.name}">
     <p class="note mw-cred">${m.name?t().mwBy(m.name,m.by):t().mwNoBy}</p>
-    ${m.url?`<a class="btn" href="${m.url}" target="_blank" rel="noopener">${t().mwGo}</a>`:`<button class="btn" disabled>${t().mwNo}</button>`}`}
+    ${m.url?`<a class="btn" href="${m.url}" target="_blank" rel="noopener" data-umami-event="makerworld" data-umami-event-modelo="${c.mw}">${t().mwGo}</a>`:`<button class="btn" disabled>${t().mwNo}</button>`}`}
   else if(g.type==='stl')body=`<p>${c.d}</p><canvas class="orn-prev" id="ornPrev" role="img" aria-label="${c.t}"></canvas><p class="note hint3d" id="ornHint">${t().drag3d}</p>
     <button class="btn" id="stlDl" type="button">${t().dlStl}</button><p class="note" id="stlNote"></p>`;
   else if(g.type==='tag'&&TAGF[d])body=`<p>${c.d}</p><img class="rec-prev" src="etiquetas-${TAGF[d]}-${lang}.jpg" alt="${c.t}">
@@ -726,15 +726,17 @@ async function buildPack(onStep){
 async function savePack(){
   const note=$('packNote'),b=$('packDl');b.disabled=true;
   try{const blob=await buildPack(x=>note.textContent=t().packStep(x));
-    if(!downloads)throw 0;await downloads.save({filename:`jif-advento-2026-${lang}.zip`,data:blob});note.textContent=t().packOk}
+    if(!downloads)throw 0;await downloads.save({filename:`jif-advento-2026-${lang}.zip`,data:blob});note.textContent=t().packOk;ev('pack',{lingua:lang})}
   catch(e){note.textContent=t().packKo}
   b.disabled=false;
 }
+/* estatísticas (Umami, sem cookies): só conta se o script tiver carregado */
+function ev(n,p){try{if(window.umami)umami.track(n,p)}catch(e){}}
 /* descarregar um ficheiro do próprio calendário */
 async function saveFile(src,filename,btnId,noteId,ok,ko){
   const note=$(noteId),b=$(btnId);b.disabled=true;
   try{const blob=typeof src==='string'?await (await fetch(src)).blob():src();
-    if(!downloads)throw 0;await downloads.save({filename,data:blob});note.textContent=ok}
+    if(!downloads)throw 0;await downloads.save({filename,data:blob});note.textContent=ok;ev('download',{ficheiro:filename,lingua:lang})}
   catch(e){note.textContent=ko}
   b.disabled=false;
 }
@@ -764,7 +766,7 @@ function drawCard(name,line,seed){
 async function saveCard(name,line,d){
   const note=$('cardNote');
   try{const blob=await new Promise(r=>drawCard(name,line,d).toBlob(r,'image/png'));
-    if(!downloads)throw 0;await downloads.save({filename:`postal-jif-natal-${d}.png`,data:blob});note.textContent=t().saved}
+    if(!downloads)throw 0;await downloads.save({filename:`postal-jif-natal-${d}.png`,data:blob});note.textContent=t().saved;ev('postal-nome',{dia:d})}
   catch(e){note.textContent=t().hold}
 }
 downloads={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
