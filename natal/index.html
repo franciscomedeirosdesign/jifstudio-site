@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advento JIF — um presente por dia até 24 de dezembro</title>
+<meta name="description" content="O calendário de advento da JIF studio: de 1 a 24 de dezembro abre uma gaveta por dia e leva um presente. Postais, receitas, etiquetas, vídeos e mais.">
+<link rel="icon" href="/media/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/media/favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/media/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0807"><meta name="robots" content="index,follow"><link rel="canonical" href="https://www.jifstudio.pt/natal/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="JIF studio"><meta property="og:title" content="Advento JIF — damos a volta ao teu Natal"><meta property="og:description" content="De 1 a 24 de dezembro, uma gaveta por dia com um presente da JIF studio."><meta property="og:url" content="https://www.jifstudio.pt/natal/"><meta property="og:image" content="https://www.jifstudio.pt/natal/fachada-on.jpg">
+<link rel="preload" as="image" href="fachada-off.jpg"><link rel="preload" as="image" href="fachada-on.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400&family=Inter+Tight:wght@500;600;700;800&family=Old+Standard+TT:ital@1&display=swap" rel="stylesheet">
+<style>
+@property --lv{syntax:'<percentage>';inherits:true;initial-value:0%}
+/* Layout: palco escuro com bokeh; a casa JIF ao centro abre como biombo e revela gavetas cromadas. */
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0B; --surface:#161616; --ink:#FFFFFF; --muted:#B9B9BD;
+  --magenta:#FC3888; --magenta-deep:#D6106A;
+  --chrome-1:#F6F7F9; --chrome-2:#C6C9D0; --chrome-3:#8C9099; --on-chrome:#161616;
+  --line:rgba(255,255,255,.16);
+  --font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"IBM Plex Serif",Georgia,serif;
+  --font-accent:"Old Standard TT",Didot,"Bodoni 72",Georgia,serif;
+  --gutter:max(16px,3vw);
+  --ease:cubic-bezier(.6,.05,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--font-serif);overflow-x:clip;min-height:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+.acc{font:italic 400 1.06em/.8 var(--font-accent);letter-spacing:-.02em;color:var(--magenta)}
+
+/* fundo */
+/* cenário fixo: o mesmo plano de fundo do clip da introdução (abeto e luzes desfocadas) */
+html{background:#0a0807}
+.bgp{position:fixed;inset:0;background:url(fundo.jpg) center/cover no-repeat;pointer-events:none;transform-origin:0 0}
+.bgp.al{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 8%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 8%,#000 86%,transparent);mask-composite:intersect}
+.veil{position:fixed;inset:0;pointer-events:none;transition:opacity 1.2s ease-in-out;background:radial-gradient(120% 90% at 50% 45%,rgba(10,10,11,.30),rgba(10,10,11,.58))}
+
+/* introdução, parte 1 (vídeo em formato de cinema): o vídeo real a cores, barras de cinema, logo cromado */
+.veil,main,.test{transition:opacity 1.3s ease-in-out}
+body.intro-v .veil,body.intro-v main,body.intro-v .test{opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity 1.3s ease-in-out}
+#intro.out{opacity:0;pointer-events:none}
+#intro .curtain{position:absolute;inset:0;background:#000;transition:opacity 1s}
+#intro.s1 .curtain{opacity:0}
+#intro .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 38%,rgba(0,0,0,.78))}
+#intro .bar{position:absolute;left:0;right:0;height:11vh;background:#000;transition:transform 1.2s var(--ease)}
+#intro .bar.t{top:0}#intro .bar.b{bottom:0}
+#intro.out .bar.t{transform:translateY(-100%)}#intro.out .bar.b{transform:translateY(100%)}
+.icenter{position:relative;display:grid;justify-items:center;gap:26px}
+.ilogo{position:relative;width:min(56vw,340px);opacity:0;filter:blur(14px);transform:scale(1.08);transition:opacity .9s,filter 1s,transform 2.6s ease-out}
+#intro.s2 .ilogo{opacity:1;filter:blur(0);transform:scale(1)}
+.ilogo img{display:block;width:100%;filter:drop-shadow(0 14px 30px rgba(0,0,0,.6))}
+.shine{position:absolute;inset:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/260% 100% no-repeat}
+#intro.s2 .shine{animation:sweep 1.1s .5s ease-in-out both}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-30% 0}}
+.itxt{font:400 clamp(13px,1.6vw,17px)/1 var(--font-serif);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+#intro.s3 .itxt{opacity:1;transform:none}
+#intro .skip{position:absolute;right:20px;bottom:calc(11vh + 16px);background:rgba(0,0,0,.35);color:#fff}
+
+/* clip filmado da introdução: entra a focar, com as margens esbatidas sobre o vídeo de fundo */
+#clipw{position:fixed;inset:0;z-index:49;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease-in-out}
+#clipw.on{opacity:1}
+#clipw.bye{opacity:0;transition:opacity 1.3s ease-in-out}
+#clipw.bye.quick{transition-duration:.5s}
+#clipw video{position:absolute;display:block;max-width:none;object-fit:fill;filter:blur(16px) brightness(.7);transition:filter 1.5s cubic-bezier(.3,0,.2,1);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(transparent,#000 5%,#000 84%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(transparent,#000 5%,#000 84%,transparent);mask-composite:intersect}
+#clipw.on video{filter:none}
+/* passagem: a caixa real aparece por cima do último frame do clip */
+body.handoff main{position:relative;z-index:50}
+body.handoff .stage{animation:handin .55s ease-in-out both}
+@keyframes handin{from{opacity:0}to{opacity:1}}
+/* luz dentro da caixa: escura com as abas fechadas, abre com elas; as abas escurecem um pouco ao rodar */
+.grid::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 40%,rgba(10,6,3,.55),rgba(10,6,3,.9));opacity:1;transform:translateZ(1px);transition:opacity 1.5s .25s ease-out}
+.house.open .grid::after{opacity:0}
+.dfront .ill{transition:filter 1.2s var(--ease)}
+.house.open .dfront .ill{filter:brightness(.72)}
+/* introdução, parte 2: a caixa vista de cima, com o logo no tampo; a câmara desce para a frente e as abas abrem */
+.test,header,.legend,footer,.cta{transition:opacity .7s}
+body.intro-on .test,body.intro-on header,body.intro-on .legend,body.intro-on footer,body.intro-on .cta{opacity:0;pointer-events:none}
+.stage.cam{perspective:1500px;perspective-origin:50% 30%}
+.box3d.cam{transform-style:preserve-3d;transform-origin:50% 0}
+.lid{display:none;position:absolute;left:0;bottom:100%;width:100%;height:var(--lz,250px);transform-origin:bottom;transform:rotateX(90deg);place-items:center;background-color:var(--card);background-image:var(--grain),linear-gradient(0deg,rgba(255,255,255,.55),rgba(0,0,0,.12));box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.box3d.cam .lid{display:grid}
+.lid .lg{transition:opacity .45s ease-in-out}
+.lid.nologo .lg{opacity:0}
+.lid .lg{position:relative;width:46%}
+.lid img{display:block;width:100%;filter:drop-shadow(0 6px 9px rgba(0,0,0,.42))}
+.lid .shine{position:absolute;inset:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/260% 100% no-repeat}
+.lid.go .shine{animation:sweep 1.2s .5s ease-in-out both}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-30% 0}}
+#iblack{position:fixed;inset:0;z-index:50;background:#000;opacity:0;pointer-events:none;transition:opacity .7s}
+#iblack.on{opacity:1}
+#iskip{position:fixed;z-index:55;right:20px;bottom:20px;background:rgba(0,0,0,.4);color:#fff}
+
+/* barra de teste */
+.test{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px var(--gutter);background:var(--surface);border-bottom:1px solid var(--line);font:500 13px/1.2 var(--font-display)}
+.test b{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
+.test label{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0}
+.test input[type=range]{flex:1;min-width:90px;accent-color:var(--magenta)}
+.test output{min-width:9.5em;font-variant-numeric:tabular-nums}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font:600 13px/1 var(--font-display)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--on-chrome);border-color:var(--ink)}
+.lang{display:flex;gap:4px;margin-left:auto}
+
+/* cabeçalho */
+main{position:relative;z-index:1;padding:clamp(28px,5vw,56px) var(--gutter) 56px;display:grid;gap:clamp(24px,4vw,40px);justify-items:center}
+header{text-shadow:0 2px 18px rgba(0,0,0,.8);display:grid;gap:14px;justify-items:center;text-align:center;max-width:44rem}
+.eyebrow{font:600 13px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta)}
+h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.lead{color:var(--muted);max-width:34rem;text-wrap:balance}
+.status{font:500 14px/1.3 var(--font-display);color:var(--ink)}
+
+/* casa: caixa de cartão mate Névoa, gavetas com volume, foil prateado */
+.stage{width:100%;display:grid;justify-items:center;gap:0}
+/* em repouso a caixa vê-se de frente, sem tampo, com sombra de contacto no chão; o tampo com o logo só existe na introdução */
+.box3d{--card:#F3EAD7;--d:56px;--foil:linear-gradient(115deg,#555B64,#A9AEB6 38%,#626871 58%,#959BA4 82%,#525861);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --dy:22px;position:relative;width:min(100%,620px);aspect-ratio:6/5}
+.bx{position:absolute}
+.bx.r,.bx.l{display:none}
+.bx.b{left:-4%;right:-4%;top:100%;height:30px;background:radial-gradient(50% 100% at 50% 0,rgba(0,0,0,.8),transparent 72%);filter:blur(5px)}
+.house{position:absolute;inset:0;z-index:1;perspective:1300px;perspective-origin:50% 40%}
+.box{position:absolute;inset:0;background:#120F0D;border:8px solid #E9D9BF;border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 26px #000}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(10,1fr);gap:2px;padding:11px;z-index:0;--bw:clamp(4px,1.25vw,8px);perspective:1300px;perspective-origin:50% 40%;transform-style:preserve-3d}
+.plaque{display:grid;place-items:center;border-radius:1.5px;background-color:#161616;border:0 solid transparent;border-image:url(placa.jpg) 52 fill / var(--bw) stretch}
+.plaque img{width:auto;max-width:64%;max-height:78%}
+
+.drawer{position:relative;cursor:pointer;transform-style:preserve-3d;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50% calc(var(--d) / -2);transition:transform .75s var(--ease)}
+.face{position:absolute;inset:0;border-radius:1.5px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+/* frente da gaveta: fotografia de cartão real (Higgsfield) em 9 fatias, para servir qualquer proporção */
+.front{background-color:#E9D8C0;border:0 solid transparent;border-image:url(gaveta.jpg) 52 fill / var(--bw) stretch;filter:brightness(var(--b,1));align-content:start}
+.front::before{content:"";position:absolute;top:42%;left:50%;width:22px;height:2px;transform:translateX(-50%);background:rgba(0,0,0,.4);border-radius:1px;box-shadow:0 1px 0 rgba(255,255,255,.9)}
+.ribbon{position:absolute;top:calc(42% - 1px);left:50%;width:clamp(12px,1.5vw,17px);aspect-ratio:200/149;transform:translateX(-50%);background:url(fita-p.png) center/100% 100% no-repeat;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4))}
+.today .ribbon{background-image:url(fita-m.png)}
+/* puxar a fita: a fita estica e levanta (a sombra cresce), a gaveta cede um pouco, sai atrás dela e a fita volta a cair com um balanço */
+.ribbon{transform-origin:50% 0;transition:transform .34s cubic-bezier(.3,0,.2,1),filter .34s ease}
+.front::before{transition:height .3s,background-color .3s}
+.drawer:not(.locked):not(.flipped):not(.pull):not(.out):hover .ribbon{transform:translateX(-50%) scale(1.06,1.22)}
+.drawer.pull .ribbon{transform:translateX(-50%) scale(1.22,2.15) rotate(-2.5deg);filter:drop-shadow(2px 8px 5px rgba(0,0,0,.5)) brightness(1.12)}
+.drawer.pull .front::before{height:3px;background-color:rgba(0,0,0,.6)}
+.drawer.pull .flip,.drawer.pull:hover .flip{transform:translateZ(9px);transition:transform .34s cubic-bezier(.3,0,.2,1)}
+.drawer.pull.out .flip,.drawer.pull.out:hover .flip{transform:translateZ(96px);transition:transform .62s cubic-bezier(.22,1.22,.42,1)}
+.drawer.out:not(.pull) .ribbon{animation:fitasolta .75s cubic-bezier(.3,0,.3,1) both}
+@keyframes fitasolta{0%{transform:translateX(-50%) scale(1.22,2.15) rotate(-2.5deg)}35%{transform:translateX(-50%) scale(1,.88) rotate(5deg)}62%{transform:translateX(-50%) scale(1,1.08) rotate(-3deg)}82%{transform:translateX(-50%) scale(1,.98) rotate(1.2deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}
+.locked .ribbon{display:none}
+.num{position:absolute;right:9%;bottom:8%;font:italic 400 clamp(15px,2.4vw,27px)/1 var(--font-accent);letter-spacing:-.03em;padding:0 .12em;color:var(--on-chrome)}
+.locked .num{opacity:.38}
+.big .num{font-size:clamp(26px,4.4vw,50px);color:var(--magenta)}
+.side{position:absolute;background-image:url(papel.jpg);background-size:100% 100%;background-blend-mode:multiply}
+.s-l{left:0;top:0;bottom:0;width:var(--d);transform-origin:left;transform:rotateY(90deg);background-color:#D9CFBA}
+.s-r{right:0;top:0;bottom:0;width:var(--d);transform-origin:right;transform:rotateY(-90deg);background-color:#D9CFBA}
+.s-t{top:0;left:0;right:0;height:var(--d);transform-origin:top;transform:rotateX(-90deg);background-color:#EDE4D0}
+.s-b{bottom:0;left:0;right:0;height:var(--d);transform-origin:bottom;transform:rotateX(90deg);background-color:#C2B8A2}
+.back{transform:translateZ(calc(var(--d) * -1)) rotateY(180deg);background:var(--surface);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);align-content:center;padding:2px;container-type:size}
+.bk{display:grid;justify-items:center;align-items:center;gap:clamp(2px,5cqh,6px)}
+/* gavetas rasas: ícone e nome lado a lado; gavetas muito estreitas: sem o número do dia */
+@container (max-height:40px) and (min-width:70px){.bk{grid-auto-flow:column;gap:5px}}
+@container (max-height:44px){.back i{display:none}}
+@container (max-width:44px){.back i{display:none}}
+.back svg{width:auto;height:clamp(9px,34cqh,38px);stroke:#EFE2CB;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.bk span{font:600 clamp(5.5px,min(11.5cqw,36cqh),11px)/1.1 var(--font-display);letter-spacing:.07em;white-space:nowrap;text-transform:uppercase;text-align:center;color:#EFE2CB}
+.back i{position:absolute;top:clamp(2px,5cqh,5px);left:clamp(3px,7cqw,7px);font:italic 400 clamp(9px,16cqh,13px)/1 var(--font-accent);color:var(--magenta)}
+
+
+.drawer.today::after{content:"";position:absolute;inset:-3px;border:2px solid var(--magenta);border-radius:4px;animation:pulse 1.8s ease-in-out infinite;pointer-events:none}
+.drawer.flipped::after{display:none}
+.drawer:not(.locked):hover .flip{transform:translateZ(12px)}
+.drawer.flipped .flip{transform:rotateY(180deg)}
+.drawer.flipped:hover .flip{transform:translateZ(12px) rotateY(180deg)}
+.drawer.out .flip,.drawer.out:hover .flip{transform:translateZ(96px)}
+.drawer.out.flipped .flip,.drawer.out.flipped:hover .flip{transform:translateZ(96px) rotateY(180deg)}
+.drawer.shake{animation:shake .4s}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+
+/* portas: cartão liso, logo cromado, friso em foil */
+.door{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.2s var(--ease);cursor:pointer;z-index:6}
+.door.l{left:0;transform-origin:left center}
+.door.r{right:0;transform-origin:right center}
+.house.open .door.l{transform:rotateY(-112deg)}
+.house.open .door.r{transform:rotateY(112deg)}
+.house.open .door{pointer-events:none}
+/* com a caixa aberta, as gavetas que saem passam à frente das abas (só depois de as abas acabarem de abrir) */
+.house.open .grid{z-index:7;transition:z-index 0s 1.8s}
+.house.open .door.r{transition-delay:.5s}
+.house:not(.open) .door.l{transition-delay:.5s}
+.dface{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;background-color:var(--card);background-image:var(--grain),linear-gradient(180deg,rgba(255,255,255,.6),rgba(0,0,0,.07));box-shadow:inset 0 0 0 1px rgba(0,0,0,.09)}
+.dfront::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--sd),rgba(0,0,0,.2),transparent 5%)}
+.door.l .dfront{--sd:270deg}.door.r .dfront{--sd:90deg}
+.foil{position:absolute;inset:6% 0 6% 6%;border:1px solid;border-image:var(--foil) 1;border-right:0}
+.door.r .foil{inset:6% 6% 6% 0;border-right:1px solid;border-left:0}
+.foil::before,.foil::after{content:"";position:absolute;left:0;right:0;top:10px;height:7px;border-block:1px solid #8E949D;background:repeating-linear-gradient(90deg,#9AA0A9 0 3px,transparent 3px 8px)}
+.foil::after{top:auto;bottom:10px}
+.foil-txt{position:absolute;bottom:12%;font:600 clamp(8px,1.15vw,12px)/1 var(--font-display);letter-spacing:.24em;text-transform:uppercase;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.door.l .foil-txt{left:11%}.door.r .foil-txt{right:11%}
+.ill,.ill svg{position:absolute;inset:0;width:100%;height:100%}
+/* fachada fotográfica (Higgsfield): apagada por baixo, acesa por cima revelada de baixo para cima */
+.ill{--lv:0%;transition:--lv 2.1s cubic-bezier(.45,0,.25,1)}
+.house.lit .ill{--lv:116%}
+.ill .fot{position:absolute;inset:0;background-size:200% 100%;background-repeat:no-repeat}
+.door.l .ill .fot{background-position:0 0}.door.r .ill .fot{background-position:100% 0}
+.fot.off{background-image:url(fachada-off.jpg)}
+.fot.on{background-image:url(fachada-on.jpg);-webkit-mask-image:linear-gradient(to top,#000 calc(var(--lv) - 16%),transparent var(--lv));mask-image:linear-gradient(to top,#000 calc(var(--lv) - 16%),transparent var(--lv))}
+.ill svg *{vector-effect:non-scaling-stroke}
+.ill g{stroke:#A39A86;stroke-width:.8;fill:none}
+.ill .roof{fill:#161616;stroke:#161616}
+.ill .trim{fill:#FAF4E6}
+.ill .pil{fill:#EBE0C9}
+.ill .frame{fill:#FFFDF6}
+.ill .glass{fill:#B4BAC3;transition:fill .7s,filter .7s}
+.ill .glass.on{fill:#FFE6A8;filter:drop-shadow(0 0 5px rgba(255,214,130,.9))}
+.ill .bar{stroke:#FFFDF6;stroke-width:1.6}
+.ill .door{fill:#FC3888;stroke:#B80C5A}
+.ill .dp{fill:#E11C72;stroke:#B80C5A}
+.ill .dl{stroke:#B80C5A}
+.ill .wr,.ill .wr2,.ill .wr3{vector-effect:none;fill:none}
+.ill .wr{stroke:#2E5A43;stroke-width:6.5}
+.ill .wr2{stroke:#234636;stroke-width:1.6;stroke-dasharray:1.6 2.2}
+.ill .wr3{stroke:#4F8E6B;stroke-width:1.6;stroke-dasharray:1.4 2.6}
+.ill .berry{fill:#FFFDF6;stroke:none}
+.ill .wb .bow{fill:#FFFDF6;stroke:#B80C5A}
+.ill .wb .bowl{stroke:#FFFDF6}
+.ill .knob{fill:#F4F4F4;stroke:#B80C5A}
+.ill .bow{fill:#FC3888;stroke:#C40D60;stroke-width:.6}
+.ill .bowl{stroke:#D6106A;stroke-width:1.4}
+.ill .f{stroke-width:.5}
+.ill .nb{stroke:none}
+.ill text{font:400 13px var(--font-serif);letter-spacing:.26em;fill:#5C5546;stroke:none;text-anchor:middle}
+.sign{position:absolute;top:50%;width:60%;transform:translateY(-55%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
+.door.l .sign{left:70%}
+.door.r .sign{left:-30%}
+.tab{position:absolute;left:-10px;top:80%;width:22px;height:14px;transform:translateY(-50%) translateZ(1px);background:repeating-linear-gradient(90deg,#D6106A 0 1px,#FC3888 1px 2px);border-radius:1px;box-shadow:0 2px 4px rgba(0,0,0,.35);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dback{transform:rotateY(180deg);background-color:#E9D8C0;background-image:url(papel.jpg);background-size:100% 100%;color:var(--on-chrome);display:grid;place-items:center;padding:8%}
+.dback p{font:800 clamp(18px,3vw,38px)/.95 var(--font-display);letter-spacing:-.03em;text-align:center}
+.wlogo{width:58%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.dback .acc{color:var(--magenta-deep)}
+.floor{width:min(120%,1100px);height:110px;margin-top:-2px;background:radial-gradient(50% 100% at 50% 0,rgba(255,255,255,.16),transparent 72%);pointer-events:none}
+.cta{margin-top:-70px;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:999px;background:var(--ink);color:var(--on-chrome);font:italic 400 21px/1 var(--font-accent)}
+
+/* legenda + assinatura */
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;max-width:46rem;list-style:none;padding:0}
+.legend li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 13px/1 var(--font-display)}
+.legend b{font:italic 400 16px/1 var(--font-accent);color:var(--magenta)}
+footer{display:grid;gap:8px;justify-items:center;text-align:center;padding-top:16px}
+footer .bf{font:800 clamp(28px,5vw,44px)/1 var(--font-display);letter-spacing:-.03em}
+footer p{color:var(--muted)}
+footer small{font:600 13px/1 var(--font-display);letter-spacing:.14em;color:var(--magenta)}
+
+/* diálogo do goodie */
+dialog{border:1px solid rgba(255,255,255,.28);border-radius:18px;background:var(--surface);color:var(--ink);padding:0;width:min(92vw,460px);max-height:92dvh;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.sheet{display:grid;gap:14px;padding:24px}
+.sheet h2{font:800 30px/1.02 var(--font-display);letter-spacing:-.03em;text-wrap:balance;padding-right:36px}
+.sheet p{color:var(--muted)}
+.sheet h3{font:600 13px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-top:4px}
+.sheet .rec{display:grid;gap:6px;padding-left:1.25em;color:var(--ink);font-size:15.5px;line-height:1.4}
+.sheet ol.rec li::marker{font:italic 400 1em var(--font-accent);color:var(--magenta)}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font:500 18px/1 var(--font-display)}
+.ph{display:grid;place-items:center;gap:8px;aspect-ratio:16/9;border:1px dashed var(--chrome-3);border-radius:12px;color:var(--muted);font:500 13px/1.3 var(--font-display);text-align:center;padding:12px}
+.ph svg{width:44px;stroke:var(--chrome-1);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.field{display:grid;gap:6px;font:600 13px/1 var(--font-display)}
+.field input{height:48px;border-radius:12px;border:1px solid var(--line);background:#0E0E0F;padding:0 14px;font:400 17px var(--font-serif)}
+.card-prev{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
+.hint3d{text-align:center;margin-top:-6px}
+.mw-prev{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line)}
+.mw-cred{margin-top:-4px}
+a.btn{text-decoration:none}
+.orn-prev{width:min(100%,280px);height:auto;border-radius:12px;display:block;margin:0 auto;border:1px solid var(--line)}
+.rec-prev{width:min(100%,300px);aspect-ratio:210/297;display:block;margin:0 auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.rec-txt summary{cursor:pointer;font:500 13px/1 var(--font-display);color:var(--muted);padding:6px 0}
+.pack{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.pack h3{margin:0}
+.vid-prev{width:min(100%,230px);aspect-ratio:9/16;border-radius:12px;display:block;margin:0 auto;border:1px solid var(--line);background:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:var(--on-chrome);font:italic 400 20px/1 var(--font-accent)}
+.btn[disabled]{background:#2A2A2C;color:var(--muted);cursor:not-allowed}
+.note{font:500 13px/1.35 var(--font-display);color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--on-chrome);font:600 14px/1.2 var(--font-display);padding:12px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:20;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:700px){
+  .box3d{--lz:160px;width:min(100%,400px);--d:36px}
+  .grid{gap:2px;padding:10px}
+  .num{font-size:clamp(13px,4.4vw,19px)}
+  .front::before{width:15px}.ribbon{width:9px;height:10px}
+  .big .num{font-size:clamp(22px,8vw,34px)}
+  .sign{width:88%}.door.l .sign{left:56%}.door.r .sign{left:-44%}
+  .lang{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .door,.flip,.ribbon{transition-duration:.01s;transition-delay:0s!important}.ribbon{animation:none!important}
+  .drawer.today::after{animation:none}
+}
+.test.site{background:transparent;border-bottom:0;justify-content:space-between}.test.site [hidden]{display:none!important}.test.site .back{text-decoration:none}
+</style>
+</head>
+<body class="intro-on intro-v">
+<script>try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.body.classList.remove('intro-on','intro-v')}catch(e){}</script>
+<div class="bgp" id="bgp" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="test site">
+  <a class="chip back" href="/" data-i18n="back">← jifstudio.pt</a>
+  <b data-i18n="proto" hidden>Protótipo</b>
+  <label for="sim" hidden><span data-i18n="simLabel">Simular o dia</span>
+    <input type="range" id="sim" min="0" max="24" step="1">
+    <output id="simOut" for="sim"></output>
+  </label>
+  <button class="chip" id="reset" type="button" data-i18n="reset" hidden>Repor aberturas</button>
+  <button class="chip" id="replay" type="button" data-i18n="replay" hidden>Rever intro</button>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button class="chip" type="button" data-lang="pt" aria-pressed="true">PT</button>
+    <button class="chip" type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<main>
+  <header>
+    <h1 id="h1"></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <p class="status" id="status" role="status"></p>
+  </header>
+
+  <section class="stage" aria-label="Calendário">
+    <div class="box3d" id="box3d"><span class="bx b"></span><span class="bx l"></span><span class="bx r"></span><div class="lid" id="lid" aria-hidden="true"><div class="lg"><img src="logo.png" alt=""><span class="shine"></span></div></div>
+    <div class="house" id="house">
+      <div class="box"></div>
+      <div class="grid" id="grid" inert></div>
+      <div class="door l" id="doorL"><div class="dface dfront"><span class="ill"></span></div><div class="dface dback"><p id="wingL"></p></div></div>
+      <div class="door r" id="doorR"><div class="dface dfront"><span class="ill"></span></div><div class="dface dback"><p id="wingR"></p></div></div>
+    </div>
+    </div>
+    <div class="floor" aria-hidden="true"></div>
+    <button class="cta" id="toggle" type="button"></button>
+  </section>
+
+
+  <footer>
+    <p class="bf" id="bf"></p>
+    <p data-i18n="thanks"></p>
+    <small>@JIF.STUDIO</small>
+  </footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <button class="x" id="dlgX" type="button" aria-label="Fechar">✕</button>
+  <div class="sheet" id="sheet"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- textos ---------- */
+const T={
+ pt:{back:'← jifstudio.pt',proto:'Protótipo',simLabel:'Simular o dia',reset:'Repor aberturas',replay:'Rever intro',eyebrow:'Advento JIF · 1 a 24 de dezembro',
+  h1:'Um Natal às <span class="acc">voltas</span>.',lead:'Todos os dias uma gaveta dá a volta e deixa-te um presente. Os dias que já passaram continuam à tua espera.',
+  open:'Abrir',close:'Fechar',thanks:'Obrigado por darem a volta connosco.',bf:'Boas <span class="acc">festas</span>.',
+  foilL:'Advento 2026',foilR:'1 a 25 de dezembro',wingL:'Damos a <span class="acc">volta</span>',wingR:'ao teu <span class="acc">Natal</span>.',
+  before:'O calendário abre a 1 de dezembro.',status:(d,n)=>`Hoje é dia ${d} de dezembro. Abriste ${n} de ${d} gavetas.`,
+  simOut:d=>d?`${d} de dezembro`:'antes de 1 dez',locked:d=>`Esta gaveta abre a ${d} de dezembro.`,
+  day:'Dia',ing:'Ingredientes',prep:'Preparação',dl:'Descarregar',soon:'Descarregar (em breve)',protoNote:'Protótipo: o ficheiro deste dia ainda não existe.',
+  phNote:'Imagem do goodie, por produzir',name:'Para quem é o postal?',namePh:'Escreve um nome',dlCard:'Descarregar postal',
+  saved:'Postal guardado.',dlVid:'Descarregar vídeo',savedVid:'Vídeo guardado.',holdVid:'Não deu para descarregar aqui. Mantém o dedo sobre o vídeo para o guardar.',drag3d:'Arrasta para rodar o modelo.',dlRec:'Descarregar receita (PDF)',dlAud:'Descarregar mini-auditoria (PDF)',savedAud:'Mini-auditoria guardada.',dlTag:'Descarregar etiquetas (PDF)',savedTag:'Etiquetas guardadas.',dlPost:'Descarregar postal (PDF)',savedPost:'Postal guardado.',packT:'O calendário inteiro',packD:'Todos os presentes do advento num só ficheiro.',packL:['6 receitas de doces de Natal (PDF)','4 vídeos de Boas Festas','A mini-auditoria de marca (PDF)','6 postais em A5 (PDF)','3 folhas de etiquetas para prendas (PDF)','Os links dos modelos 3D no MakerWorld'],packBtn:'Descarregar o pack (ZIP)',packStep:x=>`A preparar o pack: ${x}…`,packOk:'Pack guardado.',packKo:'Não deu para descarregar o pack aqui.',recTxt:'Ler a receita aqui',savedRec:'Receita guardada.',holdRec:'Não deu para descarregar aqui.',mwGo:'Ver no MakerWorld',mwNo:'Link em falta (protótipo)',mwNoBy:'Modelo no MakerWorld. Fotografia do autor. Nome e autor por indicar.',mwBy:(n,a)=>`«${n}», de ${a}, no MakerWorld. Fotografia do autor.`,dlStl:'Descarregar 3MF',savedStl:'Ficheiro 3MF guardado.',holdStl:'Não deu para descarregar aqui.',hold:'Não deu para descarregar aqui. Mantém o dedo sobre o postal para o guardar.',
+  cardHello:['Boas','festas,'],aria:{locked:'bloqueado',avail:'por abrir',opened:'aberto'}},
+ en:{back:'← jifstudio.pt',proto:'Prototype',simLabel:'Simulate the day',reset:'Reset opened',replay:'Replay intro',eyebrow:'JIF Advent · 1 to 24 December',
+  h1:'A Christmas full of <span class="acc">turns</span>.',lead:'Every day a drawer turns around and leaves you a gift. The days you missed are still waiting for you.',
+  open:'Open',close:'Close',thanks:'Thank you for turning things around with us.',bf:'Happy <span class="acc">holidays</span>.',
+  foilL:'Advent 2026',foilR:'1 to 25 December',wingL:'We turn your',wingR:'<span class="acc">Christmas</span> around.',
+  before:'The calendar opens on 1 December.',status:(d,n)=>`Today is 12 December`.replace('12',d)+`. You opened ${n} of ${d} drawers.`,
+  simOut:d=>d?`${d} December`:'before 1 Dec',locked:d=>`This drawer opens on ${d} December.`,
+  day:'Day',ing:'Ingredients',prep:'Method',dl:'Download',soon:'Download (coming soon)',protoNote:'Prototype: this day\'s file does not exist yet.',
+  phNote:'Goodie image, to be produced',name:'Who is the card for?',namePh:'Type a name',dlCard:'Download card',
+  saved:'Card saved.',dlVid:'Download video',savedVid:'Video saved.',holdVid:'Could not download here. Press and hold the video to save it.',drag3d:'Drag to rotate the model.',dlRec:'Download recipe (PDF)',dlAud:'Download mini audit (PDF)',savedAud:'Mini audit saved.',dlTag:'Download tags (PDF)',savedTag:'Tags saved.',dlPost:'Download card (PDF)',savedPost:'Card saved.',packT:'The whole calendar',packD:'Every advent gift in a single file.',packL:['6 Christmas sweet recipes (PDF)','4 season\'s greetings videos','The mini brand audit (PDF)','6 A5 cards (PDF)','3 sheets of gift tags (PDF)','Links to the 3D models on MakerWorld'],packBtn:'Download the pack (ZIP)',packStep:x=>`Preparing the pack: ${x}…`,packOk:'Pack saved.',packKo:'Could not download the pack here.',recTxt:'Read the recipe here',savedRec:'Recipe saved.',holdRec:'Could not download here.',mwGo:'View on MakerWorld',mwNo:'Link missing (prototype)',mwNoBy:'Model on MakerWorld. Photo by the author. Name and author to be added.',mwBy:(n,a)=>`“${n}” by ${a}, on MakerWorld. Photo by the author.`,dlStl:'Download 3MF',savedStl:'3MF file saved.',holdStl:'Could not download here.',hold:'Could not download here. Press and hold the card to save it.',
+  cardHello:['Happy','holidays,'],aria:{locked:'locked',avail:'not opened yet',opened:'opened'}}
+};
+const TYPES={
+ wall:{pt:['Wallpaper','Wallpapers'],en:['Wallpaper','Wallpapers'],fmt:'PNG',icon:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/>'},
+ tip:{pt:['Receita','Receitas de doces de Natal'],en:['Recipe','Christmas sweet recipes'],fmt:'PDF',icon:'<path d="M4 19h16v-6H4zM4 13c0-3 3.5-5 8-5s8 2 8 5M12 8V5.5M12 5.5c-1.2-1.2-1.2-2.3 0-3.5 1.2 1.2 1.2 2.3 0 3.5z"/>'},
+ tag:{pt:['Etiquetas','Etiquetas para prendas'],en:['Tags','Gift tags'],fmt:'PDF',icon:'<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>'},
+ stl:{pt:['3D','Impressões 3D'],en:['3D','3D prints'],fmt:'3MF',icon:'<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>'},
+ card:{pt:['Postal','Postais'],en:['Card','Cards'],fmt:'PNG',icon:'<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'},
+ vid:{pt:['Vídeo','Vídeos de Boas Festas'],en:['Video','Season\'s greetings videos'],fmt:'MP4',icon:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10.2 9.2 4.8 2.8-4.8 2.8z"/>'},
+ audit:{pt:['Auditoria','Mini-auditoria de marca'],en:['Audit','Mini brand audit'],fmt:'PDF',icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5l2 2 3.5-4"/>'}
+};
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+
+/* ---------- goodies (conteúdo provisório) ---------- */
+const G={};
+const put=(type,days,pt,en)=>days.forEach((d,i)=>G[d]={type,pt:pt[i],en:en[i]});
+put('wall',[1,5,9,13,17,21],
+ [['Bokeh','Luzes desfocadas para o teu ecrã.'],['Cromado','O logo cromado em grande.'],['Volta','A palavra que nos move, em loop.'],['Névoa','Cinza claro, para quem prefere calma.'],['Pinheiro','Agulhas de pinheiro e uma bola de vidro.'],['Meia-noite','Preto profundo com um ponto magenta.'],['Véspera','O último antes do grande dia.']].map(([t,d])=>({t:'Wallpaper '+t,d:d+' Para telemóvel e desktop.'})),
+ [['Bokeh','Blurred lights for your screen.'],['Chrome','The chrome logo, large.'],['Turn','The word that moves us, on loop.'],['Mist','Light grey, for those who like it calm.'],['Pine','Pine needles and a glass bauble.'],['Midnight','Deep black with one magenta dot.'],['Eve','The last one before the big day.']].map(([t,d])=>({t:t+' wallpaper',d:d+' For phone and desktop.'})));
+/* postal de Natal em A5 para imprimir (PDF, frente e verso): ocupa o dia 13, que era de wallpaper */
+G[13]={type:'card',pt:{t:'Postal de Natal para imprimir',d:'Um postal em A5, frente e verso, para imprimires e escreveres à mão.',pdf:'postal-natal-a5'},en:{t:'Christmas card to print',d:'An A5 card, front and back, to print and write by hand.',pdf:'postal-natal-a5'}};
+/* postal de Natal em tricô, A5 (PDF): ocupa o dia 1, que era de wallpaper */
+G[1]={type:'card',pt:{t:'Postal de Natal em tricô',d:'Um postal em A5 com Boas Festas em tricô, frente e verso, para imprimires e escreveres à mão.',pdf:'postal-trico-a5'},en:{t:'Knitted Christmas card',d:'An A5 card with a knitted “Boas Festas”, front and back, to print and write by hand.',pdf:'postal-trico-a5'}};
+/* vídeos de Boas Festas (ficheiros reais, já descarregáveis): ocupam quatro dos dias que eram de wallpaper */
+put('vid',[5,9,17,21],
+ [['Árvore','arvore'],['Bola de Natal','bola'],['Estrela','estrela'],['Presente','presente']].map(([t,f])=>({t,d:'Vídeo de Boas Festas para partilhares nas stories. 9:16, 10 segundos.',f})),
+ [['Tree','arvore'],['Bauble','bola'],['Star','estrela'],['Gift','presente']].map(([t,f])=>({t,d:'A season\'s greetings video to share in your stories. 9:16, 10 seconds.',f})));
+/* receitas de doces típicos de Natal (rascunhos, a validar antes de publicar) */
+const REC={pt:[
+ {t:'Rabanadas',d:'O doce da consoada. Para 6 pessoas.',ing:['1 pão de véspera (cacete), em fatias de 2 cm','500 ml de leite','100 g de açúcar','1 casca de limão e 1 pau de canela','3 ovos','Óleo para fritar','Açúcar e canela para polvilhar'],st:['Aquece o leite com o açúcar, o limão e a canela e deixa amornar.','Passa as fatias de pão pelo leite e depois pelos ovos batidos.','Frita em óleo quente até dourarem dos dois lados e escorre em papel.','Polvilha com açúcar e canela.']},
+ {t:'Sonhos de Natal',d:'Leves por dentro, estaladiços por fora. Cerca de 20 sonhos.',ing:['250 ml de água','50 g de manteiga','1 pitada de sal e 1 casca de limão','150 g de farinha','4 ovos','Óleo para fritar','Açúcar e canela para polvilhar'],st:['Ferve a água com a manteiga, o sal e o limão.','Junta a farinha de uma vez e mexe até a massa descolar do tacho.','Deixa arrefecer uns minutos e junta os ovos, um a um, batendo bem.','Frita colheradas em óleo a temperatura média (cerca de 170 °C) até crescerem e dourarem.','Escorre e polvilha com açúcar e canela.']},
+ {t:'Aletria',d:'Cremosa, com canela por cima. Para 6 pessoas.',ing:['150 g de aletria','750 ml de leite','150 g de açúcar','30 g de manteiga','1 casca de limão e 1 pau de canela','4 gemas','Canela em pó para decorar'],st:['Ferve o leite com o limão, a canela e a manteiga.','Junta a aletria e coze 5 a 6 minutos, mexendo.','Junta o açúcar e deixa ferver mais 2 minutos.','Fora do lume, junta as gemas desfeitas num pouco de leite e leva ao lume brando 1 minuto, sem ferver.','Deita numa travessa e decora com canela.']},
+ {t:'Filhós de abóbora',d:'Fritas à colherada, com laranja. Cerca de 25 filhós.',ing:['500 g de abóbora cozida e bem escorrida','250 g de farinha','2 ovos','50 g de açúcar','Raspa de 1 laranja','1 colher de chá de fermento em pó','1 pitada de sal','Óleo para fritar','Açúcar e canela para polvilhar'],st:['Esmaga a abóbora em puré.','Mistura os ovos, o açúcar e a raspa de laranja.','Junta a farinha, o fermento e o sal até teres uma massa espessa.','Frita colheradas em óleo quente até dourarem.','Escorre e polvilha com açúcar e canela.']},
+ {t:'Arroz-doce',d:'Devagar e sempre a mexer. Para 8 pessoas.',ing:['200 g de arroz carolino','500 ml de água','1 l de leite quente','200 g de açúcar','1 casca de limão e 1 pau de canela','1 pitada de sal','3 gemas','Canela em pó para decorar'],st:['Coze o arroz na água com o sal e o limão até a absorver.','Junta o leite quente aos poucos, com o pau de canela, mexendo cerca de 25 minutos até ficar cremoso.','Junta o açúcar e coze mais 5 minutos.','Fora do lume, mistura as gemas desfeitas num pouco de leite.','Deita em travessas e desenha com a canela.']},
+ {t:'Leite-creme',d:'Com açúcar queimado na hora. Para 6 pessoas.',ing:['1 l de leite','6 gemas','150 g de açúcar','40 g de amido de milho','1 casca de limão e 1 pau de canela','Açúcar para queimar'],st:['Aquece o leite com o limão e a canela.','Mistura as gemas com o açúcar e o amido.','Junta o leite quente em fio, mexendo sempre.','Leva ao lume brando, a mexer, até engrossar.','Divide por taças, deixa arrefecer, polvilha com açúcar e queima.']}
+],en:[
+ {t:'Rabanadas',d:'Portuguese Christmas Eve French toast. Serves 6.',ing:['1 day-old baguette-style loaf, in 2 cm slices','500 ml milk','100 g sugar','1 strip of lemon peel and 1 cinnamon stick','3 eggs','Oil for frying','Sugar and cinnamon to dust'],st:['Warm the milk with the sugar, lemon and cinnamon, then let it cool to lukewarm.','Dip the bread in the milk, then in the beaten eggs.','Fry in hot oil until golden on both sides and drain on paper.','Dust with sugar and cinnamon.']},
+ {t:'Sonhos (Christmas fritters)',d:'Light inside, crisp outside. Makes about 20.',ing:['250 ml water','50 g butter','1 pinch of salt and 1 strip of lemon peel','150 g flour','4 eggs','Oil for frying','Sugar and cinnamon to dust'],st:['Boil the water with the butter, salt and lemon.','Add the flour all at once and stir until the dough comes away from the pan.','Cool for a few minutes, then beat in the eggs one at a time.','Fry spoonfuls in medium-hot oil (about 170 °C) until puffed and golden.','Drain and dust with sugar and cinnamon.']},
+ {t:'Aletria (sweet vermicelli)',d:'Creamy, with cinnamon on top. Serves 6.',ing:['150 g fine vermicelli','750 ml milk','150 g sugar','30 g butter','1 strip of lemon peel and 1 cinnamon stick','4 egg yolks','Ground cinnamon to decorate'],st:['Boil the milk with the lemon, cinnamon and butter.','Add the vermicelli and cook for 5 to 6 minutes, stirring.','Add the sugar and boil for 2 more minutes.','Off the heat, stir in the yolks loosened with a little milk, then return to low heat for 1 minute without boiling.','Pour onto a platter and decorate with cinnamon.']},
+ {t:'Pumpkin filhós',d:'Spoon-dropped fritters with orange. Makes about 25.',ing:['500 g cooked, well-drained pumpkin','250 g flour','2 eggs','50 g sugar','Zest of 1 orange','1 tsp baking powder','1 pinch of salt','Oil for frying','Sugar and cinnamon to dust'],st:['Mash the pumpkin to a purée.','Mix in the eggs, sugar and orange zest.','Add the flour, baking powder and salt to make a thick batter.','Fry spoonfuls in hot oil until golden.','Drain and dust with sugar and cinnamon.']},
+ {t:'Arroz-doce (rice pudding)',d:'Slowly, and keep stirring. Serves 8.',ing:['200 g short-grain rice','500 ml water','1 l hot milk','200 g sugar','1 strip of lemon peel and 1 cinnamon stick','1 pinch of salt','3 egg yolks','Ground cinnamon to decorate'],st:['Cook the rice in the water with the salt and lemon until absorbed.','Add the hot milk little by little, with the cinnamon stick, stirring for about 25 minutes until creamy.','Add the sugar and cook for 5 more minutes.','Off the heat, stir in the yolks loosened with a little milk.','Pour onto platters and draw patterns with the cinnamon.']},
+ {t:'Leite-creme (burnt cream)',d:'With sugar caramelised at the last minute. Serves 6.',ing:['1 l milk','6 egg yolks','150 g sugar','40 g cornflour','1 strip of lemon peel and 1 cinnamon stick','Sugar for caramelising'],st:['Warm the milk with the lemon and cinnamon.','Mix the yolks with the sugar and cornflour.','Pour in the hot milk in a thin stream, stirring constantly.','Cook over low heat, stirring, until thick.','Divide into bowls, let cool, sprinkle with sugar and caramelise.']}
+]};
+put('tip',[2,6,10,14,18,22],REC.pt,REC.en);
+/* folhas de etiquetas (A4, 9 por folha), uma por postal */
+const TAGF={3:'arvore',11:'trico',23:'tipo'};
+/* PDF de cada receita no template JIF de Natal (um por língua) */
+const RECF={2:'rabanadas',6:'sonhos-de-natal',10:'aletria',14:'filhos-de-abobora',18:'arroz-doce',22:'leite-creme'};
+put('tag',[3,11,19,23],
+ [1,2,3,4].map(i=>({t:'Etiquetas para prendas '+i,d:'Uma folha A4 com etiquetas para imprimir, recortar e atar.'})),
+ [1,2,3,4].map(i=>({t:'Gift tags '+i,d:'One A4 sheet of tags to print, cut and tie.'})));
+/* impressões 3D: três escolhas de outros autores no MakerWorld (só link e crédito; o ficheiro descarrega-se na página do autor)
+   e um enfeite de pontos da JIF, em 3MF, para testar o download */
+const MW={
+ rena:{img:'mw-rena.jpg',name:'Crochet Christmas Reindeer – Cozy Holiday Decor',by:'LetHimPrint',url:'https://makerworld.com/en/models/3337730-crochet-christmas-reindeer-cozy-holiday-decor'},
+ taca:{img:'mw-taca.jpg',name:'Ivory Elegance – Ribbed Christmas Bauble Bowl',by:'Swee',url:'https://makerworld.com/pt/models/3500881-ivory-elegance-ribbed-christmas-bauble-bowl'},
+ arvore:{img:'mw-arvore.jpg',name:'Christmas Tree Minimalistic Decor No Supports Art',by:'NowCraft3D',url:'https://makerworld.com/en/models/3338545-christmas-tree-minimalistic-decor-no-supports-art'},
+ bolas:{img:'mw-bolas.jpg',name:'Modern Christmas ornaments - baubles decoration',by:'Unsung heroes',url:'https://www.makerworld.com/en/models/2081246'}
+};
+put('stl',[4,8,16],
+ [['Rena de Natal em croché','rena'],['Taça bola de Natal','taca'],['Bolas de Natal modernas','bolas']].map(([t,mw])=>({t,d:'Uma escolha JIF para imprimires em casa. O ficheiro descarrega-se na página do autor, no MakerWorld.',mw})),
+ [['Crochet Christmas reindeer','rena'],['Christmas bauble bowl','taca'],['Modern Christmas baubles','bolas']].map(([t,mw])=>({t,d:'A JIF pick to print at home. The file is downloaded from the author\'s page on MakerWorld.',mw})));
+put('stl',[20],
+ [{t:'Árvore de Natal em espiral',d:'Uma escolha JIF para imprimires em casa. O ficheiro descarrega-se na página do autor, no MakerWorld.',mw:'arvore'}],
+ [{t:'Spiral Christmas tree',d:'A JIF pick to print at home. The file is downloaded from the author\'s page on MakerWorld.',mw:'arvore'}]);
+[[3,'Etiquetas: árvore de papel','Gift tags: paper tree'],[11,'Etiquetas: tricô','Gift tags: knit'],[23,'Etiquetas: tipográficas','Gift tags: typographic']].forEach(([d,p,e])=>{G[d].pt.t=p;G[d].en.t=e;G[d].pt.d='Uma folha A4 com 9 etiquetas para imprimir, recortar e atar.';G[d].en.d='One A4 sheet with 9 tags to print, cut and tie.'});
+/* postal tipográfico, A5 (PDF): ocupa o dia 19, que era de etiquetas */
+G[19]={type:'card',pt:{t:'Postal Boas Festas tipográfico',d:'Um postal em A5 com Boas Festas em letras grandes, frente e verso, para imprimires e escreveres à mão.',pdf:'postal-tipo-a5'},en:{t:'Typographic Boas Festas card',d:'An A5 card with “Boas Festas” in big letters, front and back, to print and write by hand.',pdf:'postal-tipo-a5'}};
+put('card',[7,12,15],
+ ['Que o novo ano te dê a volta certa.','Este Natal, dá a volta ao que importa.','Brilha à tua maneira.'].map(l=>({t:'Postal com o teu nome',d:'Escreve um nome e leva o postal pronto a enviar.',line:l})),
+ ['May the new year turn out just right.','This Christmas, turn towards what matters.','Shine your own way.'].map(l=>({t:'A card with your name',d:'Type a name and take the card ready to send.',line:l})));
+/* postais A5 em PDF nos dias 7, 12 e 15 (substituem os postais com nome) */
+[[7,'pontos','Postal árvore de pontos','Dot tree card'],[12,'estrelas','Postal árvore de estrelas','Star tree card'],[15,'presente','Postal embrulho','Wrapped gift card']].forEach(([d,f,p,e])=>{
+  G[d]={type:'card',pt:{t:p,d:'Um postal em A5, frente e verso, para imprimires e escreveres à mão.',pdf:`postal-${f}-a5`},en:{t:e,d:'An A5 card, front and back, to print and write by hand.',pdf:`postal-${f}-a5`}}});
+G[24]={type:'audit',pt:{t:'Mini-auditoria de marca',d:'Dez perguntas para veres como está a tua marca antes de o ano virar. No fim, se quiseres, damos-lhe a volta contigo.'},
+ en:{t:'Mini brand audit',d:'Ten questions to see where your brand stands before the year turns. Afterwards, if you like, we turn it around with you.'}};
+
+/* ---------- estado ---------- */
+const ORDER=[5,21,14,19,6,1,16,23,13,9,22,7,18,4,11,2,15,12,10,17,3,20,8],LAST=24;
+/* mosaico de gavetas com tamanhos variados, numa grelha fina de 24 colunas por 10 linhas: [col. início, col. fim, linha início, linha fim] */
+const SLOTS=[[1,5,1,3],[5,9,1,3],[9,13,1,3],[13,17,1,3],[17,25,1,3],
+ [1,5,3,5],[5,9,3,5],[9,17,3,5],[17,21,3,5],[21,25,3,5],
+ [1,5,5,7],[5,9,5,7],[17,21,5,7],[21,25,5,7],
+ [1,6,7,9],[6,9,7,9],[9,17,7,8],[17,20,7,9],[20,25,7,9],
+ [1,5,9,11],[5,9,9,11],[17,20,9,11],[20,25,9,11]],SLOT_BIG=[9,17,8,11],SLOT_LOGO=[9,17,5,7],area=a=>`grid-area:${a[2]}/${a[0]}/${a[3]}/${a[1]}`;
+const KEY='jif-natal-abertas';
+let lang='pt',opened=new Set(),today=0,downloads=null,busy=false;
+try{opened=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...opened]))}catch(e){}};
+/* regra real: dias 1 a 24 de dezembro; depois de dia 24 fica tudo aberto */
+function availableDay(now){const m=now.getMonth(),d=now.getDate();if(m===11)return Math.min(d,LAST);return m===0&&d<=6?LAST:0}
+const $=id=>document.getElementById(id), t=()=>T[lang];
+
+/* ---------- fachada: casa a cores planas, janelas que acendem; a porta dupla fica na junta da caixa ---------- */
+function facade(side){
+  let s='';
+  const R=(x,y,w,h,k='')=>s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${k}"/>`,
+        P=(d,k='')=>s+=`<path d="${d}" class="${k}"/>`,
+        L=(a,b,c,d,k='')=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${k}"/>`;
+  const win=(x,y,w,h)=>{R(x,y,w,h,'glass');
+    L(x+w/2,y,x+w/2,y+h,'bar');L(x,y+h/2,x+w,y+h/2,'bar')};
+  const bow=(cx,cy,k=1)=>{P(`M${cx} ${cy}l${-4*k} ${8*k}M${cx} ${cy}l${4*k} ${8*k}`,'bowl');P(`M${cx} ${cy}l${-9*k} ${-5*k}v${10*k}zM${cx} ${cy}l${9*k} ${-5*k}v${10*k}z`,'bow');s+=`<circle cx="${cx}" cy="${cy}" r="${2*k}" class="bow"/>`};
+  const B=[60,180,300,420];
+  /* telhado e mansardas */
+  R(0,0,480,78,'roof');s+=`<rect x="0" y="0" width="480" height="78" fill="url(#rt${side})" class="nb"/>`;L(0,1.5,480,1.5);
+  B.forEach(cx=>{R(cx-15,34,30,36,'trim');P(`M${cx-20} 34L${cx} 19L${cx+20} 34Z`,'trim');win(cx-10,39,20,26);s+='<g class="rb">';bow(cx,19,.8);s+='</g>'});
+  /* friso com letras */
+  R(0,78,480,26,'trim');L(0,81.5,480,81.5,'f');L(0,100.5,480,100.5,'f');
+  s+=`<text x="240" y="95.5">ADVENTO 2026</text>`;
+  /* pilastras */
+  [0,115,235,355,470].forEach(x=>{R(x,104,10,288,'pil');R(x-2,104,14,5,'trim');R(x-2,283,14,5,'trim')});
+  /* dois andares */
+  [104,196].forEach((y,fi)=>{
+    B.forEach((cx,bi)=>{
+      R(cx-24,y+16,48,58,'frame');P(`M${cx-28} ${y+16}L${cx} ${y+5}L${cx+28} ${y+16}Z`,'trim');
+      win(cx-18,y+22,36,46);
+      R(cx-28,y+74,56,4,'trim');
+      bow(cx,y+71,1);
+    });
+    R(0,y+86,480,6,'trim');
+  });
+  /* rés-do-chão */
+  [60,420].forEach(cx=>{R(cx-26,306,52,64,'frame');win(cx-20,312,40,52);R(cx-30,370,60,4,'trim');bow(cx,367,1.1)});
+  [176,304].forEach(cx=>{L(cx,306,cx,314);P(`M${cx-5} 314L${cx} 310L${cx+5} 314`);R(cx-4,314,8,13,'glass')});
+  P('M202 392V326A38 38 0 0 1 278 326V392Z','trim');
+  P('M210 392V326A30 30 0 0 1 270 326V392Z','door');
+  P('M215 326A25 25 0 0 1 265 326Z','glass');
+  [30,60,90,120,150].forEach(a=>{const c=Math.cos(a*Math.PI/180),q=Math.sin(a*Math.PI/180);L(240,326,(240-c*25).toFixed(1),(326-q*25).toFixed(1),'bar')});
+  L(210,326,270,326,'dl');L(240,326,240,392,'dl');
+  [[216,333,22],[246,333,22],[216,360,26],[246,360,26]].forEach(([x,y,h])=>R(x,y,18,h,'dp'));
+  s+='<circle cx="236" cy="368" r="1.8" class="knob"/><circle cx="244" cy="368" r="1.8" class="knob"/>';
+  /* grinalda na porta, a meio da junta */
+  s+='<circle cx="240" cy="342" r="10" class="wr"/><circle cx="240" cy="342" r="12.2" class="wr2"/><circle cx="240" cy="342" r="10" class="wr3"/><circle cx="240" cy="342" r="7.8" class="wr2"/>';
+  [[-9,-4],[-4,-9.5],[5,-8.8],[9.6,-2],[-9.4,3.5],[8.6,5]].forEach(([dx,dy])=>s+=`<circle cx="${240+dx}" cy="${342+dy}" r="1.2" class="berry"/>`);
+  s+='<g class="wb">';bow(240,352.5,.8);s+='</g>';
+  R(0,392,480,8,'trim');R(196,390,88,10,'frame');
+  return `<svg viewBox="${side==='l'?0:240} 0 240 400" preserveAspectRatio="none" aria-hidden="true"><defs>
+    <pattern id="rt${side}" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 0q6 8 12 0M-6 4q6 8 12 0M6 4q6 8 12 0" fill="none" stroke="#45464B" stroke-width=".7"/></pattern>
+    <linearGradient id="svbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#A9AEB6"/><stop offset=".6" stop-color="#E3E6EA"/><stop offset="1" stop-color="#8A9099"/></linearGradient></defs>
+    <g>${s}</g></svg>`;
+}
+function lightUp(){
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* de baixo para cima: a fotografia acesa é revelada por uma máscara que sobe */
+  clearTimeout(lightUp.t);lightUp.t=setTimeout(()=>$('house').classList.add('lit'),still?0:250);
+}
+const mq=matchMedia('(max-width:700px)');
+function drawFacades(){document.querySelectorAll('#doorL .ill,#doorR .ill').forEach(e=>e.innerHTML='<i class="fot off"></i><i class="fot on"></i>')}
+
+
+/* ---------- render ---------- */
+function render(){
+  document.documentElement.lang=lang==='pt'?'pt-PT':'en';
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t()[e.dataset.i18n]);
+  $('h1').innerHTML=t().h1;$('bf').innerHTML=t().bf;$('wingL').innerHTML=t().wingL;$('wingR').innerHTML=t().wingR;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('simOut').textContent=t().simOut(today);
+  const n=[...opened].filter(d=>d<=today).length;
+  $('status').textContent=today?t().status(today,n):t().before;
+  $('toggle').textContent=$('house').classList.contains('open')?t().close:t().open;
+  $('grid').innerHTML=[LAST,...ORDER].map((d,i)=>{
+    const g=G[d],ty=TYPES[g.type],st=d>today?'locked':opened.has(d)?'opened':'avail';
+    return `<div role="button" tabindex="0" class="drawer ${d===LAST?'big ':''}${st==='locked'?'locked':''}${st==='opened'?'flipped':''}${d===today&&st==='avail'?' today':''}" data-day="${d}" aria-label="${t().day} ${d}, ${t().aria[st]}" style="${area(i?SLOTS[i-1]:SLOT_BIG)};--b:${(.965+((i*37)%8)/100).toFixed(3)}">
+      <span class="flip"><span class="face front"><span class="ribbon"></span><span class="num">${d}</span></span>
+      <span class="side s-l"></span><span class="side s-r"></span><span class="side s-t"></span><span class="side s-b"></span>
+      <span class="face back"><i>${d}</i><span class="bk">${svg(ty.icon)}<span>${ty[lang][0]}</span></span></span></span></div>`}).join('')+`<div class="plaque" role="img" aria-label="JIF studio" style="${area(SLOT_LOGO)}"><img src="logo.png" alt=""></div>`;
+  const count={};Object.values(G).forEach(g=>count[g.type]=(count[g.type]||0)+1);
+}
+
+/* ---------- abrir gavetas ---------- */
+function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.drawer');if(!b||busy)return;const d=+b.dataset.day;
+  if(d>today){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(t().locked(d));return}
+  const first=!opened.has(d);busy=true;
+  /* primeira vez: puxa-se a fita, a gaveta sai, a fita solta-se e a gaveta dá a volta */
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,P=first&&!still?330:0;
+  if(P){b.classList.add('pull');setTimeout(()=>b.classList.add('out'),P);setTimeout(()=>b.classList.remove('pull'),P+470)}else b.classList.add('out');
+  if(first)setTimeout(()=>b.classList.add('flipped'),P?P+900:520);
+  setTimeout(()=>{opened.add(d);save();b.classList.remove('out','pull','today');showGoodie(d);busy=false;
+    $('status').textContent=t().status(today,[...opened].filter(x=>x<=today).length)},first?(P?P+1850:1450):420);
+});
+$('grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('drawer')){e.preventDefault();e.target.click()}
+});
+
+/* ---------- diálogo ---------- */
+function showGoodie(d){
+  const g=G[d],c=g[lang],ty=TYPES[g.type];let body='';
+  if(g.type==='tip')body=`<p>${c.d}</p><img class="rec-prev" src="receita-${RECF[d]}-${lang}.jpg" alt="${c.t}">
+    <button class="btn" id="recDl" type="button">${t().dlRec}</button><p class="note" id="recNote"></p>
+    <details class="rec-txt"><summary>${t().recTxt}</summary><h3>${t().ing}</h3><ul class="rec">${c.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h3>${t().prep}</h3><ol class="rec">${c.st.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  else if(g.type==='card'&&c.pdf)body=`<p>${c.d}</p><img class="rec-prev" src="${c.pdf}-${lang}.jpg" alt="${c.t}">
+    <button class="btn" id="pdfDl" type="button">${t().dlPost}</button><p class="note" id="pdfNote"></p>`;
+  else if(g.type==='card')body=`<p>${c.d}</p><label class="field" for="cardName">${t().name}<input id="cardName" maxlength="24" autocomplete="off" placeholder="${t().namePh}"></label>
+    <img class="card-prev" id="cardPrev" alt=""><button class="btn" id="cardDl" type="button">${t().dlCard}</button><p class="note" id="cardNote"></p>`;
+  else if(g.type==='vid')body=`<p>${c.d}</p><video class="vid-prev" id="vidPrev" src="boas-festas-${c.f}.mp4" autoplay muted loop playsinline controls></video>
+    <button class="btn" id="vidDl" type="button">${t().dlVid}</button><p class="note" id="vidNote"></p>`;
+  else if(g.type==='stl'&&c.mw){const m=MW[c.mw];body=`<p>${c.d}</p><img class="mw-prev" src="${m.img}" alt="${m.name}">
+    <p class="note mw-cred">${m.name?t().mwBy(m.name,m.by):t().mwNoBy}</p>
+    ${m.url?`<a class="btn" href="${m.url}" target="_blank" rel="noopener">${t().mwGo}</a>`:`<button class="btn" disabled>${t().mwNo}</button>`}`}
+  else if(g.type==='stl')body=`<p>${c.d}</p><canvas class="orn-prev" id="ornPrev" role="img" aria-label="${c.t}"></canvas><p class="note hint3d" id="ornHint">${t().drag3d}</p>
+    <button class="btn" id="stlDl" type="button">${t().dlStl}</button><p class="note" id="stlNote"></p>`;
+  else if(g.type==='tag'&&TAGF[d])body=`<p>${c.d}</p><img class="rec-prev" src="etiquetas-${TAGF[d]}-${lang}.jpg" alt="${c.t}">
+    <button class="btn" id="tagDl" type="button">${t().dlTag}</button><p class="note" id="tagNote"></p>`;
+  else if(g.type==='audit')body=`<p>${c.d}</p><img class="mw-prev" src="boas-festas-jif-${lang}.jpg" alt="${lang==='pt'?'Boas festas, JIF studio':'Happy holidays, JIF studio'}"><button class="btn" id="audDl" type="button">${t().dlAud}</button><p class="note" id="audNote"></p>
+    <div class="pack"><h3>${t().packT}</h3><p>${t().packD}</p><ul class="rec">${t().packL.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <button class="btn" id="packDl" type="button">${t().packBtn}</button><p class="note" id="packNote"></p></div>`;
+  else body=`<p>${c.d}</p><div class="ph">${svg(ty.icon)}<span>${t().phNote} · ${ty.fmt}</span></div><button class="btn" disabled>${t().soon}</button><p class="note">${t().protoNote}</p>`;
+  $('sheet').innerHTML=`<p class="eyebrow">${t().day} ${d} · ${c.pdf?ty[lang][0]:ty[lang][1]}</p><h2 id="dlgT">${c.t}</h2>${body}`;
+  $('dlg').showModal();
+  if(g.type==='card'&&c.pdf)$('pdfDl').addEventListener('click',()=>saveFile(`${c.pdf}-${lang}.pdf`,`${c.pdf}-${lang}.pdf`,'pdfDl','pdfNote',t().savedPost,t().holdRec));
+  if(g.type==='card'&&!c.pdf){const inp=$('cardName'),upd=()=>{try{$('cardPrev').src=drawCard(inp.value.trim(),c.line,d).toDataURL('image/png')}catch(e){}};
+    inp.addEventListener('input',upd);(document.fonts?document.fonts.ready:Promise.resolve()).then(upd);upd();
+    $('cardDl').addEventListener('click',()=>saveCard(inp.value.trim(),c.line,d))}
+  if(g.type==='tip')$('recDl').addEventListener('click',()=>saveFile(`receita-${RECF[d]}-${lang}.pdf`,`jif-receita-${RECF[d]}-${lang}.pdf`,'recDl','recNote',t().savedRec,t().holdRec));
+  if(g.type==='tag'&&TAGF[d])$('tagDl').addEventListener('click',()=>saveFile(`etiquetas-${TAGF[d]}-${lang}.pdf`,`etiquetas-natal-${TAGF[d]}-${lang}.pdf`,'tagDl','tagNote',t().savedTag,t().holdRec));
+  if(g.type==='audit')$('audDl').addEventListener('click',()=>saveFile(`mini-auditoria-${lang}.pdf`,`jif-mini-auditoria-${lang}.pdf`,'audDl','audNote',t().savedAud,t().holdRec));
+  if(g.type==='audit')$('packDl').addEventListener('click',savePack);
+  if(g.type==='vid')$('vidDl').addEventListener('click',()=>saveFile(`boas-festas-${c.f}.mp4`,`jif-boas-festas-${c.f}.mp4`,'vidDl','vidNote',t().savedVid,t().holdVid));
+  if(g.type==='stl'&&c.f){const flat=$('ornPrev');drawOrn(flat,ORN3D[c.f]);$('ornHint').hidden=true;
+    /* o 3D é desenhado num canvas à parte e só entra se o WebGL funcionar mesmo neste dispositivo */
+    const cv3=document.createElement('canvas');cv3.className='orn-prev';cv3.setAttribute('role','img');cv3.setAttribute('aria-label',c.t);
+    let ok=false;try{ok=showOrn3D(cv3,ORN3D[c.f])}catch(e){ok=false}
+    if(ok){flat.replaceWith(cv3);cv3.id='ornPrev';$('ornHint').hidden=false}}
+  if(g.type==='stl'&&c.f)$('stlDl').addEventListener('click',()=>saveFile(()=>build3MF(ORN3D[c.f],c.t),`jif-enfeite-${c.f}.3mf`,'stlDl','stlNote',t().savedStl,t().holdStl));
+}
+/* enfeites de pontos: grelhas das formas (0 vazio, 1 base, 2 ponto em relevo); o ficheiro 3MF é construído no browser ao descarregar */
+const ORN3D={"arvore":["00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000000111110000000000000000000","00000000000000000000100010000000000000000000","00000000000000000000100010000000000000000000","00000000000000000000100010000000000000000000","00000000000000000000111110000000000000000000","00000000000000000001122110000000000000000000","00000000000000000001222210000000000000000000","00000000000000000001122110000000000000000000","00000000000000000001122110000000000000000000","00000000000000000001211210000000000000000000","00000000000000000001122110000000000000000000","00000000000000000011222211000000000000000000","00000000000000000112222221100000000000000000","00000000000000001122222222110000000000000000","00000000000000001222222222210000000000000000","00000000000000011222222222211000000000000000","00000000000000112222222222221100000000000000","00000000000001122222222222222110000000000000","00000000000001222211222222222210000000000000","00000000000011221211222222212210000000000000","00000000000012211211222222211211000000000000","00000000000012211222222222211121000000000000","00000000000011112111112222211111000000000000","00000000000000011222221111112110000000000000","00000000000001112222222222222211000000000000","00000000000011222222222222222221100000000000","00000000001112222222222211222222110000000000","00000000011222122222222211222222210000000000","00000000112222112222222222222221111100000000","00000001121222122222222222222211212110000000","00000011211222222222222222222122211211000000","00000012211122222111112222211222111221000000","00000011111122211222221111112222111111000000","00000000011222112222222222222222211000000000","00000000112221222222222222222222221100000000","00000001122112222222222222221222222100000000","00000011211222222222122222221222111111000000","00001112222222222222112222221211222221110000","00011222211222222222122222222122222222211000","00012222211222222111122212221222221222221000","01111222111222121221222211112122221122211110","01211122101221112211222211221112211122111210","01110121101211012111222211121011210112101110","00000111001110011101222210111001110011100000","00000000000000000001222210000000000000000000","00000000000000000001222210000000000000000000","00000000000000000001222210000000000000000000","00000000000000000001111110000000000000000000","00000000000000000000000000000000000000000000"],"bola":["00000000000000000000000000000000","00000000000000000000000000000000","00000000000000111110000000000000","00000000000000100010000000000000","00000000000000100010000000000000","00000000000000100010000000000000","00000000000000111110000000000000","00000000000001122110000000000000","00000000000001211210000000000000","00000000000001211210000000000000","00000000000011222211000000000000","00000000000012222221000000000000","00000000000012222221000000000000","00000000000112222221100000000000","00000000111122222222111100000000","00000001122222222222222110000000","00000111222222222222222211100000","00001122222222222222222222110000","00001222222222222222222222210000","00011222222222222222222222211000","00112222222222222222222222221100","00122222222222222222222222222100","00112222222122222222122222221100","01111122111211122111211122111110","01222111122222111122222111122210","01222222222222222222222222222210","01222222222222222222222222222210","01222211221112211221112211222210","01222211221112211221112211222210","01222222222222222222222222222210","01222222222222222222222222222210","01222111122222111122222111122210","01111122111211122111211122111110","00112222222122222222122222221100","00122222222222222222222222222100","00112222222222222222222222221100","00011222222222222222222222211000","00001222222222222222222222210000","00001122222222222222222222110000","00000111222222222222222211100000","00000001122222222222222110000000","00000000111122222222111100000000","00000000000111111111100000000000","00000000000000000000000000000000"],"estrela":["00000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000","00000000000000000000111110000000000000000000","00000000000000000000100010000000000000000000","00000000000000000000100010000000000000000000","00000000000000000000100010000000000000000000","00000000000000000000111110000000000000000000","00000000000000000000122100000000000000000000","00000000000000000001122110000000000000000000","00000000000000000001222210000000000000000000","00000000000000000001222210000000000000000000","00000000000000000011211211000000000000000000","00000000000000000012211221000000000000000000","00000000000000000112222221100000000000000000","00000000000000000122222222100000000000000000","00000000000000000122211222100000000000000000","00000000000000001122211222110000000000000000","00000000000000001222211222210000000000000000","00000000000011111222122122211111000000000000","01111111111112222222122122222221111111111110","01222222222222222221222212222222222222222210","01122221222222222221222212222222222212222110","00111221122222221112222221112222222112211100","00001122222112222222222222222221122222110000","00000112222212222222222222222221222221100000","00000011222221222222222222222212222211000000","00000001122222122222222222222122222110000000","00000000112222211222222222211222221100000000","00000000011122221222222222212222111000000000","00000000000112221222222222212221100000000000","00000000000012221222222222212221000000000000","00000000000112221222222222212221100000000000","00000000000122221222111122212222100000000000","00000000000122212221222212221222100000000000","00000000000122212112222221121222100000000000","00000000001122211222222222211222110000000000","00000000001222212222222222221222210000000000","00000000001222222222111122222222210000000000","00000000001211222211100111222211210000000000","00000000011211222110000001122211211000000000","00000000012222211100000000111222221000000000","00000000012222110000000000001122221000000000","00000000012211100000000000000111221000000000","00000000011110000000000000000001111000000000","00000000000000000000000000000000000000000000"],"presente":["000000000000000000000000000000000000","000000000000000000000000000000000000","000000000000000011111000000000000000","000000000000000010001000000000000000","000000000000000010001000000000000000","000000000000000010001000000000000000","000000000011111111111111110000000000","000000001112222221122222211100000000","000000011222222222222222222110000000","000000112221111222222111122211000000","000000122211111221122111112221000000","000000122211112221122211112221000000","000000122211122211112221112221000000","000000122222222122221222222221000000","000000112222211122221112222211000000","011111111111111112211111111111111110","012222222222222122221222222222222210","012222222222222122221222222222222210","012222222222222122221222222222222210","012222222222222122221222222222222210","012222222222222122221222222222222210","011111111111111122221111111111111110","000122222222222122221222222222221000","000122222222222122221222222222221000","000122222222222122221222222222221000","000122222222222122221222222222221000","000122222122222122221222221222221000","000122221122222122221222221122221000","000122222222222122221222222222221000","000122222222222122221222222222221000","000111111111111122221111111111111000","000122222222222222222222222222221000","000122222222222222222222222222221000","000122222222222222222222222222221000","000122222222222222222222222222221000","000111111111111122221111111111111000","000122222222222122221222222222221000","000122222222222122221222222222221000","000122221122222122221222221122221000","000122222122222122221222221222221000","000122222222222122221222222222221000","000122222222222122221222222222221000","000122222222222122221222222222221000","000111111111111111111111111111111000","000000000000000000000000000000000000"]};
+function ornMesh(rows){
+  /* malha indexada (vértices partilhados) a partir da grelha: base de 1,2 mm e pontos em relevo até 2,4 mm */
+  const SUB=3,s=1.5/SUB,Z=[0,1.2,2.4],H=rows.length*SUB,W=rows[0].length*SUB,h=new Uint8Array(W*H);
+  rows.forEach((r,i)=>{for(let j=0;j<r.length;j++){const c=r[j];if(c==='0')continue;
+    for(let a=0;a<SUB;a++)for(let b=0;b<SUB;b++)h[(i*SUB+a)*W+j*SUB+b]=(c==='2'&&a<2&&b<2)?2:1}});
+  const at=(i,j)=>(i<0||j<0||i>=H||j>=W)?0:h[i*W+j],idx=new Map(),V=[],T=[];
+  const vid=(xi,yi,zi)=>{const k=(xi*(H+1)+yi)*3+zi;let v=idx.get(k);if(v===undefined){v=V.length/3;idx.set(k,v);V.push(+(xi*s).toFixed(3),+((H-yi)*s).toFixed(3),Z[zi])}return v};
+  const quad=(a,b,c,d)=>{T.push(a,b,c,a,c,d)};
+  for(let i=0;i<H;i++)for(let j=0;j<W;j++){const z=h[i*W+j];if(!z)continue;const x0=j,x1=j+1,y0=i,y1=i+1;
+    quad(vid(x0,y1,z),vid(x1,y1,z),vid(x1,y0,z),vid(x0,y0,z));quad(vid(x0,y1,0),vid(x0,y0,0),vid(x1,y0,0),vid(x1,y1,0));
+    [[-1,0,x1,y0,x0,y0],[1,0,x0,y1,x1,y1],[0,-1,x0,y0,x0,y1],[0,1,x1,y1,x1,y0]].forEach(([di,dj,px,py,qx,qy])=>{
+      /* a parede sobe degrau a degrau, para os vértices coincidirem com os das células vizinhas */
+      for(let zn=at(i+di,j+dj);zn<z;zn++)quad(vid(px,py,zn),vid(qx,qy,zn),vid(qx,qy,zn+1),vid(px,py,zn+1))})}
+  return {V,T};
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  /* ZIP sem compressão, o suficiente para um pacote 3MF */
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  files.forEach(([name,text])=>{const nm=enc.encode(name),data=typeof text==='string'?enc.encode(text):text,crc=crc32(data),lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint32(10,0x58210000,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nm.length,true);
+    parts.push(lh.buffer,nm,data);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(12,0x58210000,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(ch.buffer,nm);off+=30+nm.length+data.length});
+  const cdLen=cd.reduce((a,b)=>a+(b.byteLength||b.length),0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdLen,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e.buffer],{type:'model/3mf'});
+}
+function build3MF(rows,title){
+  const {V,T}=ornMesh(rows),v=[],tr=[];
+  for(let k=0;k<V.length;k+=3)v.push(`<vertex x="${V[k]}" y="${V[k+1]}" z="${V[k+2]}"/>`);
+  for(let k=0;k<T.length;k+=3)tr.push(`<triangle v1="${T[k]}" v2="${T[k+1]}" v3="${T[k+2]}"/>`);
+  const model=`<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="pt-PT" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n<metadata name="Title">${title}</metadata>\n<metadata name="Designer">JIF studio</metadata>\n<metadata name="Description">Enfeite de pontos (modelo de teste)</metadata>\n<resources><object id="1" type="model" name="${title}"><mesh><vertices>${v.join('')}</vertices><triangles>${tr.join('')}</triangles></mesh></object></resources>\n<build><item objectid="1"/></build>\n</model>`;
+  return zipStore([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'],
+    ['3D/3dmodel.model',model]]);
+}
+/* pré-visualização do enfeite, desenhada a partir do próprio modelo: base em cartão e pontos em relevo */
+function drawOrn(cv,rows){
+  const c=14,pad=26,W=rows[0].length*c+pad*2,H=rows.length*c+pad*2;cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#141312';x.fillRect(0,0,W,H);
+  const cells=(v,f)=>rows.forEach((r,i)=>{for(let j=0;j<r.length;j++)if(v.includes(r[j]))f(pad+j*c,pad+i*c)});
+  x.fillStyle='rgba(0,0,0,.55)';cells('12',(a,b)=>x.fillRect(a+5,b+7,c,c));           /* sombra da base */
+  x.fillStyle='#CDB995';cells('12',(a,b)=>x.fillRect(a,b,c+.5,c+.5));                 /* base */
+  x.fillStyle='rgba(60,40,15,.45)';cells('2',(a,b)=>x.fillRect(a+2.5,b+3.5,9.5,9.5)); /* sombra dos pontos */
+  x.fillStyle='#F6EEDD';cells('2',(a,b)=>x.fillRect(a,b,9.5,9.5));                    /* pontos em relevo */
+  x.fillStyle='rgba(255,255,255,.5)';cells('2',(a,b)=>x.fillRect(a,b,9.5,1.5));
+}
+/* visualizador 3D do enfeite (WebGL, sem bibliotecas): roda sozinho e pode arrastar-se; sem WebGL, fica o desenho plano */
+let orn3dStop=null;
+function showOrn3D(cv,rows){
+  if(orn3dStop){orn3dStop();orn3dStop=null}
+  const gl=cv.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true})||cv.getContext('experimental-webgl');
+  if(!gl)return false;
+  const dpr=Math.min(2,window.devicePixelRatio||1),S=Math.round(300*dpr);cv.width=S;cv.height=Math.round(S*1.12);
+  const {V,T}=ornMesh(rows),n=T.length,P=new Float32Array(n*3),N=new Float32Array(n*3),K=new Float32Array(n);
+  let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<V.length;i+=3)for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],V[i+a]);mx[a]=Math.max(mx[a],V[i+a])}
+  const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],sc=2/Math.max(mx[0]-mn[0],mx[1]-mn[1]);
+  for(let t=0;t<n;t+=3){const q=[0,1,2].map(k=>{const v=T[t+k]*3;return [(V[v]-c[0])*sc,(V[v+1]-c[1])*sc,(V[v+2]-c[2])*sc]});
+    const u=[q[1][0]-q[0][0],q[1][1]-q[0][1],q[1][2]-q[0][2]],w=[q[2][0]-q[0][0],q[2][1]-q[0][1],q[2][2]-q[0][2]];
+    let nx=u[1]*w[2]-u[2]*w[1],ny=u[2]*w[0]-u[0]*w[2],nz=u[0]*w[1]-u[1]*w[0];const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+    const top=Math.max(V[T[t]*3+2],V[T[t+1]*3+2],V[T[t+2]*3+2])>1.3&&Math.min(V[T[t]*3+2],V[T[t+1]*3+2],V[T[t+2]*3+2])>1.3?1:0;
+    for(let k=0;k<3;k++){P.set(q[k],(t+k)*3);N.set([nx,ny,nz],(t+k)*3);K[t+k]=top}}
+  const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n;attribute float k;uniform mat4 m,vp;varying vec3 vn;varying float vk;void main(){vec4 w=m*vec4(p,1.);vn=mat3(m)*n;vk=k;gl_Position=vp*w;}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 vn;varying float vk;void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.45,.6,.75));float d=max(dot(n,L),0.);vec3 b=mix(vec3(.66,.56,.40),vec3(.98,.94,.87),vk);float s=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),22.)*.14;gl_FragColor=vec4(b*(.36+.74*d)+vec3(s),1.);}'));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+  gl.useProgram(pr);
+  const buf=(name,data,size)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0)};
+  buf('p',P,3);buf('n',N,3);buf('k',K,1);
+  const f=1/Math.tan(15*Math.PI/180),asp=cv.width/cv.height,zn=1,zf=20,D=4.9;
+  gl.uniformMatrix4fv(gl.getUniformLocation(pr,'vp'),false,new Float32Array([f/asp,0,0,0, 0,f,0,0, 0,0,(zf+zn)/(zn-zf),-1, 0,0,2*zf*zn/(zn-zf)+D*(zf+zn)/(zn-zf)*-1+0,D]));
+  const um=gl.getUniformLocation(pr,'m');gl.enable(gl.DEPTH_TEST);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.078,.075,.07,1);
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let yaw=.55,pitch=-.32,drag=null,last=0,raf=0,on=true,t0=performance.now();
+  const draw=now=>{if(!on)return;const t=(now-t0)/1000;
+    if(!drag&&!still&&now-last>1400)yaw+= (.62*Math.sin(t*.7)-yaw)*.03;
+    const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+    gl.uniformMatrix4fv(um,false,new Float32Array([cy,sx*sy,-cx*sy,0, 0,cx,sx,0, sy,-sx*cy,cx*cy,0, 0,0,0,1]));
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,n);raf=requestAnimationFrame(draw)};
+  cv.style.touchAction='none';cv.style.cursor='grab';
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+  cv.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.012));last=performance.now()};
+  cv.onpointerup=cv.onpointercancel=()=>{drag=null;last=performance.now();cv.style.cursor='grab'};
+  /* primeiro frame já, e verificação: se o centro continuar da cor do fundo ou o contexto se perder, não há 3D */
+  draw(performance.now());
+  const px=new Uint8Array(4);gl.readPixels(cv.width>>1,cv.height>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||(px[0]<40&&px[1]<40&&px[2]<40)){on=false;cancelAnimationFrame(raf);return false}
+  orn3dStop=()=>{on=false;cancelAnimationFrame(raf)};return true;
+}
+/* pack do dia 24: junta num ZIP todos os presentes que já têm ficheiro (construído no browser ao descarregar) */
+const PACK_VID=['arvore','bola','estrela','presente'];
+async function buildPack(onStep){
+  const bin=async src=>new Uint8Array(await (await fetch(src)).arrayBuffer()),files=[],pt=lang==='pt';
+  const dR=pt?'receitas':'recipes',dV=pt?'videos':'videos',dP=pt?'postais':'cards',d3=pt?'impressao-3d':'3d-printing';
+  onStep(pt?'receitas':'recipes');
+  for(const d of Object.keys(RECF))files.push([`${dR}/jif-receita-${RECF[d]}-${lang}.pdf`,await bin(`receita-${RECF[d]}-${lang}.pdf`)]);
+  onStep(pt?'vídeos':'videos');
+  for(const f of PACK_VID)files.push([`${dV}/jif-boas-festas-${f}.mp4`,await bin(`boas-festas-${f}.mp4`)]);
+  onStep(pt?'postais':'cards');
+  for(const d of Object.keys(G).filter(k=>G[k].type==='card'&&G[k][lang].pdf)){const f=G[d][lang].pdf;files.push([`${dP}/${f}-${lang}.pdf`,await bin(`${f}-${lang}.pdf`)])}
+  for(const d of Object.keys(G).filter(k=>G[k].type==='card'&&!G[k][lang].pdf)){
+    const blob=await new Promise(r=>drawCard('',G[d][lang].line,+d).toBlob(r,'image/png'));files.push([`${dP}/jif-postal-dia-${d}.png`,new Uint8Array(await blob.arrayBuffer())])}
+  for(const d of Object.keys(TAGF))files.push([`${pt?'etiquetas':'tags'}/etiquetas-natal-${TAGF[d]}-${lang}.pdf`,await bin(`etiquetas-${TAGF[d]}-${lang}.pdf`)]);
+  files.push([`jif-mini-auditoria-${lang}.pdf`,await bin(`mini-auditoria-${lang}.pdf`)]);
+  onStep('3D');
+  files.push([`${d3}/${pt?'modelos-no-makerworld':'models-on-makerworld'}.txt`,Object.values(MW).filter(m=>m.url).map(m=>`${m.name}\n${pt?'Autor':'By'}: ${m.by}\n${m.url}\n`).join('\n')]);
+  files.push([pt?'LEIA-ME.txt':'README.txt',pt
+    ?'Advento JIF 2026 — pack de presentes\n\nreceitas/      6 receitas de doces de Natal, em PDF\nvideos/        4 vídeos de Boas Festas (9:16)\npostais/       6 postais em A5, frente e verso, em PDF\netiquetas/     3 folhas de etiquetas para prendas, em PDF\nimpressao-3d/  os links dos modelos de outros autores no MakerWorld\n\nBoas festas.\n@jif.studio · jifstudio.pt\n'
+    :'JIF Advent 2026 — gift pack\n\nrecipes/      6 Christmas sweet recipes, as PDF\nvideos/       4 season\'s greetings videos (9:16)\ncards/        6 A5 cards, front and back, as PDF\ntags/         3 sheets of gift tags, as PDF\n3d-printing/  links to other authors\' models on MakerWorld\n\nHappy holidays.\n@jif.studio · jifstudio.pt\n']);
+  onStep('ZIP');await new Promise(r=>setTimeout(r,30));
+  return new Blob([zipStore(files)],{type:'application/zip'});
+}
+async function savePack(){
+  const note=$('packNote'),b=$('packDl');b.disabled=true;
+  try{const blob=await buildPack(x=>note.textContent=t().packStep(x));
+    if(!downloads)throw 0;await downloads.save({filename:`jif-advento-2026-${lang}.zip`,data:blob});note.textContent=t().packOk}
+  catch(e){note.textContent=t().packKo}
+  b.disabled=false;
+}
+/* descarregar um ficheiro do próprio calendário */
+async function saveFile(src,filename,btnId,noteId,ok,ko){
+  const note=$(noteId),b=$(btnId);b.disabled=true;
+  try{const blob=typeof src==='string'?await (await fetch(src)).blob():src();
+    if(!downloads)throw 0;await downloads.save({filename,data:blob});note.textContent=ok}
+  catch(e){note.textContent=ko}
+  b.disabled=false;
+}
+$('dlg').addEventListener('close',()=>{const v=$('sheet').querySelector('video');if(v)v.pause();if(orn3dStop){orn3dStop();orn3dStop=null}});
+$('dlgX').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- postal personalizado ---------- */
+const logo=new Image();logo.src='logo.png';
+function drawCard(name,line,seed){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  x.fillStyle='#0A0A0B';x.fillRect(0,0,1080,1350);
+  let s=seed*9301+49297;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<34;i++){const cx=rnd()*1080,cy=rnd()*1350,r=24+rnd()*80,a=.04+rnd()*.12,gr=x.createRadialGradient(cx,cy,r*.55,cx,cy,r);
+    gr.addColorStop(0,`rgba(255,250,240,${a})`);gr.addColorStop(1,'rgba(255,250,240,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+  if(logo.complete&&logo.naturalWidth){x.drawImage(logo,84,90,400,400*logo.naturalHeight/logo.naturalWidth)}
+  x.textBaseline='alphabetic';const [a,b]=t().cardHello;
+  x.font='800 150px "Inter Tight",Arial,sans-serif';x.fillStyle='#fff';x.fillText(a,90,690);const w=x.measureText(a).width;
+  x.font='italic 400 158px "Old Standard TT",Georgia,serif';x.fillStyle='#FC3888';x.fillText(b,90+w+24,690);
+  const nm=(name||(lang==='pt'?'o teu nome':'your name'))+'.';let fs=150;
+  do{x.font=`800 ${fs}px "Inter Tight",Arial,sans-serif`;fs-=6}while(x.measureText(nm).width>900&&fs>40);
+  x.fillStyle=name?'#fff':'rgba(255,255,255,.35)';x.fillText(nm,90,860);
+  x.font='400 42px "IBM Plex Serif",Georgia,serif';x.fillStyle='#D8D8DC';x.fillText(line,90,960);
+  x.font='600 26px "Inter Tight",Arial,sans-serif';x.fillStyle='#FC3888';x.fillText('@ J I F . S T U D I O',90,1260);
+  return c;
+}
+async function saveCard(name,line,d){
+  const note=$('cardNote');
+  try{const blob=await new Promise(r=>drawCard(name,line,d).toBlob(r,'image/png'));
+    if(!downloads)throw 0;await downloads.save({filename:`postal-jif-natal-${d}.png`,data:blob});note.textContent=t().saved}
+  catch(e){note.textContent=t().hold}
+}
+downloads={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+
+/* ---------- introdução ---------- */
+const CLIPBOX={x:349,y:110,w:556,h:454};
+function playIntro(){
+  if(document.getElementById('iskip')||document.getElementById('clipw'))return;
+  const h=$('house'),B=document.body,bg=$('bgp');
+  if(h.classList.contains('open'))toggleHouse();
+  clearTimeout(lightUp.t);h.classList.remove('lit');
+  B.classList.remove('handoff');B.classList.add('intro-on','intro-v');
+  /* a caixa real fica já ao centro do ecrã, por trás: é aí que o clip vai acabar */
+  try{const r0=h.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r0.top+r0.height/2-innerHeight/2),behavior:'instant'})}catch(e){}
+  const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));let fin=false;
+  /* clip filmado (Higgsfield): a caixa vista de cima, com o logo no tampo e as janelas apagadas; a câmara desce até à fachada.
+     Toca à escala e na posição certas para o último frame coincidir com a caixa real. */
+  const cw=document.createElement('div');cw.id='clipw';
+  cw.innerHTML='<video src="intro-clip.mp4" poster="intro-clip-poster.jpg" muted playsinline preload="auto"></video>';
+  B.appendChild(cw);const v=cw.firstChild;v.muted=true;
+  const skip=document.createElement('button');skip.id='iskip';skip.className='chip';skip.type='button';skip.textContent=lang==='pt'?'Saltar':'Skip';B.appendChild(skip);
+  /* geometria medida no clip (1280x720): a caixa no último frame */
+  const BOX=CLIPBOX;
+  let G={};
+  const place=()=>{const r=h.getBoundingClientRect(),k=r.width/BOX.w,W=innerWidth,H=innerHeight;
+    G={k,l:r.left-BOX.x*k,t:r.top+r.height/2-(BOX.y+BOX.h/2)*k,sy:r.height/(BOX.h*k)};
+    /* em ecrãs estreitos o clip começa mais pequeno, para a caixa vista de cima (mais larga) caber, e cresce até ao tamanho final */
+    G.s0=Math.min(1,W*.97/(790*k));
+    v.style.left=G.l+'px';v.style.top=G.t+'px';v.style.width=1280*k+'px';v.style.height=720*k+'px';
+    v.style.transformOrigin=`${(BOX.x+BOX.w/2)/1280*100}% ${(BOX.y+BOX.h/2)/720*100}%`;
+    if(!v.dataset.go)v.style.transform=`scale(${G.s0})`;
+    /* o cenário fixo alinha-se com o fundo do último frame do clip, para a passagem não mexer em nada */
+    const c=Math.max(W/1280,H/720),q=k/c;
+    bg.style.transition='none';bg.classList.add('al');bg.style.transform=`translate(${G.l-q*(W-1280*c)/2}px,${G.t-q*(H-720*c)/2}px) scale(${q})`};
+  place();
+  const settle=ms=>{bg.style.transition=`transform ${ms}ms cubic-bezier(.4,0,.2,1)`;bg.style.transform='none';setTimeout(()=>{bg.classList.remove('al');bg.style.transition=''},ms+50)};
+  const openUp=ms=>setTimeout(()=>{if(!h.classList.contains('open'))toggleHouse()},ms);
+  /* passagem: a caixa real aparece por cima do último frame, no mesmo sítio; o clip sai; as janelas acendem; a caixa abre */
+  const handoff=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);skip.remove();
+    B.classList.add('handoff');B.classList.remove('intro-v','intro-vgo');
+    setTimeout(()=>cw.classList.add('bye'),520);
+    setTimeout(lightUp,750);
+    setTimeout(()=>B.classList.remove('intro-on'),1500);
+    setTimeout(()=>{try{v.pause()}catch(e){}cw.remove();B.classList.remove('handoff');settle(3200)},2000);
+    openUp(3700)};
+  const finish=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);skip.remove();
+    h.classList.add('lit');cw.classList.add('bye','quick');setTimeout(()=>{try{v.pause()}catch(e){}cw.remove()},600);
+    B.classList.remove('intro-v','intro-vgo','intro-on','handoff');settle(900);openUp(700)};
+  skip.addEventListener('click',finish);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{place();cw.classList.add('on')}));
+  at(1000,()=>{v.dataset.go=1;v.style.transition='filter 1.5s cubic-bezier(.3,0,.2,1),transform 2.3s cubic-bezier(.45,0,.3,1) 1.45s';v.style.transform=`scale(1,${G.sy})`;
+    const p=v.play();if(p&&p.catch)p.catch(()=>finish())});
+  v.addEventListener('ended',()=>setTimeout(handoff,150));
+  at(1000+4100+900,handoff);
+}
+
+/* ---------- controlos ---------- */
+function toggleHouse(){const h=$('house'),o=h.classList.toggle('open');$('box3d').classList.toggle('is-open',o);$('grid').inert=!o;$('toggle').textContent=o?t().close:t().open}
+$('toggle').addEventListener('click',toggleHouse);
+$('doorL').addEventListener('click',toggleHouse);$('doorR').addEventListener('click',toggleHouse);
+$('sim').addEventListener('input',e=>{today=+e.target.value;render()});
+$('reset').addEventListener('click',()=>{opened.clear();save();render()});
+$('replay').addEventListener('click',playIntro);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('jif-lang',lang)}catch(e){}render()}));
+
+try{const sl=localStorage.getItem('jif-lang');if(sl==='en'||sl==='pt')lang=sl}catch(e){}
+if(location.hash==='#en')lang='en';
+today=availableDay(new Date());
+$('sim').value=today;
+drawFacades();render();
+if(document.body.classList.contains('intro-on'))playIntro();else lightUp();
+</script>
+</body>
+</html>
