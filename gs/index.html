@@ -40,6 +40,14 @@ img{max-width:none}
 .luz:hover i{transform:rotate(-35deg)}
 .noite .luz i{transform:rotate(180deg)}
 
+.marca{position:fixed;z-index:101;top:clamp(.35rem,1.2vw,.9rem);left:calc(50% - 2rem);width:4rem;height:4rem;border-radius:50%;opacity:0;transform-origin:50% 50%;transition:opacity .6s,top .3s,width .3s,height .3s,left .3s}
+.marca img{display:block;width:100%;height:100%}
+.pronto .marca{opacity:1}
+.rolou .marca{top:.05rem;left:calc(50% - 1.7rem);width:3.4rem;height:3.4rem}
+.noite .marca{background:radial-gradient(closest-side,#F4EFE8 80%,transparent)}
+.marca:hover img{transform:rotate(-12deg) scale(1.08)}
+.marca img{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+
 /* abertura */
 .abertura{position:relative;min-height:100svh;padding:calc(var(--pad) + 4.25rem) var(--pad) var(--pad);overflow:hidden}
 .estrelas{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background-image:radial-gradient(circle at 12% 18%,#F2E8D5 0 1.5px,transparent 2px),radial-gradient(circle at 31% 9%,#F2E8D5 0 1px,transparent 1.6px),radial-gradient(circle at 47% 26%,#F2E8D5 0 1.6px,transparent 2.2px),radial-gradient(circle at 63% 12%,#F2E8D5 0 1px,transparent 1.6px),radial-gradient(circle at 78% 30%,#F2E8D5 0 1.8px,transparent 2.4px),radial-gradient(circle at 90% 16%,#F2E8D5 0 1.2px,transparent 1.8px),radial-gradient(circle at 22% 42%,#F2E8D5 0 1px,transparent 1.6px),radial-gradient(circle at 70% 48%,#F2E8D5 0 1.3px,transparent 1.9px),radial-gradient(circle at 55% 58%,#F2E8D5 0 1px,transparent 1.5px),radial-gradient(circle at 8% 62%,#F2E8D5 0 1.4px,transparent 2px)}
@@ -158,6 +166,11 @@ img{max-width:none}
  .ritual{grid-template-columns:minmax(0,1fr) 12rem}
 }
 @media (max-width:600px){
+ .barra nav a.aqui span{display:none}
+ .barra nav a,.barra nav a.aqui{gap:0;min-width:36px;padding:0}
+ .barra nav{margin-left:-.4rem}
+ .marca,.rolou .marca{left:calc(50% - 1.5rem);width:3rem;height:3rem}
+ .marca{top:.55rem}
  .titulo h1,.titulo .nome{font-size:21.5vw}
  .soltos{grid-template-columns:repeat(2,auto);gap:3.5rem .5rem}
  .ritual{grid-template-columns:1fr}
@@ -172,7 +185,7 @@ img{max-width:none}
  .cap-fig{translate:-50% -50%;rotate:0deg}
  .entrada{display:none}
 }
-.entrada{position:fixed;inset:0;z-index:100;background:#F3EEE7;overflow:hidden;cursor:pointer;transition:opacity .9s ease,visibility 0s .9s}
+.entrada{position:fixed;inset:0;z-index:100;background:#F4EFE8;overflow:hidden;cursor:pointer;transition:opacity .9s ease,visibility 0s .9s}
 .entrada video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(250vw,215vh);max-width:none;aspect-ratio:16/9;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
 .entrada.sai{opacity:0;visibility:hidden}
 html.abre,html.abre body{overflow:hidden}
@@ -183,14 +196,25 @@ html.abre,html.abre body{overflow:hidden}
 <script>
 (function(){
   var o=document.getElementById('entrada'),v=o.querySelector('video'),h=document.documentElement,feito=false;
-  function fim(){if(feito)return;feito=true;o.classList.add('sai');h.classList.remove('abre');h.classList.add('pronto');setTimeout(function(){o.remove()},1000)}
+  function voa(){
+    var m=document.querySelector('.marca');if(!m)return;
+    var q=v.getBoundingClientRect(),k=q.width/1920,a=m.getBoundingClientRect();
+    var dx=q.left+946*k-(a.left+a.width/2),dy=q.top+525*k-(a.top+a.height/2);
+    m.style.transition='none';m.style.opacity='1';
+    m.style.transform='translate('+dx+'px,'+dy+'px) scale('+(420*k/a.width)+')';
+    m.offsetWidth;v.style.visibility='hidden';
+    m.style.transition='transform 1.15s cubic-bezier(.65,0,.2,1)';m.style.transform='none';
+    setTimeout(function(){m.style.transition='';m.style.transform='';m.style.opacity=''},1300);
+  }
+  function fim(e){if(feito)return;feito=true;if(e&&e.type==='ended')voa();o.classList.add('sai');h.classList.remove('abre');h.classList.add('pronto');setTimeout(function(){o.remove()},1000)}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){feito=true;o.remove();h.classList.add('pronto');return}
   h.classList.add('abre');
   v.addEventListener('ended',fim);v.addEventListener('error',fim);o.addEventListener('click',fim);
-  var p=v.play();if(p&&p.catch)p.catch(fim);
-  setTimeout(fim,8000);
+  var p=v.play();if(p&&p.catch)p.catch(function(){fim()});
+  setTimeout(function(){fim()},8000);
 })();
 </script>
+<a class="marca" href="#" aria-label="CMYK, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"></a>
 <div class="barra">
 <nav aria-label="Os quatro Seres do Sonho"><a href="#sopro" data-cap="sopro" title="Sopro" aria-label="Sopro" style="--cor:#00AEEF"><i aria-hidden="true"></i><span>Sopro</span></a><a href="#buzio" data-cap="buzio" title="Búzio" aria-label="Búzio" style="--cor:#EC008C"><i aria-hidden="true"></i><span>Búzio</span></a><a href="#lume" data-cap="lume" title="Lume" aria-label="Lume" style="--cor:#FFC800"><i aria-hidden="true"></i><span>Lume</span></a><a href="#breu" data-cap="breu" title="Breu" aria-label="Breu" style="--cor:#141414"><i aria-hidden="true"></i><span>Breu</span></a></nav>
 <button class="luz" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Apagar a luz</span></button>
