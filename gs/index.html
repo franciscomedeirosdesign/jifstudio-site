@@ -49,7 +49,7 @@ img{max-width:none}
 .titulo .nome{position:absolute;left:0;top:0;font-size:11.6vw;letter-spacing:-.015em;white-space:nowrap;color:var(--cor,var(--bege));opacity:0;transition:opacity .25s;pointer-events:none}
 .abertura[data-ser] .titulo h1{opacity:0}
 .abertura[data-ser] .titulo .nome{opacity:1}
-.intro{position:relative;z-index:1;max-width:30ch;margin:1.5rem 0 0;font-weight:500;font-size:clamp(1.1rem,1.7vw,1.5rem);line-height:1.35}
+.intro{position:relative;z-index:1;max-width:18ch;margin:1.25rem 0 0;font-weight:600;font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:1.15}
 .desce{position:absolute;z-index:4;left:var(--pad);bottom:var(--pad);display:inline-flex;align-items:center;gap:.6rem;font-weight:600;text-decoration:none}
 .desce i{width:44px;height:44px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center;animation:pulo 1.8s ease-in-out infinite}
 .desce svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -83,6 +83,11 @@ img{max-width:none}
 .faixa:hover div{animation-play-state:paused}
 @keyframes rolar{to{transform:translateX(-50%)}}
 
+.conto{padding:clamp(4rem,10vw,9rem) var(--pad);display:grid;gap:clamp(1.25rem,2.5vw,2.25rem);border-top:3px solid var(--texto);transition:border-color 1.2s}
+.conto p{margin:0;max-width:26ch;font-weight:500;font-size:clamp(1.5rem,3.1vw,2.75rem);line-height:1.2}
+.conto p:nth-child(even){justify-self:end}
+.conto .lettering span{display:block;white-space:nowrap}
+.conto .lettering{max-width:none;justify-self:start!important;font-weight:700;font-size:clamp(2.4rem,10.5vw,10.5rem);line-height:.9;letter-spacing:-.015em;margin-block:.15em}
 /* capítulos */
 .cap{display:grid;grid-template-columns:5fr 7fr;align-items:start;scroll-margin-top:0}
 .cap.vira{grid-template-columns:7fr 5fr}
@@ -133,7 +138,7 @@ img{max-width:none}
  .abertura{display:flex;flex-direction:column;padding-bottom:1.5rem}
  .titulo h1,.titulo .nome{font-size:clamp(4rem,15.5vw,8.5rem);white-space:normal;line-height:.86}
  .titulo h1 span{display:block}
- .intro{font-size:clamp(1.1rem,2.6vw,1.4rem);max-width:28ch}
+ .intro{font-size:clamp(1.3rem,3.4vw,1.8rem);max-width:none}
  .desce{display:none}
  .soltos{position:relative;inset:auto;flex:1;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-around;align-items:end;align-content:center;gap:4rem 1rem;margin-top:2.5rem;padding-bottom:3rem;pointer-events:auto}
  .ser{position:relative;left:auto;bottom:auto;margin:0;translate:var(--jx,0) var(--jy,0);transition:none}
@@ -197,15 +202,22 @@ html.abre,html.abre body{overflow:hidden}
 <h1 class="lettering"><span>Seres </span><span>do Sonho</span></h1>
 <div class="lettering nome" aria-hidden="true"></div>
 </div>
-<p class="intro">Quatro seres que nasceram na oficina do Tio CMYK. De noite, afastam os sonhos maus.</p>
+<p class="intro">Os seres que não vêm nos livros</p>
 <div class="soltos">
 <a class="ser ser-sopro" href="#sopro" data-nome="Sopro" style="--cor:#00AEEF;--i:0;--ar:0.707"><span class="cai"><span class="bob"><img class="fig" src="sopro/3d.webp" alt="" width="537" height="760"></span></span><span class="lettering etq">Sopro</span></a>
 <a class="ser ser-buzio" href="#buzio" data-nome="Búzio" style="--cor:#EC008C;--i:1;--ar:1.328"><span class="cai"><span class="bob"><img class="fig" src="buzio/3d.webp" alt="" width="676" height="509"></span></span><span class="lettering etq">Búzio</span></a>
 <a class="ser ser-lume" href="#lume" data-nome="Lume" style="--cor:#FFC800;--i:2;--ar:0.874"><span class="cai"><span class="bob"><img class="fig" src="lume/3d.webp" alt="" width="664" height="760"></span></span><span class="lettering etq">Lume</span></a>
 <a class="ser ser-breu" href="#breu" data-nome="Breu" style="--cor:#141414;--i:3;--ar:0.203"><span class="cai"><span class="bob"><img class="fig" src="breu/3d.webp" alt="" width="154" height="760"></span></span><span class="lettering etq">Breu</span></a>
 </div>
-<a class="desce" href="#sopro"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
+<a class="desce" href="#conto"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
 </header>
+<section class="conto" id="conto" aria-label="Os seres que não vêm nos livros">
+<p>Era uma vez quatro seres que não vêm em livro nenhum.</p>
+<p>Não são porquinhos. Não são ouriços. Não são caracóis. São um bocadinho de tudo!</p>
+<p class="lettering"><span>Chamam-se </span><span>Seres do Sonho.</span></p>
+<p>Nasceram na oficina do Tio CMYK, devagarinho, devagarinho, uma camada de cada vez.</p>
+<p>Quando nasceram, estavam a dormir. Então o Tio CMYK pegou no pincel e... zás! Com a tinta, acordaram.</p>
+</section>
 <section class="cap" id="sopro" style="--cor:#00AEEF">
 <div class="cap-arte"><img class="arte" src="sopro/arte.webp" alt="" width="838" height="1191" loading="lazy" decoding="async"><img class="cap-fig" style="--far:0.707" src="sopro/3d.webp" alt="Sopro, o Ser do Sonho ciano" width="537" height="760" loading="lazy"></div>
 <div class="cap-texto">
