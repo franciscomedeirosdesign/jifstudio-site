@@ -202,6 +202,8 @@ img{max-width:none}
 .cap.visto h2{scale:1;opacity:1}
 .cap p{margin:0;max-width:34rem}
 .cap .lead{font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.35;font-weight:500}
+.cap .origem{font-size:1rem;max-width:30rem;margin-top:.4rem}
+.cap .origem b{display:block;font-weight:700}
 .ritual{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,3vw,3rem);align-items:center;margin-top:1.5rem;max-width:44rem}
 .cap h3{font-size:1.6rem;font-weight:600;line-height:1.1;margin:0 0 1rem}
 .cap ol{list-style:none;counter-reset:passo;margin:0;padding:0;display:grid;gap:.9rem;font-weight:500}
@@ -247,7 +249,7 @@ img{max-width:none}
  .cap-texto,.cap.vira .cap-texto{min-height:0;padding:0 var(--pad) 4.5rem;align-items:stretch;max-width:46rem;margin-inline:auto;width:100%}
  .cap h2,.cap.vira h2{font-size:clamp(5.5rem,25vw,12rem);margin:-.55em 0 .3rem;align-self:flex-start;transform-origin:left bottom}
  #buzio h2{font-size:clamp(5rem,23vw,12rem)}
- #sopro h2{font-size:clamp(4.5rem,20vw,11rem)}
+ #zefiro h2{font-size:clamp(4.5rem,20vw,11rem)}
  .tinta{order:-1;position:absolute;top:calc(-1 * min(74svh,110vw) + 4.5rem);left:var(--pad);color:var(--tinta)}
  .escuro .tinta{color:var(--bege)}
  .escuro .tinta b{border-color:var(--bege)}
@@ -306,7 +308,7 @@ html.abre,html.abre body{overflow:hidden}
 </script>
 <a class="marca" href="#" aria-label="CMYK, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"></a>
 <div class="barra">
-<nav aria-label="Os quatro Seres do Sonho"><a href="#sopro" data-cap="sopro" title="Zéfiro" aria-label="Zéfiro" style="--cor:#00AEEF"><i aria-hidden="true"></i><span>Zéfiro</span></a><a href="#buzio" data-cap="buzio" title="Búzio" aria-label="Búzio" style="--cor:#EC008C"><i aria-hidden="true"></i><span>Búzio</span></a><a href="#lume" data-cap="lume" title="Lume" aria-label="Lume" style="--cor:#FFC800"><i aria-hidden="true"></i><span>Lume</span></a><a href="#breu" data-cap="breu" title="Breu" aria-label="Breu" style="--cor:#141414"><i aria-hidden="true"></i><span>Breu</span></a></nav>
+<nav aria-label="Os quatro Seres do Sonho"><a href="#zefiro" data-cap="zefiro" title="Zéfiro" aria-label="Zéfiro" style="--cor:#00AEEF"><i aria-hidden="true"></i><span>Zéfiro</span></a><a href="#buzio" data-cap="buzio" title="Búzio" aria-label="Búzio" style="--cor:#EC008C"><i aria-hidden="true"></i><span>Búzio</span></a><a href="#lume" data-cap="lume" title="Lume" aria-label="Lume" style="--cor:#FFC800"><i aria-hidden="true"></i><span>Lume</span></a><a href="#breu" data-cap="breu" title="Breu" aria-label="Breu" style="--cor:#141414"><i aria-hidden="true"></i><span>Breu</span></a></nav>
 <button class="luz" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Apagar a luz</span></button>
 </div>
 <main>
@@ -319,7 +321,7 @@ html.abre,html.abre body{overflow:hidden}
 <p class="intro">Os seres que não vêm nos livros</p>
 <a class="desce" href="#conto"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
 <div class="soltos">
-<a class="ser ser-sopro" href="#sopro" data-nome="Zéfiro" style="--cor:#00AEEF;--i:0;--ar:0.707"><span class="cai"><span class="bob"><img class="fig" src="sopro/3d.webp" alt="" width="537" height="760"></span></span><span class="lettering etq">Zéfiro</span></a>
+<a class="ser ser-zefiro" href="#zefiro" data-nome="Zéfiro" style="--cor:#00AEEF;--i:0;--ar:0.707"><span class="cai"><span class="bob"><img class="fig" src="zefiro/3d.webp" alt="" width="537" height="760"></span></span><span class="lettering etq">Zéfiro</span></a>
 <a class="ser ser-buzio" href="#buzio" data-nome="Búzio" style="--cor:#EC008C;--i:1;--ar:1.328"><span class="cai"><span class="bob"><img class="fig" src="buzio/3d.webp" alt="" width="676" height="509"></span></span><span class="lettering etq">Búzio</span></a>
 <a class="ser ser-lume" href="#lume" data-nome="Lume" style="--cor:#FFC800;--i:2;--ar:0.874"><span class="cai"><span class="bob"><img class="fig" src="lume/3d.webp" alt="" width="664" height="760"></span></span><span class="lettering etq">Lume</span></a>
 <a class="ser ser-breu" href="#breu" data-nome="Breu" style="--cor:#141414;--i:3;--ar:0.203"><span class="cai"><span class="bob"><img class="fig" src="breu/3d.webp" alt="" width="154" height="760"></span></span><span class="lettering etq">Breu</span></a>
@@ -354,19 +356,20 @@ html.abre,html.abre body{overflow:hidden}
 <div class="comando"><button class="toca" type="button" aria-label="Ver a animação"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ip" d="M5 2.5v15l12-7.5z"/><path class="ipa" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.500z"/></svg><span>Ver a animação</span></button><div class="marcas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 </section>
-<section class="cap" id="sopro" style="--cor:#00AEEF">
-<div class="cap-arte"><img class="arte" src="sopro/arte.webp" alt="" width="838" height="1191" loading="lazy" decoding="async"><img class="cap-fig" style="--far:0.707" src="sopro/3d.webp" alt="Zéfiro, o Ser do Sonho ciano" width="537" height="760" loading="lazy"></div>
+<section class="cap" id="zefiro" style="--cor:#00AEEF">
+<div class="cap-arte"><img class="arte" src="zefiro/arte.webp" alt="" width="838" height="1191" loading="lazy" decoding="async"><img class="cap-fig" style="--far:0.707" src="zefiro/3d.webp" alt="Zéfiro, o Ser do Sonho ciano" width="537" height="760" loading="lazy"></div>
 <div class="cap-texto">
 <p class="tinta"><b aria-hidden="true">C</b>Tinta ciano</p>
 <h2 class="lettering">Zéfiro</h2>
 <p class="lead">O Zéfiro nasceu na oficina do Tio CMYK. É azul como o céu. Tem uma tromba comprida e antenas às ondas nas costas.</p>
 <p>Quando vem um sonho mau, o Zéfiro enche a barriga de ar e sopra com a tromba. O sonho mau voa pela janela fora, para muito longe! E as antenas das costas dizem-lhe adeus, a abanar.</p>
+<p class="origem"><b>De onde vem o nome?</b> «Zéfiro» vem do grego <i lang="el-Latn">Zéphyros</i>, o vento do oeste. É o nome de uma brisa suave.</p>
 <div class="ritual">
 <div>
 <h3>Antes de dormir</h3>
 <ol><li>Respira fundo e sopra devagarinho, como o Zéfiro. Fffff!</li><li>Diz baixinho: «Boa noite, Zéfiro!»</li></ol>
 </div>
-<video controls playsinline preload="none" poster="sopro/poster.jpg" src="sopro/sopro.mp4" aria-label="Vídeo do Zéfiro"></video>
+<video controls playsinline preload="none" poster="zefiro/poster.jpg" src="zefiro/zefiro.mp4" aria-label="Vídeo do Zéfiro"></video>
 </div>
 </div>
 </section>
@@ -377,6 +380,7 @@ html.abre,html.abre body{overflow:hidden}
 <h2 class="lettering">Búzio</h2>
 <p class="lead">O Búzio nasceu na oficina do Tio CMYK. É magenta como uma concha do mar. Tem bolinhas nas costas.</p>
 <p>Quando vem um sonho mau, o Búzio apanha-o e enrola, enrola, enrola... até ele ficar pequenino como uma ervilha. Um sonho mau é só um sonho bom todo despenteado. Bem enroladinho, fica penteadinho. De manhã já é um sonho bom, e o Búzio guarda-o numa bolinha das costas.</p>
+<p class="origem"><b>De onde vem o nome?</b> «Búzio» vem do latim <i lang="la">bucina</i>, uma corneta. É a concha em espiral onde se ouve o mar.</p>
 <div class="ritual">
 <div>
 <h3>Antes de dormir</h3>
@@ -393,6 +397,7 @@ html.abre,html.abre body{overflow:hidden}
 <h2 class="lettering">Lume</h2>
 <p class="lead">O Lume nasceu na oficina do Tio CMYK. É amarelo como uma luzinha. Tem duas antenas muito compridas. Com elas, sente os sonhos a chegar. Mesmo de longe!</p>
 <p>De noite, quando vem um sonho mau, as antenas começam a tremer. Trrrr, trrrr! Então o Lume acende uma luzinha dentro da barriga. O sonho mau não gosta de luz. Fica todo baralhado e já não sabe onde é a porta!</p>
+<p class="origem"><b>De onde vem o nome?</b> «Lume» vem do latim <i lang="la">lumen</i>, que quer dizer luz. É a palavra antiga para o fogo aceso.</p>
 <div class="ritual">
 <div>
 <h3>Antes de dormir</h3>
@@ -409,6 +414,7 @@ html.abre,html.abre body{overflow:hidden}
 <h2 class="lettering">Breu</h2>
 <p class="lead">O Breu nasceu na oficina do Tio CMYK. É preto como a noite. É alto, alto, alto, e tem três pontas na cabeça, como uma coroa.</p>
 <p>Quando vem um sonho mau, o Breu abre o escuro como um cobertor e tapa-te todo. O sonho mau procura aqui, procura ali... Onde está? Não te encontra, e vai-se embora. O escuro não mete medo: é só o Breu a tomar conta de ti.</p>
+<p class="origem"><b>De onde vem o nome?</b> «Breu» vem do francês <i lang="fr">brai</i>, um alcatrão muito preto. Por isso se diz «escuro como breu».</p>
 <div class="ritual">
 <div>
 <h3>Antes de dormir</h3>
@@ -420,7 +426,7 @@ html.abre,html.abre body{overflow:hidden}
 </section>
 <footer class="fim">
 <p class="lettering">Boa noite.<br>Bons sonhos.</p>
-<div class="fila"><a href="#sopro" aria-label="Zéfiro" class="ser-sopro" style="--cor:#00AEEF"><img src="sopro/3d.webp" alt="" width="537" height="760" loading="lazy"></a><a href="#buzio" aria-label="Búzio" class="ser-buzio" style="--cor:#EC008C"><img src="buzio/3d.webp" alt="" width="676" height="509" loading="lazy"></a><a href="#lume" aria-label="Lume" class="ser-lume" style="--cor:#FFC800"><img src="lume/3d.webp" alt="" width="664" height="760" loading="lazy"></a><a href="#breu" aria-label="Breu" class="ser-breu" style="--cor:#141414"><img src="breu/3d.webp" alt="" width="154" height="760" loading="lazy"></a></div>
+<div class="fila"><a href="#zefiro" aria-label="Zéfiro" class="ser-zefiro" style="--cor:#00AEEF"><img src="zefiro/3d.webp" alt="" width="537" height="760" loading="lazy"></a><a href="#buzio" aria-label="Búzio" class="ser-buzio" style="--cor:#EC008C"><img src="buzio/3d.webp" alt="" width="676" height="509" loading="lazy"></a><a href="#lume" aria-label="Lume" class="ser-lume" style="--cor:#FFC800"><img src="lume/3d.webp" alt="" width="664" height="760" loading="lazy"></a><a href="#breu" aria-label="Breu" class="ser-breu" style="--cor:#141414"><img src="breu/3d.webp" alt="" width="154" height="760" loading="lazy"></a></div>
 <p><span>Feito à mão, camada a camada, na oficina do Tio CMYK.</span><a href="#">Voltar ao início</a></p>
 </footer>
 </main>
