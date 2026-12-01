@@ -94,8 +94,49 @@ img{max-width:none}
 .conto{padding:clamp(4rem,10vw,9rem) var(--pad);display:grid;gap:clamp(1.25rem,2.5vw,2.25rem);border-top:3px solid var(--texto);transition:border-color 1.2s}
 .conto p{margin:0;max-width:26ch;font-weight:500;font-size:clamp(1.5rem,3.1vw,2.75rem);line-height:1.2}
 .conto p:nth-child(even){justify-self:end}
-.conto .lettering span{display:block;white-space:nowrap}
+.conto .lettering>span{white-space:nowrap}
 .conto .lettering{max-width:none;justify-self:start!important;font-weight:700;font-size:clamp(2.4rem,10.5vw,10.5rem);line-height:.9;letter-spacing:-.015em;margin-block:.15em}
+/* conto: animação tipográfica (só quando há JS e movimento permitido) */
+.conto span,.conto b{display:inline-block}
+.conto .tudo{display:inline}
+.conto .dev,.conto .cmyk,.conto .acorda{white-space:nowrap}
+.conto .lettering>span{display:block}
+.quatro{position:relative}
+.quatro i{position:absolute;top:-.3em;left:calc(var(--n) * .42em + .12em);width:.26em;height:.26em;border-radius:50%;background:var(--c);border:.05em solid var(--texto)}
+.quatro i:nth-child(1){--n:0}.quatro i:nth-child(2){--n:1}.quatro i:nth-child(3){--n:2}.quatro i:nth-child(4){--n:3}
+.nao{position:relative}
+.tudo .p{font-weight:700}
+.cmyk b{color:var(--c);font-weight:700;-webkit-text-stroke:.035em var(--texto);paint-order:stroke fill}
+.camadas{font-weight:700;text-shadow:.045em .045em 0 #00AEEF,.09em .09em 0 #EC008C,.135em .135em 0 #FFC800}
+.zas{font-weight:700;color:#EC008C;-webkit-text-stroke:.05em var(--texto);paint-order:stroke fill;rotate:-6deg;font-size:1.25em;margin-inline:.1em}
+.acorda .l{font-weight:700}
+.mexe .conto p :is(.w,.p,.l,.quatro i,.dorme,.zas,.camadas),.mexe .conto .cmyk b{animation-duration:.55s;animation-timing-function:cubic-bezier(.25,1.4,.45,1);animation-fill-mode:both;animation-delay:var(--t,0s);animation-play-state:paused}
+.mexe .conto p.vivo :is(.w,.p,.l,.quatro i,.dorme,.zas,.camadas),.mexe .conto p.vivo .cmyk b{animation-play-state:running}
+.mexe .conto .w{animation-name:sobe}
+.mexe .conto .quatro i{animation-name:pinga}
+.mexe .conto .nao{animation:abana .8s ease-out var(--t) both paused}
+.mexe .conto p.vivo .nao{animation-play-state:running}
+.mexe .conto .p{animation-name:salta}
+.mexe .conto .t3 .l{animation-name:cai-letra;animation-duration:.7s}
+.mexe .conto .cmyk b{animation-name:tinta;animation-duration:.5s}
+.mexe .conto .dev .l{animation-name:surge;animation-duration:.9s;animation-timing-function:ease-out}
+.mexe .conto .camadas{animation-name:camadas;animation-duration:1.5s;animation-timing-function:steps(1,end)}
+.mexe .conto .dorme{animation-name:dorme;animation-duration:1.6s;animation-timing-function:ease-in-out}
+.mexe .conto .zas{animation-name:zas;animation-duration:.6s}
+.mexe .conto .acorda .l{animation-name:acorda;animation-duration:.6s}
+@keyframes sobe{from{opacity:0;transform:translateY(.7em) rotate(4deg)}}
+@keyframes pinga{from{opacity:0;transform:translateY(-1.2em) scale(.2)}}
+@keyframes abana{0%{opacity:0;transform:translateY(.7em)}35%{opacity:1;transform:none}50%{transform:translateX(-.14em) rotate(-2.5deg)}65%{transform:translateX(.14em) rotate(2.5deg)}82%{transform:translateX(-.08em) rotate(-1deg)}100%{transform:none}}
+@keyframes salta{from{opacity:0;transform:translateY(.9em) scale(.4) rotate(-12deg)}}
+@keyframes cai-letra{from{opacity:0;transform:translateY(-1.1em) rotate(calc((var(--k) - 4) * 5deg))}}
+@keyframes tinta{from{color:var(--texto);-webkit-text-stroke-color:transparent;transform:scale(.6)}}
+@keyframes surge{from{opacity:0;transform:translateX(-.3em)}}
+@keyframes camadas{0%{opacity:0;text-shadow:none}15%{opacity:1;text-shadow:none}40%{text-shadow:.045em .045em 0 #00AEEF}70%{text-shadow:.045em .045em 0 #00AEEF,.09em .09em 0 #EC008C}100%{text-shadow:.045em .045em 0 #00AEEF,.09em .09em 0 #EC008C,.135em .135em 0 #FFC800}}
+@keyframes dorme{0%{opacity:0;transform:none}40%{opacity:.45;transform:rotate(4deg) translateY(.06em)}100%{opacity:.45;transform:rotate(4deg) translateY(.06em)}}
+.dorme{opacity:.45;transform:rotate(4deg) translateY(.06em);transform-origin:0 100%}
+@keyframes zas{0%{opacity:0;transform:scale(0) rotate(-40deg)}60%{opacity:1;transform:scale(1.7) rotate(8deg)}100%{transform:none}}
+@keyframes acorda{0%{opacity:0;transform:translateY(.5em)}50%{opacity:1;transform:translateY(-.45em) rotate(calc((var(--k) - 4) * 3deg))}100%{transform:none}}
+
 /* capítulos */
 .cap{display:grid;grid-template-columns:5fr 7fr;align-items:start;scroll-margin-top:0}
 .cap.vira{grid-template-columns:7fr 5fr}
@@ -208,6 +249,7 @@ html.abre,html.abre body{overflow:hidden}
   }
   function fim(e){if(feito)return;feito=true;if(e&&e.type==='ended')voa();o.classList.add('sai');h.classList.remove('abre');h.classList.add('pronto');setTimeout(function(){o.remove()},1000)}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){feito=true;o.remove();h.classList.add('pronto');return}
+  h.classList.add('mexe');
   h.classList.add('abre');
   v.addEventListener('ended',fim);v.addEventListener('error',fim);o.addEventListener('click',fim);
   var p=v.play();if(p&&p.catch)p.catch(function(){fim()});
@@ -236,11 +278,11 @@ html.abre,html.abre body{overflow:hidden}
 <a class="desce" href="#conto"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
 </header>
 <section class="conto" id="conto" aria-label="Os seres que não vêm nos livros">
-<p>Era uma vez quatro seres que não vêm em livro nenhum.</p>
-<p>Não são porquinhos. Não são ouriços. Não são caracóis. São um bocadinho de tudo!</p>
-<p class="lettering"><span>Chamam-se </span><span>Seres do Sonho.</span></p>
-<p>Nasceram na oficina do Tio CMYK, devagarinho, devagarinho, uma camada de cada vez.</p>
-<p>Quando nasceram, estavam a dormir. Então o Tio CMYK pegou no pincel e... zás! Com a tinta, acordaram.</p>
+<p class="t1"><span class="w" style="--t:0.00s">Era</span> <span class="w" style="--t:0.09s">uma</span> <span class="w" style="--t:0.18s">vez</span> <span class="w quatro" style="--t:0.27s">quatro<i style="--c:#00AEEF;--t:0.62s"></i><i style="--c:#EC008C;--t:0.74s"></i><i style="--c:#FFC800;--t:0.86s"></i><i style="--c:var(--texto);--t:0.98s"></i></span> <span class="w" style="--t:0.97s">seres</span> <span class="w" style="--t:1.06s">que</span> <span class="w" style="--t:1.15s">não</span> <span class="w" style="--t:1.24s">vêm</span> <span class="w" style="--t:1.33s">em</span> <span class="w" style="--t:1.42s">livro</span> <span class="w" style="--t:1.51s">nenhum.</span></p>
+<p class="t2"><span class="nao" style="--t:0.00s">Não são porquinhos.</span> <span class="nao" style="--t:0.75s">Não são ouriços.</span> <span class="nao" style="--t:1.50s">Não são caracóis.</span> <span class="tudo"><span class="p" style="--t:2.50s">São</span> <span class="p" style="--t:2.60s">um</span> <span class="p" style="--t:2.70s">bocadinho</span> <span class="p" style="--t:2.80s">de</span> <span class="p" style="--t:2.90s">tudo!</span></span></p>
+<p class="lettering t3"><span><span class="l" style="--t:0.00s;--k:0">C</span><span class="l" style="--t:0.05s;--k:1">h</span><span class="l" style="--t:0.10s;--k:2">a</span><span class="l" style="--t:0.15s;--k:3">m</span><span class="l" style="--t:0.20s;--k:4">a</span><span class="l" style="--t:0.25s;--k:5">m</span><span class="l" style="--t:0.30s;--k:6">-</span><span class="l" style="--t:0.35s;--k:7">s</span><span class="l" style="--t:0.40s;--k:8">e</span> </span><span><span class="l" style="--t:0.55s;--k:0">S</span><span class="l" style="--t:0.61s;--k:1">e</span><span class="l" style="--t:0.67s;--k:2">r</span><span class="l" style="--t:0.73s;--k:3">e</span><span class="l" style="--t:0.79s;--k:4">s</span> <span class="l" style="--t:0.91s;--k:6">d</span><span class="l" style="--t:0.97s;--k:7">o</span> <span class="l" style="--t:1.09s;--k:9">S</span><span class="l" style="--t:1.15s;--k:10">o</span><span class="l" style="--t:1.21s;--k:11">n</span><span class="l" style="--t:1.27s;--k:12">h</span><span class="l" style="--t:1.33s;--k:13">o</span><span class="l" style="--t:1.39s;--k:14">.</span></span></p>
+<p class="t4"><span class="w" style="--t:0.00s">Nasceram</span> <span class="w" style="--t:0.08s">na</span> <span class="w" style="--t:0.16s">oficina</span> <span class="w" style="--t:0.24s">do</span> <span class="w" style="--t:0.32s">Tio</span> <span class="cmyk"><b style="--c:#00AEEF;--t:0.50s">C</b><b style="--c:#EC008C;--t:0.66s">M</b><b style="--c:#FFC800;--t:0.82s">Y</b><b style="--c:var(--texto);--t:0.98s">K</b></span>, <span class="dev"><span class="l" style="--t:1.30s;--k:0">d</span><span class="l" style="--t:1.37s;--k:1">e</span><span class="l" style="--t:1.44s;--k:2">v</span><span class="l" style="--t:1.51s;--k:3">a</span><span class="l" style="--t:1.58s;--k:4">g</span><span class="l" style="--t:1.65s;--k:5">a</span><span class="l" style="--t:1.72s;--k:6">r</span><span class="l" style="--t:1.79s;--k:7">i</span><span class="l" style="--t:1.86s;--k:8">n</span><span class="l" style="--t:1.93s;--k:9">h</span><span class="l" style="--t:2.00s;--k:10">o</span><span class="l" style="--t:2.07s;--k:11">,</span></span> <span class="dev"><span class="l" style="--t:2.39s;--k:0">d</span><span class="l" style="--t:2.50s;--k:1">e</span><span class="l" style="--t:2.61s;--k:2">v</span><span class="l" style="--t:2.72s;--k:3">a</span><span class="l" style="--t:2.83s;--k:4">g</span><span class="l" style="--t:2.94s;--k:5">a</span><span class="l" style="--t:3.05s;--k:6">r</span><span class="l" style="--t:3.16s;--k:7">i</span><span class="l" style="--t:3.27s;--k:8">n</span><span class="l" style="--t:3.38s;--k:9">h</span><span class="l" style="--t:3.49s;--k:10">o</span><span class="l" style="--t:3.60s;--k:11">,</span></span> <span class="camadas" style="--t:4.01s">uma camada de cada vez.</span></p>
+<p class="t5"><span class="w" style="--t:0.00s">Quando</span> <span class="w" style="--t:0.08s">nasceram,</span> <span class="w" style="--t:0.16s">estavam</span> <span class="dorme" style="--t:0.24s">a dormir.</span> <span class="w" style="--t:1.14s">Então</span> <span class="w" style="--t:1.22s">o</span> <span class="w" style="--t:1.30s">Tio</span> <span class="w" style="--t:1.38s">CMYK</span> <span class="w" style="--t:1.46s">pegou</span> <span class="w" style="--t:1.54s">no</span> <span class="w" style="--t:1.62s">pincel</span> <span class="w" style="--t:1.70s">e...</span> <span class="zas" style="--t:2.14s">zás!</span> <span class="w" style="--t:2.74s">Com</span> <span class="w" style="--t:2.84s">a</span> <span class="w" style="--t:2.94s">tinta,</span> <span class="acorda"><span class="l" style="--t:3.14s;--k:0">a</span><span class="l" style="--t:3.20s;--k:1">c</span><span class="l" style="--t:3.26s;--k:2">o</span><span class="l" style="--t:3.32s;--k:3">r</span><span class="l" style="--t:3.38s;--k:4">d</span><span class="l" style="--t:3.44s;--k:5">a</span><span class="l" style="--t:3.50s;--k:6">r</span><span class="l" style="--t:3.56s;--k:7">a</span><span class="l" style="--t:3.62s;--k:8">m</span><span class="l" style="--t:3.68s;--k:9">.</span></span></p>
 </section>
 <section class="cap" id="sopro" style="--cor:#00AEEF">
 <div class="cap-arte"><img class="arte" src="sopro/arte.webp" alt="" width="838" height="1191" loading="lazy" decoding="async"><img class="cap-fig" style="--far:0.707" src="sopro/3d.webp" alt="Sopro, o Ser do Sonho ciano" width="537" height="760" loading="lazy"></div>
@@ -358,6 +400,11 @@ html.abre,html.abre body{overflow:hidden}
     ab.addEventListener('pointerleave',function(){ab.style.setProperty('--mx',0);ab.style.setProperty('--my',0)});
   }
   // capítulos: nome que salta, figura que acompanha o scroll, barra que marca onde estamos
+  var ps=document.querySelectorAll('.conto p');
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vivo');io2.unobserve(x.target)}})},{threshold:.6,rootMargin:'0px 0px -8% 0px'});
+    ps.forEach(function(e){io2.observe(e)});
+  }else document.documentElement.classList.remove('mexe');
   var caps=[].slice.call(document.querySelectorAll('.cap')),links=document.querySelectorAll('.barra nav a');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visto')})},{threshold:.25});
