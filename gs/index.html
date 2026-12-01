@@ -102,7 +102,7 @@ img{max-width:none}
 .conto .tit{font-size:clamp(2.4rem,10.4vw,11rem);white-space:nowrap;letter-spacing:-.015em}
 .zas{font-weight:700;font-size:clamp(2.1rem,7.4vw,7.5rem);line-height:1}
 .lin,.lin>span{display:block}
-.marcas{display:none}
+.comando{display:none}
 .mexe .conto{height:560svh;border:0}
 .mexe .palco{position:sticky;top:0;height:100svh;padding:0;display:block;overflow:hidden}
 .mexe .palco::before,.mexe .palco::after{content:"";position:absolute;left:0;right:0;height:9svh;background:var(--texto);z-index:3;transform:scaleY(0);transition:transform .7s cubic-bezier(.7,0,.2,1)}
@@ -159,7 +159,15 @@ img{max-width:none}
 .mexe .zas{position:absolute;inset:-9svh 0;z-index:4;display:grid;place-items:center;background:var(--texto);color:var(--fundo);font-size:clamp(6rem,34vw,30rem);opacity:0;pointer-events:none}
 .mexe .on .zas{animation:clarao .42s steps(1,end) 3.2s forwards}
 .mexe .on .zas span{display:block;animation:cresce .42s linear 3.2s both}
-.mexe .marcas{position:absolute;z-index:5;left:0;right:0;bottom:calc(4.5svh - 2px);display:flex;justify-content:center;gap:.5rem}
+.mexe .comando{position:absolute;z-index:5;left:0;right:0;bottom:0;height:9svh;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 var(--pad)}
+.mexe .marcas{display:flex;justify-content:center;gap:.5rem}
+.toca{position:absolute;left:var(--pad);top:50%;translate:0 -50%;display:inline-flex;align-items:center;gap:.6rem;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--fundo);font:600 1rem Fredoka,system-ui,sans-serif;cursor:pointer}
+.toca svg{width:1.5rem;height:1.5rem;fill:currentColor;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.toca:hover svg{transform:scale(1.2)}
+.toca .ipa,.toca.a .ip{display:none}
+.toca.a .ipa{display:block}
+.toca:focus-visible{outline-color:var(--fundo)}
+@media (max-width:600px){.toca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .mexe .marcas i{width:1.4rem;height:4px;border-radius:2px;background:var(--fundo);opacity:.35;transition:opacity .3s,width .3s}
 .mexe .marcas i.on{opacity:1;width:2.6rem}
 .cinema .barra{background:none;box-shadow:none}
@@ -342,7 +350,7 @@ html.abre,html.abre body{overflow:hidden}
 </div>
 <p class="gr acorda"><span class="lin"><span style="--t:3.65s">Com a tinta,</span></span><span class="lin"><span style="--t:3.77s">acordaram.</span></span></p>
 </div><p class="zas"><span>zás!</span></p></div>
-<div class="marcas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="comando"><button class="toca" type="button" aria-label="Ver a animação"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ip" d="M5 2.5v15l12-7.5z"/><path class="ipa" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.500z"/></svg><span>Ver a animação</span></button><div class="marcas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 </section>
 <section class="cap" id="sopro" style="--cor:#00AEEF">
@@ -471,6 +479,21 @@ html.abre,html.abre body{overflow:hidden}
     caps.forEach(function(c){io.observe(c)});
   }else caps.forEach(function(c){c.classList.add('visto')});
   var conto=document.getElementById('conto'),cenas=conto.querySelectorAll('.cena'),marcas=conto.querySelectorAll('.marcas i'),cena=-2;
+  var toca=conto.querySelector('.toca'),rotulo=toca.querySelector('span'),tempos=[4300,3900,3700,6800,6400],aTocar=false,tm,raiz=document.documentElement;
+  function diz(t){rotulo.textContent=t;toca.setAttribute('aria-label',t)}
+  function para(){aTocar=false;clearTimeout(tm);toca.classList.remove('a');diz('Ver a animação')}
+  function vai(k){
+    var c=conto.getBoundingClientRect(),y=c.top+window.scrollY+(c.height-window.innerHeight)*(k+.5)/cenas.length;
+    if(cenas[k].classList.contains('on')){cenas[k].classList.remove('on');cenas[k].offsetWidth;cena=-2}
+    raiz.style.scrollBehavior='auto';window.scrollTo(0,y);raiz.style.scrollBehavior='';passo();
+  }
+  function seg(k){if(!aTocar)return;if(k>=cenas.length){para();return}vai(k);tm=setTimeout(function(){seg(k+1)},tempos[k])}
+  toca.addEventListener('click',function(){
+    if(aTocar){para();return}
+    aTocar=true;toca.classList.add('a');diz('Pausa');seg(cena>=0&&cena<cenas.length-1?cena:0);
+  });
+  ['wheel','touchmove'].forEach(function(ev){window.addEventListener(ev,function(){if(aTocar)para()},{passive:true})});
+  window.addEventListener('keydown',function(ev){if(aTocar&&/^(Arrow|Page|Home|End| )/.test(ev.key)&&ev.target!==toca)para()});
   var tic=false;
   function passo(){
     tic=false;var H=window.innerHeight,aqui='';document.body.classList.toggle('rolou',window.scrollY>40);
