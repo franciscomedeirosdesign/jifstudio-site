@@ -82,6 +82,13 @@ img{max-width:none}
 .noite .fig,.noite .cap-fig{filter:drop-shadow(0 0 22px var(--cor)) drop-shadow(0 0 60px var(--cor))}
 .noite .ser-breu .fig,.noite #breu .cap-fig,.fim .ser-breu img{filter:drop-shadow(0 0 3px #F2E8D5) drop-shadow(0 0 18px #F2E8D5) drop-shadow(0 0 50px #F2E8D5)}
 
+/* luz apagada: o lettering inverte */
+.noite .lettering,.noite .barra nav a.aqui span,.noite .luz span{color:var(--tinta);-webkit-text-stroke-color:var(--bege)}
+.noite .titulo .nome{color:var(--cor,var(--tinta))}
+.noite .ser:hover .etq,.noite .ser:focus-visible .etq{color:var(--cor)}
+.noite .fim .lettering{color:var(--bege)}
+.lettering,.barra nav span,.luz span{transition:color 1.2s ease,-webkit-text-stroke-color 1.2s ease}
+
 /* faixa */
 .faixa{overflow:hidden;border-block:3px solid var(--texto);padding:.9rem 0;transition:border-color 1.2s}
 .faixa div{will-change:transform;display:flex;width:max-content;animation:rolar 38s linear infinite}
