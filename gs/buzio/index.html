@@ -8,31 +8,72 @@
 <title>Búzio · Seres do Sonho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="preload" href="buzio.glb" as="fetch" crossorigin>
+<script type="module" src="../ar/model-viewer.min.js"></script>
 <style>
-html,body{height:100%;margin:0;background:#F2E8D5}
-body{display:flex;align-items:center;justify-content:center;font-family:Fredoka,system-ui,sans-serif}
-video{display:block;width:100%;height:100%;max-height:100dvh;object-fit:contain;background:#F2E8D5}
-.faixa{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));background:#EC008C;color:#141414;text-align:center;transform:translateY(110%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+:root{--bege:#F2E8D5;--tinta:#141414;--cor:#EC008C;--sobre:#141414}
+html,body{height:100%;margin:0;background:var(--bege)}
+body{display:flex;align-items:center;justify-content:center;font-family:Fredoka,system-ui,sans-serif;color:var(--tinta)}
+video{display:block;width:100%;height:100%;max-height:100dvh;object-fit:contain;background:var(--bege)}
+button{font:inherit;cursor:pointer}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.55rem 1.3rem .55rem 1rem;border-radius:999px;background:var(--bege);color:var(--tinta);border:2.5px solid var(--tinta);font-weight:600;font-size:1.05rem;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background-color .2s,color .2s}
+.botao:hover{transform:translateY(-2px)}
+.botao:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+.botao svg{width:1.4rem;height:1.4rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.abre3d{position:fixed;z-index:5;top:calc(.9rem + env(safe-area-inset-top));right:.9rem;box-shadow:0 3px 0 var(--tinta)}
+.faixa{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--cor);color:var(--sobre);text-align:center;transform:translateY(110%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
 .faixa.visivel{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.faixa p{margin:0;font-weight:700;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.05}
-.faixa a{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.4rem;border-radius:999px;background:#F2E8D5;color:#141414;border:2.5px solid #141414;font-weight:500;font-size:1.1rem;text-decoration:none}
-.faixa a:hover{background:#141414;color:#F2E8D5}
-.faixa a:focus-visible{outline:3px solid #141414;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.faixa,.faixa.visivel{transition:none}}
+.faixa p{margin:0 0 .2rem;font-weight:700;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.05}
+.faixa .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.faixa .botao.forte{background:var(--tinta);color:var(--bege)}
+.ver3d{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--bege);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.ver3d.aberto{opacity:1;visibility:visible;transition:opacity .35s ease}
+.ver3d header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(.9rem + env(safe-area-inset-top)) .9rem .4rem 1.25rem}
+.ver3d h1{margin:0;font-weight:700;font-size:clamp(2.6rem,11vw,4.5rem);line-height:.9;color:var(--bege);-webkit-text-stroke:.09em var(--tinta);paint-order:stroke fill}
+.fecha{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--tinta);background:var(--bege);display:grid;place-items:center;flex:none}
+.fecha svg{width:1.2rem;height:1.2rem;stroke:var(--tinta);stroke-width:3;stroke-linecap:round}
+.fecha:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;--progress-bar-color:var(--cor);background:radial-gradient(60% 45% at 50% 62%,color-mix(in srgb,var(--cor) 26%,var(--bege)),var(--bege) 70%)}
+.ver3d footer{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:.6rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom));text-align:center}
+.ver3d footer p{margin:0;font-weight:500;font-size:1rem;max-width:30ch;line-height:1.35}
+.quarto{background:var(--cor);color:var(--sobre);font-size:1.2rem;min-height:56px;padding:.7rem 1.6rem .7rem 1.2rem;box-shadow:0 4px 0 var(--tinta)}
+.quarto[hidden],.sem-ar[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.faixa,.faixa.visivel,.ver3d,.ver3d.aberto,.botao{transition:none}}
 </style>
 </head>
 <body>
 <video src="buzio.mp4" controls playsinline preload="metadata" aria-label="Vídeo do Búzio, um dos Seres do Sonho"></video>
+<button class="botao abre3d" type="button" data-abre><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg><span>Ver em 3D</span></button>
 <aside class="faixa" aria-label="Mais Seres do Sonho">
 <p>Boa noite, Búzio!</p>
-<a href="../">Conhecer os quatro Seres do Sonho</a>
+<div class="acoes">
+<button class="botao forte" type="button" data-abre><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg><span>Pôr o Búzio no meu quarto</span></button>
+<a class="botao" href="../">Conhecer os quatro Seres do Sonho</a>
+</div>
 </aside>
+<section class="ver3d" role="dialog" aria-modal="true" aria-labelledby="t3d" hidden>
+<header><h1 id="t3d">Búzio</h1><button class="fecha" type="button" aria-label="Fechar e voltar ao vídeo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header>
+<model-viewer src="buzio.glb" ios-src="buzio.usdz" alt="O Búzio em 3D. Arrasta para o rodar." ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1.1" shadow-softness=".8" exposure="1.05" environment-image="neutral" camera-orbit="25deg 72deg auto" field-of-view="28deg" touch-action="pan-y" loading="lazy" reveal="auto">
+<button slot="ar-button" class="botao quarto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg><span>Pôr no meu quarto</span></button>
+</model-viewer>
+<footer>
+<p class="com-ar" hidden>Aponta o telemóvel para o chão e o Búzio aparece ao pé de ti.</p>
+<p class="sem-ar">Arrasta para rodar o Búzio. No telemóvel podes pô-lo no teu quarto, em realidade aumentada.</p>
+</footer>
+</section>
 <script>
 (function(){
-  var v=document.querySelector('video'),f=document.querySelector('.faixa');
+  var v=document.querySelector('video'),f=document.querySelector('.faixa'),p=document.querySelector('.ver3d'),mv=p.querySelector('model-viewer'),volta=null;
   v.addEventListener('ended',function(){f.classList.add('visivel')});
   v.addEventListener('play',function(){f.classList.remove('visivel')});
+  function abre(ev){volta=ev&&ev.currentTarget||null;v.pause();p.hidden=false;p.offsetWidth;p.classList.add('aberto');mv.dismissPoster&&mv.dismissPoster();p.querySelector('.fecha').focus();if(location.hash!=='#3d')history.replaceState(null,'','#3d')}
+  function fecha(){p.classList.remove('aberto');setTimeout(function(){p.hidden=true},360);history.replaceState(null,'',location.pathname);if(volta)volta.focus()}
+  document.querySelectorAll('[data-abre]').forEach(function(b){b.addEventListener('click',abre)});
+  p.querySelector('.fecha').addEventListener('click',fecha);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('aberto'))fecha()});
+  mv.addEventListener('load',function(){var ok=mv.canActivateAR;p.querySelector('.com-ar').hidden=!ok;p.querySelector('.sem-ar').hidden=ok});
+  if(location.hash==='#3d'||location.hash==='#ar')abre();
 })();
 </script>
 </body>
