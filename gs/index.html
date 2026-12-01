@@ -20,7 +20,8 @@ a{color:inherit}
 
 /* abertura */
 .abertura{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.25rem,4vw,3rem);overflow:hidden;background:var(--bege);transition:background-color 1.4s ease,color 1.4s ease}
-.abertura h1{font-size:clamp(3.6rem,19vw,13rem);letter-spacing:-.01em;max-width:9ch}
+.abertura h1{font-size:clamp(2.4rem,11.3vw,12rem);letter-spacing:-.01em;white-space:nowrap}
+@media (min-width:801px){.abertura h1{margin-top:3.5rem}}
 .abertura .intro{max-width:34ch;margin:1.25rem 0 0;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.35rem)}
 .luz{position:absolute;top:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);z-index:2;font:600 1rem Fredoka,system-ui,sans-serif;padding:.8rem 1.2rem;min-height:44px;border-radius:999px;border:2.5px solid var(--tinta);background:var(--bege);color:var(--tinta);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
 .luz:hover{background:var(--tinta);color:var(--bege)}
