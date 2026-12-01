@@ -58,7 +58,7 @@ img{max-width:none}
 .abertura[data-ser] .titulo h1{opacity:0}
 .abertura[data-ser] .titulo .nome{opacity:1}
 .intro{position:relative;z-index:1;max-width:18ch;margin:1.25rem 0 0;font-weight:600;font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:1.15}
-.desce{position:absolute;z-index:4;left:var(--pad);bottom:var(--pad);display:inline-flex;align-items:center;gap:.6rem;font-weight:600;text-decoration:none}
+.desce{position:relative;z-index:4;margin-top:1.5rem;display:inline-flex;align-items:center;gap:.6rem;font-weight:600;text-decoration:none}
 .desce i{width:44px;height:44px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center;animation:pulo 1.8s ease-in-out infinite}
 .desce svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pulo{50%{transform:translateY(6px)}}
@@ -252,7 +252,7 @@ img{max-width:none}
  .marca,.rolou .marca{left:calc(50% - 1.5rem);width:3rem;height:3rem}
  .marca{top:.55rem}
  .titulo h1,.titulo .nome{font-size:21.5vw}
- .soltos{grid-template-columns:repeat(2,auto);gap:3.5rem .5rem}
+ .soltos{grid-template-columns:repeat(2,auto);gap:5rem 1.5rem}
  .ritual{grid-template-columns:1fr}
  .rolou .luz span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .rolou .luz{min-width:44px;justify-content:center}
@@ -308,13 +308,13 @@ html.abre,html.abre body{overflow:hidden}
 <div class="lettering nome" aria-hidden="true"></div>
 </div>
 <p class="intro">Os seres que não vêm nos livros</p>
+<a class="desce" href="#conto"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
 <div class="soltos">
 <a class="ser ser-sopro" href="#sopro" data-nome="Sopro" style="--cor:#00AEEF;--i:0;--ar:0.707"><span class="cai"><span class="bob"><img class="fig" src="sopro/3d.webp" alt="" width="537" height="760"></span></span><span class="lettering etq">Sopro</span></a>
 <a class="ser ser-buzio" href="#buzio" data-nome="Búzio" style="--cor:#EC008C;--i:1;--ar:1.328"><span class="cai"><span class="bob"><img class="fig" src="buzio/3d.webp" alt="" width="676" height="509"></span></span><span class="lettering etq">Búzio</span></a>
 <a class="ser ser-lume" href="#lume" data-nome="Lume" style="--cor:#FFC800;--i:2;--ar:0.874"><span class="cai"><span class="bob"><img class="fig" src="lume/3d.webp" alt="" width="664" height="760"></span></span><span class="lettering etq">Lume</span></a>
 <a class="ser ser-breu" href="#breu" data-nome="Breu" style="--cor:#141414;--i:3;--ar:0.203"><span class="cai"><span class="bob"><img class="fig" src="breu/3d.webp" alt="" width="154" height="760"></span></span><span class="lettering etq">Breu</span></a>
 </div>
-<a class="desce" href="#conto"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
 </header>
 <section class="conto" id="conto" aria-label="Os seres que não vêm nos livros">
 <div class="palco">
@@ -432,20 +432,24 @@ html.abre,html.abre body{overflow:hidden}
   function coloca(){
     var largo=mqL.matches,tab=mqT.matches;
     var f=largo?Math.min(1,Math.max(.72,(window.innerWidth/window.innerHeight)/1.6)):1;
-    var s=[[30,12],[50,9],[70,13],[89,10]];
+    var s=[[13,11],[37,19],[62,9],[87,15]];var o=[r(-1,1),r(-1,1),r(-1,1),r(-1,1)];
     var hs=largo?[[30,36],[24,28],[30,36],[50,56]]:tab?[[24,27],[19,21],[23,26],[36,40]]:[[35,38],[27,30],[33,36],[48,52]];
+    var W=window.innerWidth,Hh=ab.offsetHeight,de=ab.querySelector('.desce'),livre=de?de.getBoundingClientRect().bottom-ab.getBoundingClientRect().top:0;
     seres.forEach(function(e,i){
-      e.style.setProperty('--x',(s[i][0]+r(-3,3))+'%');
-      e.style.setProperty('--b',(s[i][1]+r(-2,2))+'%');
-      e.style.setProperty('--h',(r(hs[i][0],hs[i][1])*f).toFixed(1)+(largo?'vmin':'vw'));
-      e.style.setProperty('--r',r(-6,6)+'deg');
+      e.style.setProperty('--x',(s[i][0]+o[i]*4)+'%');
+      var bb=s[i][1]+r(-1,5);e.style.setProperty('--b',bb+'%');
+      var hv=r(hs[i][0],hs[i][1])*f;
+      if(largo){var px=hv*Math.min(W,Hh)/100;if(i===0)px=Math.max(110,Math.min(px,Hh-livre-bb*Hh/100-28));e.style.setProperty('--h',px.toFixed(0)+'px')}
+      else e.style.setProperty('--h',hv.toFixed(1)+'vw');
+      e.style.setProperty('--r',r(-9,9)+'deg');
       e.style.setProperty('--d',r(.5,1.6).toFixed(2));
-      e.style.setProperty('--jx',r(-8,8).toFixed(0)+'px');
-      e.style.setProperty('--jy',r(-10,10).toFixed(0)+'px');
+      e.style.setProperty('--jx',r(-18,18).toFixed(0)+'px');
+      e.style.setProperty('--jy',((i%2?26:-6)+r(-16,16)).toFixed(0)+'px');
     });
   }
   coloca();
   [mqL,mqT].forEach(function(m){if(m.addEventListener)m.addEventListener('change',coloca)});
+  var rz;window.addEventListener('resize',function(){if(!mqL.matches)return;clearTimeout(rz);rz=setTimeout(coloca,250)});
   seres.forEach(function(e){
     var breu=e.classList.contains('ser-breu');
     var on=function(){if(!mqL.matches||toque)return;ab.dataset.ser=e.dataset.nome;nome.textContent=e.dataset.nome;nome.style.setProperty('--cor',breu?'#141414':getComputedStyle(e).getPropertyValue('--cor'))};
