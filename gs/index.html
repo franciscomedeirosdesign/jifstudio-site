@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F2E8D5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
-:root{--bege:#F2E8D5;--tinta:#141414;--fundo:var(--bege);--texto:var(--tinta);--risca:var(--tinta);--bolha:rgba(20,20,20,.055);--abas:20.5rem;--ease:cubic-bezier(.23,1,.32,1)}
+:root{--bege:#F2E8D5;--tinta:#141414;--fundo:var(--bege);--texto:var(--tinta);--risca:var(--tinta);--bolha:rgba(20,20,20,.055);--abas:19rem;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--fundo);color:var(--texto);font-family:Fredoka,system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -41,9 +41,8 @@ a{color:inherit}
 .abas{position:fixed;z-index:20;right:0;top:0;bottom:0;display:flex}
 .aba{position:relative;width:4rem;background:var(--cor);color:var(--tinta);border-left:3px solid var(--risca);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1.1rem 0;overflow:hidden;transition:width .55s var(--ease),border-color .4s}
 .aba-breu{color:var(--bege)}
-.aba-nome{writing-mode:vertical-rl;rotate:180deg;font-weight:600;font-size:1.05rem;letter-spacing:.02em;white-space:nowrap;transition:font-size .55s var(--ease)}
-.aba.aqui{width:8.5rem}
-.aba.aqui .aba-nome{font-size:4.6rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.aba-nome{writing-mode:vertical-rl;rotate:180deg;font-weight:700;font-size:2.1rem;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--bege);-webkit-text-stroke:.16em var(--tinta);paint-order:stroke fill}
+.aba.aqui{width:7rem}
 .aba:focus-visible{outline-offset:-6px;outline-color:currentColor}
 
 /* painéis */
@@ -139,9 +138,8 @@ a{color:inherit}
  .abas{top:auto;left:0;height:calc(4.25rem + env(safe-area-inset-bottom));border-top:3px solid var(--risca)}
  .aba{flex:1;width:auto;border-left:0;flex-direction:column;justify-content:center;align-items:center;gap:.2rem;padding:0 0 env(safe-area-inset-bottom);transition:flex-grow .5s var(--ease)}
  .aba+.aba{border-left:3px solid var(--risca)}
- .aba-nome{writing-mode:horizontal-tb;rotate:0deg;font-size:1rem;line-height:1}
+ .aba-nome{writing-mode:horizontal-tb;rotate:0deg;font-size:1.2rem}
  .aba.aqui{width:auto;flex-grow:1.9}
- .aba.aqui .aba-nome{font-size:1.5rem;letter-spacing:0}
  .painel{inset:0 0 calc(4.25rem + env(safe-area-inset-bottom)) 0}
  .rolo{padding-top:5rem}
  .grelha,.pg-inicio .grelha{grid-template-columns:1fr;gap:1.25rem;align-items:start}
