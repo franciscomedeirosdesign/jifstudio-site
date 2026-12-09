@@ -21,6 +21,7 @@ button{font:inherit;cursor:pointer}
 .botao:hover{transform:translateY(-2px)}
 .botao:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
 .botao svg{width:1.4rem;height:1.4rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.volta{position:fixed;z-index:5;top:calc(.9rem + env(safe-area-inset-top));left:.9rem;box-shadow:0 3px 0 var(--tinta);padding-left:.7rem}
 .abre3d{position:fixed;z-index:5;top:calc(.9rem + env(safe-area-inset-top));right:.9rem;box-shadow:0 3px 0 var(--tinta)}
 .faixa{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--cor);color:var(--sobre);text-align:center;transform:translateY(110%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
 .faixa.visivel{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -44,6 +45,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;--progres
 </head>
 <body>
 <video src="zephyr.mp4" controls playsinline preload="metadata" aria-label="Vídeo do Zephyr, um dos Guardiões dos Sonhos"></video>
+<a class="botao volta" href="../#zephyr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Guardiões</a>
 <button class="botao abre3d" type="button" data-abre><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg><span>Ver em 3D</span></button>
 <aside class="faixa" aria-label="Mais Guardiões dos Sonhos">
 <p>Boa noite, Zephyr!</p>
@@ -61,6 +63,7 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;--progres
 <footer>
 <p class="com-ar" hidden>Aponta o telemóvel para o chão e o Zephyr aparece ao pé de ti.</p>
 <p class="sem-ar">Arrasta para rodar o Zephyr. No telemóvel podes pô-lo no teu quarto, em realidade aumentada.</p>
+<a class="botao" href="../#zephyr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Voltar ao Zephyr</a>
 </footer>
 </section>
 <script>
