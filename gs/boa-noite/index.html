@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boa noite · Guardiões dos Sonhos</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#F2E8D5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#141414;color:#F2E8D5;font-family:Fredoka,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#palco{position:absolute;left:50%;top:50%;width:390px;height:844px;transform-origin:center;overflow:hidden;background:#141414}
+#casa{position:absolute;inset:0;box-sizing:border-box;padding:56px 24px 24px;display:flex;flex-direction:column;gap:20px;background:#F2E8D5;color:#141414}
+#casa h1{margin:0;text-align:center;font-size:44px;font-weight:700;line-height:.95;color:#F2E8D5;-webkit-text-stroke:6px #141414;paint-order:stroke fill}
+#casa p{margin:0;text-align:center;font-size:18px;font-weight:500;line-height:1.3}
+.grelha{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-height:0}
+.cartao{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:14px 6px;border-radius:22px;border:3px solid #141414;background-size:cover;background-position:center 30%;text-decoration:none;overflow:hidden;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.cartao:active{transform:scale(.97)}
+.cartao:focus-visible,#voltar:focus-visible{outline:3px solid #141414;outline-offset:3px}
+.nome{font-size:30px;font-weight:700;line-height:1;color:#F2E8D5;-webkit-text-stroke:5px #141414;paint-order:stroke fill}
+.sitio{display:flex;align-items:center;justify-content:center;min-height:44px;color:#141414;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.sitio:focus-visible{outline:3px solid #141414;outline-offset:3px}
+#voltar{position:absolute;left:10px;top:10px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,20,20,.35);color:#F2E8D5;font:inherit;font-size:24px;font-weight:600;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+#voltar:active{transform:scale(.95)}
+#ritual{position:absolute;inset:0;display:none}
+#aviso{position:absolute;left:24px;right:24px;top:45%;text-align:center;font-size:18px;font-weight:500;display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="css-guardiao"></style>
+</head>
+<body>
+<div id="palco">
+<div id="casa">
+<h1>Guardiões dos Sonhos</h1>
+<p>Escolhe o teu guardião para dizer boa noite.</p>
+<div class="grelha">
+<a class="cartao" href="#zephyr" style="background-image: url(bg_zephyr.jpg)"><span class="nome">ZEPHYR</span></a>
+<a class="cartao" href="#bazz" style="background-image: url(bg_bazz.jpg)"><span class="nome">BAZZ</span></a>
+<a class="cartao" href="#lume" style="background-image: url(bg_lume.jpg)"><span class="nome">LUME</span></a>
+<a class="cartao" href="#breu" style="background-image: url(bg_breu.jpg)"><span class="nome">BREU</span></a>
+</div>
+<a class="sitio" href="../">Conhecer os quatro Guardiões dos Sonhos</a>
+</div>
+<div id="ritual"></div>
+<div id="aviso">A acordar o guardião…</div>
+<button type="button" id="voltar" aria-label="Voltar aos guardiões">‹</button>
+</div>
+<script src="three.min.js"></script>
+<script>
+(function () {
+var G = {
+zephyr: { mesh: "zephyr3d.js", css: "\n.toque{appearance:none;border:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,color 200ms ease}\n.toque:active{transform:scale(0.95)}\n.toque:focus-visible{outline:3px solid #141414;outline-offset:4px}\n@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(242,232,213,0)}50%{box-shadow:0 0 0 8px rgba(242,232,213,0.6)}}\n@media (prefers-reduced-motion: reduce){.toque:active{transform:none}.bola{animation:none!important}}\n", tpl: "<div style=\"position: relative; width: 390px; height: 844px; overflow: hidden; background: #00AEEF; color: #141414; font-family: Fredoka, system-ui, sans-serif; user-select: none; -webkit-user-select: none\">\n<img ref=\"{{ refFundo }}\" src=\"bg_zephyr.jpg\" alt=\"\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; object-fit: cover; transform: translate(0px, -29px) scale(1.14); will-change: transform\">\n<div aria-hidden=\"true\" style=\"position: absolute; left: 95px; top: 535px; width: 200px; height: 22px; border-radius: 50%; background: #141414; opacity: 0.22\"><\/div>\n<div ref=\"{{ refEscuro }}\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: #0B0B14; opacity: 0; pointer-events: none; will-change: opacity\"><\/div>\n<canvas ref=\"{{ refTela }}\" role=\"img\" aria-label=\"O modelo 3D do Zephyr. Ao tocar nos três pontos da tromba, sopra o sonho mau para longe\" onPointerDown=\"{{ pega }}\" onPointerMove=\"{{ mexe }}\" onPointerUp=\"{{ larga }}\" onPointerCancel=\"{{ larga }}\" onPointerLeave=\"{{ sai }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; touch-action: none; cursor: grab\"><\/canvas>\n<canvas ref=\"{{ refG1 }}\" width=\"195\" height=\"422\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(7px) saturate(1.2) brightness(1.1); will-change: opacity\"><\/canvas>\n<canvas ref=\"{{ refG2 }}\" width=\"98\" height=\"211\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(34px) saturate(1.6) brightness(2.6); will-change: opacity\"><\/canvas>\n<div ref=\"{{ refNuvem }}\" aria-hidden=\"true\" style=\"position: absolute; left: 296px; top: 316px; width: 92px; height: 64px; pointer-events: none; will-change: transform, opacity\"><svg viewBox=\"0 0 92 64\" style=\"display: block; width: 92px; height: 64px\"><path d=\"M20 54C9 54 2 46 4 37C1 27 9 18 19 20C22 9 36 4 46 11C55 3 71 7 73 19C84 19 91 28 88 38C90 48 82 55 72 54Z\" style=\"fill: #141414\"><\/path><path d=\"M28 40L36 31L44 40L52 31L60 40\" style=\"fill: none; stroke: #F2E8D5; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round\"><\/path><\/svg><\/div>\n<div ref=\"{{ refB0 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Tromba, ponto 1\" aria-pressed=\"{{ b0.on }}\" onClick=\"{{ b0.toca }}\" onPointerEnter=\"{{ b0.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b0.borda }}; border-radius: 50%; background: {{ b0.fundo }}; color: {{ b0.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b0.anim }}; transform: {{ b0.escala }}; opacity: {{ b0.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">1<\/span><\/button><\/div>\n<div ref=\"{{ refB1 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Tromba, ponto 2\" aria-pressed=\"{{ b1.on }}\" onClick=\"{{ b1.toca }}\" onPointerEnter=\"{{ b1.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b1.borda }}; border-radius: 50%; background: {{ b1.fundo }}; color: {{ b1.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b1.anim }}; transform: {{ b1.escala }}; opacity: {{ b1.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">2<\/span><\/button><\/div>\n<div ref=\"{{ refB2 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Tromba, ponto 3\" aria-pressed=\"{{ b2.on }}\" onClick=\"{{ b2.toca }}\" onPointerEnter=\"{{ b2.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b2.borda }}; border-radius: 50%; background: {{ b2.fundo }}; color: {{ b2.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b2.anim }}; transform: {{ b2.escala }}; opacity: {{ b2.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">3<\/span><\/button><\/div>\n<div style=\"position: absolute; left: 0; top: 54px; width: 390px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: none; opacity: {{ opA }}; transition: opacity 1200ms ease\">\n<h1 style=\"margin: 0; color: #F2E8D5; -webkit-text-stroke: 7px #141414; paint-order: stroke fill; font-size: 82px; font-weight: 700; line-height: 0.9; white-space: nowrap\">ZEPHYR<\/h1>\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 4px #141414; paint-order: stroke fill; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: 0.02em; white-space: nowrap\">GUARDIÕES DOS SONHOS<\/div>\n<\/div>\n<div style=\"position: absolute; left: 32px; top: 628px; width: 326px; height: 150px\">\n<button type=\"button\" class=\"toque\" onClick=\"{{ fazTudo }}\" tabindex=\"{{ tabA }}\" style=\"position: absolute; left: 0; top: 0; width: 326px; box-sizing: border-box; padding: 14px 18px; border: 2.5px solid #141414; border-radius: 22px; background: #F2E8D5; box-shadow: 0 4px 0 #141414; color: #141414; text-align: center; font-size: 20px; font-weight: 600; line-height: 1.3; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 300ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\">Toca na tromba do Zephyr: um, dois, três. Fffff!<\/button>\n<div aria-live=\"polite\" style=\"position: absolute; left: 0; top: 0; width: 326px; padding: 14px 8px; box-sizing: border-box; text-align: center; opacity: {{ opB }}; transform: {{ trB }}; transition: {{ trBoa }}; pointer-events: none\">\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 6px #141414; paint-order: stroke fill; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap\">Boa noite<\/div>\n<\/div>\n<\/div>\n<div aria-hidden=\"true\" style=\"position: absolute; left: 0; bottom: 44px; width: 390px; text-align: center; color: #F2E8D5; font-size: 15px; font-weight: 500; line-height: 1; opacity: {{ opR }}; transition: opacity 1200ms ease 1200ms; pointer-events: none\">Toca para recomeçar<\/div>\n<button type=\"button\" class=\"toque\" onClick=\"{{ recomeca }}\" aria-label=\"Recomeçar\" tabindex=\"{{ tabN }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; padding: 0; background: #141414; opacity: {{ opN }}; pointer-events: {{ peN }}; transition: {{ trN }}\"><\/button>\n<\/div>", make: function (DCLogic) {
+class Component extends DCLogic {
+cfg() {
+return {"rim": 0.45, "rp": 5, "escuro": 0.62, "g": "ZEPHYR_3D", "cor": "#00AEEF", "nuvem": true, "luz": "COR", "emi": 0.2, "bs": 1.14, "bx": 0, "by": -29, "esc": 1.0, "gx": 0, "gy": -0.5, "meia": 24, "pts": [], "bt": [[96.1, 30.3, 31.7], [104.0, -20.0, 19.8], [86.7, -66.0, 15.6]], "barriga": [0, -20, 105], "off": {"fundo": "rgba(242, 232, 213, 0.88)", "tinta": "#141414", "borda": "#141414"}, "on": {"fundo": "#141414", "tinta": "#F2E8D5", "borda": "#141414"}};
+}
+componentDidMount() {
+this.monta();
+if (this.gl) this.pinta();
+}
+componentWillUnmount() {
+this.morto = true;
+cancelAnimationFrame(this.raf);
+clearTimeout(this.t);
+clearTimeout(this.espera);
+if (this.gl) this.gl.dispose();
+}
+monta() {
+if (this.gl || this.morto || !this.tela) return;
+const C = this.cfg();
+const T = window.THREE;
+const M = window[C.g];
+if (!T || !M) {
+this.tentativas = (this.tentativas || 0) + 1;
+if (this.tentativas > 30) return;
+clearTimeout(this.espera);
+this.espera = setTimeout(() => this.monta(), 100);
+return;
+}
+try {
+const gl = new T.WebGLRenderer({ canvas: this.tela, antialias: true, alpha: true });
+gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+gl.setSize(390, 844, false);
+gl.setClearColor(0x000000, 0);
+const cena = new T.Scene();
+const cam = new T.PerspectiveCamera(28, 390 / 844, 10, 5000);
+cam.position.set(0, 0, 422 / Math.tan((14 * Math.PI) / 180));
+const cor = new T.Color(this.corAtual || C.cor);
+const luzC = C.luz === 'COR' ? cor : new T.Color(C.luz);
+cena.add(new T.AmbientLight(0xffffff, 0.75));
+const sol = new T.DirectionalLight(0xffffff, 2.6);
+sol.position.set(-300, 500, 800);
+cena.add(sol);
+const grupo = new T.Group();
+grupo.position.set(C.gx, C.gy, 0);
+grupo.scale.setScalar(C.esc);
+cena.add(grupo);
+const bytes = (t) => { const b = atob(t); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+const q = new Int16Array(bytes(M.p));
+const pos = new Float32Array(q.length);
+for (let i = 0; i < q.length; i++) pos[i] = q[i] * M.e;
+const geo = new T.BufferGeometry();
+geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+geo.setIndex(new T.BufferAttribute(new Uint16Array(bytes(M.i)), 1));
+geo.computeVertexNormals();
+const pele = new T.MeshStandardMaterial({ color: cor.clone(), roughness: 0.75, metalness: 0, emissive: luzC.clone(), emissiveIntensity: 0 });
+let ymin = Infinity;
+for (let i = 1; i < pos.length; i += 3) if (pos[i] < ymin) ymin = pos[i];
+pele.onBeforeCompile = (sh) => {
+sh.uniforms.uLim = { value: ymin + C.meia };
+sh.uniforms.uRim = { value: 0 };
+sh.uniforms.uRimCor = { value: luzC.clone() };
+pele.userData.sh = sh;
+sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;');
+sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlt;\nuniform float uLim;\nuniform float uRim;\nuniform vec3 uRimCor;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(vec3(0.888, 0.807, 0.665), diffuseColor.rgb, smoothstep(uLim, uLim + 1.5, vAlt));').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uRimCor * uRim * pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 3.0);');
+};
+
+grupo.add(new T.Mesh(geo, pele));
+const pontas = C.pts.map((p) => {
+const m = new T.Mesh(new T.SphereGeometry(C.rp, 16, 12), new T.MeshBasicMaterial({ color: luzC.clone(), transparent: true, opacity: 0, depthWrite: false }));
+m.position.set(p[0], p[1], p[2]);
+grupo.add(m);
+return m;
+});
+this.gl = gl;
+this.c3 = { T, cena, cam, grupo, pele, pontas, v: new T.Vector3() };
+this.pinta();
+} catch (err) {
+this.gl = null;
+}
+}
+pinta() {
+const C = this.cfg();
+if (this.fundo) this.fundo.style.transform = 'translate(' + (C.bx - this.ry.x * 70).toFixed(2) + 'px, ' + (C.by - this.rx.x * 70).toFixed(2) + 'px) scale(' + C.bs + ')';
+const p = C.nuvem ? Math.max(0, Math.min(1, this.luz.x)) : 0;
+if (this.escuro) this.escuro.style.opacity = Math.max(0, Math.min(1, this.breu.x)).toFixed(3);
+if (this.nuvem) {
+this.nuvem.style.transform = 'translate(' + (p * p * 230).toFixed(1) + 'px, ' + (-p * 170).toFixed(1) + 'px) rotate(' + (p * 28).toFixed(1) + 'deg) scale(' + (1 - p * 0.35).toFixed(3) + ')';
+this.nuvem.style.opacity = String(Math.max(0, Math.min(1, (1 - p) * 4)));
+}
+const o = this.c3;
+if (!o || !this.gl) return;
+const x = Math.max(0, Math.min(1.1, this.luz.x));
+const cor = this.corAtual || C.cor;
+if (cor !== this.corPosta) {
+this.corPosta = cor;
+const luzC = C.luz === 'COR' ? cor : C.luz;
+o.pele.color.set(cor);
+o.pele.emissive.set(luzC);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRimCor.value.set(luzC);
+o.pontas.forEach((s) => s.material.color.set(luzC));
+}
+o.pele.emissiveIntensity = x * C.emi;
+const g = Math.min(1, x);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRim.value = g * C.rim;
+o.pontas.forEach((s, i) => { s.material.opacity = Math.max(0, Math.min(1, this.l[i].x)) * 0.9; });
+o.grupo.rotation.y = this.ry.x;
+o.grupo.rotation.x = this.rx.x;
+o.grupo.rotation.z = -p * 0.07;
+o.grupo.scale.setScalar(C.esc * (1 + p * 0.06));
+o.grupo.updateMatrixWorld(true);
+this.b.forEach((el, i) => {
+if (!el) return;
+o.v.set(C.bt[i][0], C.bt[i][1], C.bt[i][2]).applyMatrix4(o.grupo.matrixWorld).project(o.cam);
+el.style.transform = 'translate(' + ((o.v.x * 0.5 + 0.5) * 390 - 22).toFixed(1) + 'px, ' + ((-o.v.y * 0.5 + 0.5) * 844 - 22).toFixed(1) + 'px)';
+el.style.visibility = 'visible';
+});
+this.gl.render(o.cena, o.cam);
+const brilha = Math.max(g, Math.max(this.l[0].x, this.l[1].x, this.l[2].x) * 0.6);
+[this.g1, this.g2].forEach((el, i) => {
+if (!el) return;
+if (brilha > 0.01) {
+const ctx = el.getContext('2d');
+ctx.clearRect(0, 0, el.width, el.height);
+ctx.drawImage(this.tela, 0, 0, el.width, el.height);
+}
+el.style.opacity = (Math.min(1, brilha) * (i === 0 ? 0.4 : 1)).toFixed(3);
+});
+}
+liga() {
+if (this.m) return;
+const C = this.cfg();
+const mola = () => ({ x: 0, v: 0, alvo: 0 });
+this.luz = mola(); this.ry = mola(); this.rx = mola(); this.breu = mola();
+this.l = [mola(), mola(), mola()];
+this.b = [null, null, null];
+this.sopro = 0; this.dedo = false; this.foi = false;
+const calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const avanco = (s, k, c, dt) => {
+s.v += ((s.alvo - s.x) * k - s.v * c) * dt;
+s.x += s.v * dt;
+return Math.abs(s.alvo - s.x) > 0.0005 || Math.abs(s.v) > 0.0005;
+};
+const acabou = () => {
+if (this.foi) return;
+this.foi = true;
+this.dedo = false;
+this.luz.alvo = 1; this.l.forEach((s) => { s.alvo = 1; });
+this.ry.alvo = 0; this.rx.alvo = 0;
+this.setState({ fim: true, on: [true, true, true] });
+clearTimeout(this.t);
+this.t = setTimeout(() => this.setState({ noite: true }), 3500);
+};
+const passo = (ts) => {
+const dt = Math.min(0.032, ((ts - (this.antes || ts)) / 1000) || 0.016);
+this.antes = ts;
+let vivo = false;
+vivo = avanco(this.luz, C.nuvem ? 60 : 170, C.nuvem ? 15 : 22, dt) || vivo;
+this.breu.alvo = this.foi ? 0.96 : this.luz.alvo * C.escuro;
+vivo = avanco(this.breu, 40, 13, dt) || vivo;
+vivo = avanco(this.ry, 120, 16, dt) || vivo;
+vivo = avanco(this.rx, 120, 16, dt) || vivo;
+this.l.forEach((s) => { vivo = avanco(s, 170, 20, dt) || vivo; });
+this.pinta();
+if (vivo) { this.raf = requestAnimationFrame(passo); } else { this.raf = null; this.antes = null; }
+};
+const anda = () => { if (!this.raf && !this.morto) { this.antes = null; this.raf = requestAnimationFrame(passo); } };
+const sitio = (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+return { x: ((e.clientX - r.left) / r.width) * 390, y: ((e.clientY - r.top) / r.height) * 844 };
+};
+const inclina = (p) => {
+if (calmo) return;
+const f = this.dedo ? 0.3 : 1;
+this.ry.alvo = ((p.x - 195) / 195) * 0.34 * f;
+this.rx.alvo = ((p.y - 450) / 422) * 0.22 * f;
+};
+const direito = () => { this.ry.alvo = 0; this.rx.alvo = 0; };
+const toca = (i) => () => {
+if (this.foi) return;
+const on = ((this.state && this.state.on) || [false, false, false]).slice();
+if (on[i]) return;
+on[i] = true;
+try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+this.l[i].alvo = 1;
+this.luz.alvo = on.filter(Boolean).length / 3;
+anda();
+if (on.every(Boolean)) { acabou(); } else { this.setState({ on }); }
+};
+this.m = {
+refTela: (el) => { this.tela = el; if (el) this.monta(); },
+refFundo: (el) => { this.fundo = el; },
+refEscuro: (el) => { this.escuro = el; },
+refG1: (el) => { this.g1 = el; },
+refG2: (el) => { this.g2 = el; },
+refNuvem: (el) => { this.nuvem = el; },
+refB0: (el) => { this.b[0] = el; if (el && this.gl) this.pinta(); },
+refB1: (el) => { this.b[1] = el; if (el && this.gl) this.pinta(); },
+refB2: (el) => { this.b[2] = el; if (el && this.gl) this.pinta(); },
+tocas: [toca(0), toca(1), toca(2)],
+entras: [0, 1, 2].map((i) => (e) => { if (e.buttons > 0) toca(i)(); }),
+pega: (e) => { const p = sitio(e); this.ini = { x: p.x, y: p.y, t: Date.now() }; inclina(p); anda(); },
+mexe: (e) => { inclina(sitio(e)); anda(); },
+larga: (e) => {
+const ini = this.ini; this.ini = null;
+if (ini && e && e.type === 'pointerup' && !this.foi) {
+const p = sitio(e);
+if (Math.hypot(p.x - ini.x, p.y - ini.y) < 12 && Date.now() - ini.t < 500 && p.y > 200 && p.y < 610) {
+const on = (this.state && this.state.on) || [false, false, false];
+const i = on.indexOf(false);
+if (i >= 0) toca(i)();
+}
+}
+direito(); anda();
+},
+sai: () => { if (!this.dedo) { direito(); anda(); } },
+fazTudo: () => { acabou(); anda(); },
+recomeca: () => {
+clearTimeout(this.t);
+this.foi = false; this.dedo = false;
+this.luz.alvo = 0; this.l.forEach((s) => { s.alvo = 0; });
+direito(); anda();
+this.setState({ fim: false, noite: false, on: [false, false, false] });
+}
+};
+}
+renderVals() {
+this.liga();
+const C = this.cfg();
+const fim = !!(this.state && this.state.fim);
+const noite = !!(this.state && this.state.noite);
+const on = (this.state && this.state.on) || [false, false, false];
+const cor = this.props.cor ?? C.cor;
+if (cor !== this.corAtual) { this.corAtual = cor; if (this.gl) this.pinta(); }
+const prox = fim ? -1 : on.indexOf(false);
+const bola = (i) => ({ anim: i === prox ? 'pulso 2.4s ease-in-out infinite' : 'none', on: on[i], toca: this.m.tocas[i], entra: this.m.entras[i], fundo: i === prox ? '#141414' : '#F2E8D5', tinta: i === prox ? '#F2E8D5' : '#141414', borda: i === prox ? '#F2E8D5' : '#141414', escala: 'scale(1)', op: on[i] ? 0.5 : 1 });
+return Object.assign({}, this.m, {
+cor, b0: bola(0), b1: bola(1), b2: bola(2),
+opA: fim ? 0 : 1, peA: fim ? 'none' : 'auto', tabA: fim ? -1 : 0,
+opB: fim && !noite ? 1 : 0, trB: fim ? 'translateY(0)' : 'translateY(8px)',
+trBoa: noite ? 'opacity 1600ms ease' : 'opacity 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms, transform 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms',
+opR: noite ? 0.55 : 0, opN: 0, peN: noite ? 'auto' : 'none', tabN: noite ? 0 : -1,
+trN: noite ? 'opacity 3000ms ease' : 'opacity 300ms cubic-bezier(0.23, 1, 0.32, 1)'
+});
+}
+}
+return Component;
+} },
+bazz: { mesh: "bazz3d.js", css: "\n.toque{appearance:none;border:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,color 200ms ease}\n.toque:active{transform:scale(0.95)}\n.toque:focus-visible{outline:3px solid #141414;outline-offset:4px}\n@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(242,232,213,0)}50%{box-shadow:0 0 0 8px rgba(242,232,213,0.6)}}\n@media (prefers-reduced-motion: reduce){.toque:active{transform:none}.bola{animation:none!important}}\n", tpl: "<div style=\"position: relative; width: 390px; height: 844px; overflow: hidden; background: #EC008C; color: #141414; font-family: Fredoka, system-ui, sans-serif; user-select: none; -webkit-user-select: none\">\n<img ref=\"{{ refFundo }}\" src=\"bg_bazz.jpg\" alt=\"\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; object-fit: cover; transform: translate(0px, -90px) scale(1.26); will-change: transform\">\n<div aria-hidden=\"true\" style=\"position: absolute; left: 70px; top: 490px; width: 250px; height: 22px; border-radius: 50%; background: #141414; opacity: 0.22\"><\/div>\n<div ref=\"{{ refEscuro }}\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: #0B0B14; opacity: 0; pointer-events: none; will-change: opacity\"><\/div>\n<canvas ref=\"{{ refTela }}\" role=\"img\" aria-label=\"O modelo 3D do Bazz. Ao tocar em três bolinhas das costas, elas acendem-se\" onPointerDown=\"{{ pega }}\" onPointerMove=\"{{ mexe }}\" onPointerUp=\"{{ larga }}\" onPointerCancel=\"{{ larga }}\" onPointerLeave=\"{{ sai }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; touch-action: none; cursor: grab\"><\/canvas>\n<canvas ref=\"{{ refG1 }}\" width=\"195\" height=\"422\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(7px) saturate(1.2) brightness(1.1); will-change: opacity\"><\/canvas>\n<canvas ref=\"{{ refG2 }}\" width=\"98\" height=\"211\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(34px) saturate(1.6) brightness(2.6); will-change: opacity\"><\/canvas>\n<div ref=\"{{ refB0 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Bolinha 1\" aria-pressed=\"{{ b0.on }}\" onClick=\"{{ b0.toca }}\" onPointerEnter=\"{{ b0.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b0.borda }}; border-radius: 50%; background: {{ b0.fundo }}; color: {{ b0.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b0.anim }}; transform: {{ b0.escala }}; opacity: {{ b0.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">1<\/span><\/button><\/div>\n<div ref=\"{{ refB1 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Bolinha 2\" aria-pressed=\"{{ b1.on }}\" onClick=\"{{ b1.toca }}\" onPointerEnter=\"{{ b1.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b1.borda }}; border-radius: 50%; background: {{ b1.fundo }}; color: {{ b1.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b1.anim }}; transform: {{ b1.escala }}; opacity: {{ b1.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">2<\/span><\/button><\/div>\n<div ref=\"{{ refB2 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Bolinha 3\" aria-pressed=\"{{ b2.on }}\" onClick=\"{{ b2.toca }}\" onPointerEnter=\"{{ b2.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b2.borda }}; border-radius: 50%; background: {{ b2.fundo }}; color: {{ b2.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b2.anim }}; transform: {{ b2.escala }}; opacity: {{ b2.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">3<\/span><\/button><\/div>\n<div style=\"position: absolute; left: 0; top: 54px; width: 390px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: none; opacity: {{ opA }}; transition: opacity 1200ms ease\">\n<h1 style=\"margin: 0; color: #F2E8D5; -webkit-text-stroke: 7px #141414; paint-order: stroke fill; font-size: 104px; font-weight: 700; line-height: 0.9; white-space: nowrap\">BAZZ<\/h1>\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 4px #141414; paint-order: stroke fill; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: 0.02em; white-space: nowrap\">GUARDIÕES DOS SONHOS<\/div>\n<\/div>\n<div style=\"position: absolute; left: 32px; top: 628px; width: 326px; height: 150px\">\n<button type=\"button\" class=\"toque\" onClick=\"{{ fazTudo }}\" tabindex=\"{{ tabA }}\" style=\"position: absolute; left: 0; top: 0; width: 326px; box-sizing: border-box; padding: 14px 18px; border: 2.5px solid #141414; border-radius: 22px; background: #F2E8D5; box-shadow: 0 4px 0 #141414; color: #141414; text-align: center; font-size: 20px; font-weight: 600; line-height: 1.3; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 300ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\">Toca nas bolinhas do Bazz: um, dois, três.<\/button>\n<div aria-live=\"polite\" style=\"position: absolute; left: 0; top: 0; width: 326px; padding: 14px 8px; box-sizing: border-box; text-align: center; opacity: {{ opB }}; transform: {{ trB }}; transition: {{ trBoa }}; pointer-events: none\">\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 6px #141414; paint-order: stroke fill; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap\">Boa noite<\/div>\n<\/div>\n<\/div>\n<div aria-hidden=\"true\" style=\"position: absolute; left: 0; bottom: 44px; width: 390px; text-align: center; color: #F2E8D5; font-size: 15px; font-weight: 500; line-height: 1; opacity: {{ opR }}; transition: opacity 1200ms ease 1200ms; pointer-events: none\">Toca para recomeçar<\/div>\n<button type=\"button\" class=\"toque\" onClick=\"{{ recomeca }}\" aria-label=\"Recomeçar\" tabindex=\"{{ tabN }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; padding: 0; background: #141414; opacity: {{ opN }}; pointer-events: {{ peN }}; transition: {{ trN }}\"><\/button>\n<\/div>", make: function (DCLogic) {
+class Component extends DCLogic {
+cfg() {
+return {"rim": 0.5, "rp": 7.5, "escuro": 0.62, "g": "BUZIO_3D", "cor": "#EC008C", "nuvem": false, "luz": "COR", "emi": 0.2, "bs": 1.26, "bx": 0, "by": -90, "esc": 1.0, "gx": 0, "gy": 0.3, "meia": 10, "pts": [[-43, 62.1, 33], [9, 63.3, 35], [63, 40.7, 29]], "bt": [[-43, 62.1, 33], [9, 63.3, 35], [63, 40.7, 29]], "barriga": [0, -10, 70], "off": {"fundo": "rgba(242, 232, 213, 0.88)", "tinta": "#141414", "borda": "#141414"}, "on": {"fundo": "#141414", "tinta": "#F2E8D5", "borda": "#141414"}};
+}
+componentDidMount() {
+this.monta();
+if (this.gl) this.pinta();
+}
+componentWillUnmount() {
+this.morto = true;
+cancelAnimationFrame(this.raf);
+clearTimeout(this.t);
+clearTimeout(this.espera);
+if (this.gl) this.gl.dispose();
+}
+monta() {
+if (this.gl || this.morto || !this.tela) return;
+const C = this.cfg();
+const T = window.THREE;
+const M = window[C.g];
+if (!T || !M) {
+this.tentativas = (this.tentativas || 0) + 1;
+if (this.tentativas > 30) return;
+clearTimeout(this.espera);
+this.espera = setTimeout(() => this.monta(), 100);
+return;
+}
+try {
+const gl = new T.WebGLRenderer({ canvas: this.tela, antialias: true, alpha: true });
+gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+gl.setSize(390, 844, false);
+gl.setClearColor(0x000000, 0);
+const cena = new T.Scene();
+const cam = new T.PerspectiveCamera(28, 390 / 844, 10, 5000);
+cam.position.set(0, 0, 422 / Math.tan((14 * Math.PI) / 180));
+const cor = new T.Color(this.corAtual || C.cor);
+const luzC = C.luz === 'COR' ? cor : new T.Color(C.luz);
+cena.add(new T.AmbientLight(0xffffff, 0.75));
+const sol = new T.DirectionalLight(0xffffff, 2.6);
+sol.position.set(-300, 500, 800);
+cena.add(sol);
+const grupo = new T.Group();
+grupo.position.set(C.gx, C.gy, 0);
+grupo.scale.setScalar(C.esc);
+cena.add(grupo);
+const bytes = (t) => { const b = atob(t); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+const q = new Int16Array(bytes(M.p));
+const pos = new Float32Array(q.length);
+for (let i = 0; i < q.length; i++) pos[i] = q[i] * M.e;
+const geo = new T.BufferGeometry();
+geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+geo.setIndex(new T.BufferAttribute(new Uint16Array(bytes(M.i)), 1));
+geo.computeVertexNormals();
+const pele = new T.MeshStandardMaterial({ color: cor.clone(), roughness: 0.75, metalness: 0, emissive: luzC.clone(), emissiveIntensity: 0 });
+let ymin = Infinity;
+for (let i = 1; i < pos.length; i += 3) if (pos[i] < ymin) ymin = pos[i];
+pele.onBeforeCompile = (sh) => {
+sh.uniforms.uLim = { value: ymin + C.meia };
+sh.uniforms.uRim = { value: 0 };
+sh.uniforms.uRimCor = { value: luzC.clone() };
+pele.userData.sh = sh;
+sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;');
+sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlt;\nuniform float uLim;\nuniform float uRim;\nuniform vec3 uRimCor;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(vec3(0.888, 0.807, 0.665), diffuseColor.rgb, smoothstep(uLim, uLim + 1.5, vAlt));').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uRimCor * uRim * pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 3.0);');
+};
+
+grupo.add(new T.Mesh(geo, pele));
+const pontas = C.pts.map((p) => {
+const m = new T.Mesh(new T.SphereGeometry(C.rp, 16, 12), new T.MeshBasicMaterial({ color: luzC.clone(), transparent: true, opacity: 0, depthWrite: false }));
+m.position.set(p[0], p[1], p[2]);
+grupo.add(m);
+return m;
+});
+this.gl = gl;
+this.c3 = { T, cena, cam, grupo, pele, pontas, v: new T.Vector3() };
+this.pinta();
+} catch (err) {
+this.gl = null;
+}
+}
+pinta() {
+const C = this.cfg();
+if (this.fundo) this.fundo.style.transform = 'translate(' + (C.bx - this.ry.x * 70).toFixed(2) + 'px, ' + (C.by - this.rx.x * 70).toFixed(2) + 'px) scale(' + C.bs + ')';
+const p = C.nuvem ? Math.max(0, Math.min(1, this.luz.x)) : 0;
+if (this.escuro) this.escuro.style.opacity = Math.max(0, Math.min(1, this.breu.x)).toFixed(3);
+if (this.nuvem) {
+this.nuvem.style.transform = 'translate(' + (p * p * 230).toFixed(1) + 'px, ' + (-p * 170).toFixed(1) + 'px) rotate(' + (p * 28).toFixed(1) + 'deg) scale(' + (1 - p * 0.35).toFixed(3) + ')';
+this.nuvem.style.opacity = String(Math.max(0, Math.min(1, (1 - p) * 4)));
+}
+const o = this.c3;
+if (!o || !this.gl) return;
+const x = Math.max(0, Math.min(1.1, this.luz.x));
+const cor = this.corAtual || C.cor;
+if (cor !== this.corPosta) {
+this.corPosta = cor;
+const luzC = C.luz === 'COR' ? cor : C.luz;
+o.pele.color.set(cor);
+o.pele.emissive.set(luzC);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRimCor.value.set(luzC);
+o.pontas.forEach((s) => s.material.color.set(luzC));
+}
+o.pele.emissiveIntensity = x * C.emi;
+const g = Math.min(1, x);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRim.value = g * C.rim;
+o.pontas.forEach((s, i) => { s.material.opacity = Math.max(0, Math.min(1, this.l[i].x)) * 0.9; });
+o.grupo.rotation.y = this.ry.x;
+o.grupo.rotation.x = this.rx.x;
+o.grupo.rotation.z = -p * 0.07;
+o.grupo.scale.setScalar(C.esc * (1 + p * 0.06));
+o.grupo.updateMatrixWorld(true);
+this.b.forEach((el, i) => {
+if (!el) return;
+o.v.set(C.bt[i][0], C.bt[i][1], C.bt[i][2]).applyMatrix4(o.grupo.matrixWorld).project(o.cam);
+el.style.transform = 'translate(' + ((o.v.x * 0.5 + 0.5) * 390 - 22).toFixed(1) + 'px, ' + ((-o.v.y * 0.5 + 0.5) * 844 - 22).toFixed(1) + 'px)';
+el.style.visibility = 'visible';
+});
+this.gl.render(o.cena, o.cam);
+const brilha = Math.max(g, Math.max(this.l[0].x, this.l[1].x, this.l[2].x) * 0.6);
+[this.g1, this.g2].forEach((el, i) => {
+if (!el) return;
+if (brilha > 0.01) {
+const ctx = el.getContext('2d');
+ctx.clearRect(0, 0, el.width, el.height);
+ctx.drawImage(this.tela, 0, 0, el.width, el.height);
+}
+el.style.opacity = (Math.min(1, brilha) * (i === 0 ? 0.4 : 1)).toFixed(3);
+});
+}
+liga() {
+if (this.m) return;
+const C = this.cfg();
+const mola = () => ({ x: 0, v: 0, alvo: 0 });
+this.luz = mola(); this.ry = mola(); this.rx = mola(); this.breu = mola();
+this.l = [mola(), mola(), mola()];
+this.b = [null, null, null];
+this.sopro = 0; this.dedo = false; this.foi = false;
+const calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const avanco = (s, k, c, dt) => {
+s.v += ((s.alvo - s.x) * k - s.v * c) * dt;
+s.x += s.v * dt;
+return Math.abs(s.alvo - s.x) > 0.0005 || Math.abs(s.v) > 0.0005;
+};
+const acabou = () => {
+if (this.foi) return;
+this.foi = true;
+this.dedo = false;
+this.luz.alvo = 1; this.l.forEach((s) => { s.alvo = 1; });
+this.ry.alvo = 0; this.rx.alvo = 0;
+this.setState({ fim: true, on: [true, true, true] });
+clearTimeout(this.t);
+this.t = setTimeout(() => this.setState({ noite: true }), 3500);
+};
+const passo = (ts) => {
+const dt = Math.min(0.032, ((ts - (this.antes || ts)) / 1000) || 0.016);
+this.antes = ts;
+let vivo = false;
+vivo = avanco(this.luz, C.nuvem ? 60 : 170, C.nuvem ? 15 : 22, dt) || vivo;
+this.breu.alvo = this.foi ? 0.96 : this.luz.alvo * C.escuro;
+vivo = avanco(this.breu, 40, 13, dt) || vivo;
+vivo = avanco(this.ry, 120, 16, dt) || vivo;
+vivo = avanco(this.rx, 120, 16, dt) || vivo;
+this.l.forEach((s) => { vivo = avanco(s, 170, 20, dt) || vivo; });
+this.pinta();
+if (vivo) { this.raf = requestAnimationFrame(passo); } else { this.raf = null; this.antes = null; }
+};
+const anda = () => { if (!this.raf && !this.morto) { this.antes = null; this.raf = requestAnimationFrame(passo); } };
+const sitio = (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+return { x: ((e.clientX - r.left) / r.width) * 390, y: ((e.clientY - r.top) / r.height) * 844 };
+};
+const inclina = (p) => {
+if (calmo) return;
+const f = this.dedo ? 0.3 : 1;
+this.ry.alvo = ((p.x - 195) / 195) * 0.34 * f;
+this.rx.alvo = ((p.y - 450) / 422) * 0.22 * f;
+};
+const direito = () => { this.ry.alvo = 0; this.rx.alvo = 0; };
+const toca = (i) => () => {
+if (this.foi) return;
+const on = ((this.state && this.state.on) || [false, false, false]).slice();
+if (on[i]) return;
+on[i] = true;
+try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+this.l[i].alvo = 1;
+this.luz.alvo = on.filter(Boolean).length / 3;
+anda();
+if (on.every(Boolean)) { acabou(); } else { this.setState({ on }); }
+};
+this.m = {
+refTela: (el) => { this.tela = el; if (el) this.monta(); },
+refFundo: (el) => { this.fundo = el; },
+refEscuro: (el) => { this.escuro = el; },
+refG1: (el) => { this.g1 = el; },
+refG2: (el) => { this.g2 = el; },
+refNuvem: (el) => { this.nuvem = el; },
+refB0: (el) => { this.b[0] = el; if (el && this.gl) this.pinta(); },
+refB1: (el) => { this.b[1] = el; if (el && this.gl) this.pinta(); },
+refB2: (el) => { this.b[2] = el; if (el && this.gl) this.pinta(); },
+tocas: [toca(0), toca(1), toca(2)],
+entras: [0, 1, 2].map((i) => (e) => { if (e.buttons > 0) toca(i)(); }),
+pega: (e) => { const p = sitio(e); this.ini = { x: p.x, y: p.y, t: Date.now() }; inclina(p); anda(); },
+mexe: (e) => { inclina(sitio(e)); anda(); },
+larga: (e) => {
+const ini = this.ini; this.ini = null;
+if (ini && e && e.type === 'pointerup' && !this.foi) {
+const p = sitio(e);
+if (Math.hypot(p.x - ini.x, p.y - ini.y) < 12 && Date.now() - ini.t < 500 && p.y > 200 && p.y < 610) {
+const on = (this.state && this.state.on) || [false, false, false];
+const i = on.indexOf(false);
+if (i >= 0) toca(i)();
+}
+}
+direito(); anda();
+},
+sai: () => { if (!this.dedo) { direito(); anda(); } },
+fazTudo: () => { acabou(); anda(); },
+recomeca: () => {
+clearTimeout(this.t);
+this.foi = false; this.dedo = false;
+this.luz.alvo = 0; this.l.forEach((s) => { s.alvo = 0; });
+direito(); anda();
+this.setState({ fim: false, noite: false, on: [false, false, false] });
+}
+};
+}
+renderVals() {
+this.liga();
+const C = this.cfg();
+const fim = !!(this.state && this.state.fim);
+const noite = !!(this.state && this.state.noite);
+const on = (this.state && this.state.on) || [false, false, false];
+const cor = this.props.cor ?? C.cor;
+if (cor !== this.corAtual) { this.corAtual = cor; if (this.gl) this.pinta(); }
+const prox = fim ? -1 : on.indexOf(false);
+const bola = (i) => ({ anim: i === prox ? 'pulso 2.4s ease-in-out infinite' : 'none', on: on[i], toca: this.m.tocas[i], entra: this.m.entras[i], fundo: i === prox ? '#141414' : '#F2E8D5', tinta: i === prox ? '#F2E8D5' : '#141414', borda: i === prox ? '#F2E8D5' : '#141414', escala: 'scale(1)', op: on[i] ? 0.5 : 1 });
+return Object.assign({}, this.m, {
+cor, b0: bola(0), b1: bola(1), b2: bola(2),
+opA: fim ? 0 : 1, peA: fim ? 'none' : 'auto', tabA: fim ? -1 : 0,
+opB: fim && !noite ? 1 : 0, trB: fim ? 'translateY(0)' : 'translateY(8px)',
+trBoa: noite ? 'opacity 1600ms ease' : 'opacity 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms, transform 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms',
+opR: noite ? 0.55 : 0, opN: 0, peN: noite ? 'auto' : 'none', tabN: noite ? 0 : -1,
+trN: noite ? 'opacity 3000ms ease' : 'opacity 300ms cubic-bezier(0.23, 1, 0.32, 1)'
+});
+}
+}
+return Component;
+} },
+lume: { mesh: "lume3d.js", css: "\n.toque{appearance:none;border:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,color 200ms ease}\n.toque:active{transform:scale(0.95)}\n.toque:focus-visible{outline:3px solid #141414;outline-offset:4px}\n@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(242,232,213,0)}50%{box-shadow:0 0 0 8px rgba(242,232,213,0.6)}}\n@media (prefers-reduced-motion: reduce){.toque:active{transform:none}.bola{animation:none!important}}\n", tpl: "<div style=\"position: relative; width: 390px; height: 844px; overflow: hidden; background: #FFC800; color: #141414; font-family: Fredoka, system-ui, sans-serif; user-select: none; -webkit-user-select: none\">\n<img ref=\"{{ refFundo }}\" src=\"bg_lume.jpg\" alt=\"\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; object-fit: cover; transform: translate(0px, -28px) scale(1.14); will-change: transform\">\n<div aria-hidden=\"true\" style=\"position: absolute; left: 85px; top: 536px; width: 220px; height: 22px; border-radius: 50%; background: #9A5B00; opacity: 0.3\"><\/div>\n<div ref=\"{{ refEscuro }}\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: #0B0B14; opacity: 0; pointer-events: none; will-change: opacity\"><\/div>\n<canvas ref=\"{{ refTela }}\" role=\"img\" aria-label=\"O modelo 3D do Lume. Ao tocar nos três pontos das antenas, a barriga acende-se\" onPointerDown=\"{{ pega }}\" onPointerMove=\"{{ mexe }}\" onPointerUp=\"{{ larga }}\" onPointerCancel=\"{{ larga }}\" onPointerLeave=\"{{ sai }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; touch-action: none; cursor: grab\"><\/canvas>\n<canvas ref=\"{{ refG1 }}\" width=\"195\" height=\"422\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(7px) saturate(1.2) brightness(1.1); will-change: opacity\"><\/canvas>\n<canvas ref=\"{{ refG2 }}\" width=\"98\" height=\"211\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(34px) saturate(1.6) brightness(2.6); will-change: opacity\"><\/canvas>\n<div ref=\"{{ refB0 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Antena, ponto 1\" aria-pressed=\"{{ b0.on }}\" onClick=\"{{ b0.toca }}\" onPointerEnter=\"{{ b0.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b0.borda }}; border-radius: 50%; background: {{ b0.fundo }}; color: {{ b0.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b0.anim }}; transform: {{ b0.escala }}; opacity: {{ b0.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">1<\/span><\/button><\/div>\n<div ref=\"{{ refB1 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Antena, ponto 2\" aria-pressed=\"{{ b1.on }}\" onClick=\"{{ b1.toca }}\" onPointerEnter=\"{{ b1.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b1.borda }}; border-radius: 50%; background: {{ b1.fundo }}; color: {{ b1.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b1.anim }}; transform: {{ b1.escala }}; opacity: {{ b1.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">2<\/span><\/button><\/div>\n<div ref=\"{{ refB2 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Antena, ponto 3\" aria-pressed=\"{{ b2.on }}\" onClick=\"{{ b2.toca }}\" onPointerEnter=\"{{ b2.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b2.borda }}; border-radius: 50%; background: {{ b2.fundo }}; color: {{ b2.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b2.anim }}; transform: {{ b2.escala }}; opacity: {{ b2.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">3<\/span><\/button><\/div>\n<div style=\"position: absolute; left: 0; top: 54px; width: 390px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: none; opacity: {{ opA }}; transition: opacity 1200ms ease\">\n<h1 style=\"margin: 0; color: #F2E8D5; -webkit-text-stroke: 7px #141414; paint-order: stroke fill; font-size: 104px; font-weight: 700; line-height: 0.9; white-space: nowrap\">LUME<\/h1>\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 4px #141414; paint-order: stroke fill; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: 0.02em; white-space: nowrap\">GUARDIÕES DOS SONHOS<\/div>\n<\/div>\n<div style=\"position: absolute; left: 32px; top: 628px; width: 326px; height: 150px\">\n<button type=\"button\" class=\"toque\" onClick=\"{{ fazTudo }}\" tabindex=\"{{ tabA }}\" style=\"position: absolute; left: 0; top: 0; width: 326px; box-sizing: border-box; padding: 14px 18px; border: 2.5px solid #141414; border-radius: 22px; background: #F2E8D5; box-shadow: 0 4px 0 #141414; color: #141414; text-align: center; font-size: 20px; font-weight: 600; line-height: 1.3; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 300ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\">Toca nas antenas do Lume: um, dois, três.<\/button>\n<div aria-live=\"polite\" style=\"position: absolute; left: 0; top: 0; width: 326px; padding: 14px 8px; box-sizing: border-box; text-align: center; opacity: {{ opB }}; transform: {{ trB }}; transition: {{ trBoa }}; pointer-events: none\">\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 6px #141414; paint-order: stroke fill; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap\">Boa noite<\/div>\n<\/div>\n<\/div>\n<div aria-hidden=\"true\" style=\"position: absolute; left: 0; bottom: 44px; width: 390px; text-align: center; color: #F2E8D5; font-size: 15px; font-weight: 500; line-height: 1; opacity: {{ opR }}; transition: opacity 1200ms ease 1200ms; pointer-events: none\">Toca para recomeçar<\/div>\n<button type=\"button\" class=\"toque\" onClick=\"{{ recomeca }}\" aria-label=\"Recomeçar\" tabindex=\"{{ tabN }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; padding: 0; background: #141414; opacity: {{ opN }}; pointer-events: {{ peN }}; transition: {{ trN }}\"><\/button>\n<\/div>", make: function (DCLogic) {
+class Component extends DCLogic {
+cfg() {
+return {"rim": 0.45, "rp": 5, "escuro": 0.62, "g": "LUME_3D", "cor": "#FFC800", "nuvem": false, "luz": "COR", "emi": 0.2, "bs": 1.14, "bx": 0, "by": -28, "esc": 1.0, "gx": 0, "gy": -0.1, "meia": 20, "pts": [[-90.5, 111.3, 47.9], [-39.9, 106.8, 50.6], [3.4, 78.1, 48.9]], "bt": [[-90.5, 111.3, 46.9], [-39.9, 106.8, 49.6], [3.4, 78.1, 47.9]], "barriga": [0, -20, 110], "off": {"fundo": "rgba(242, 232, 213, 0.88)", "tinta": "#141414", "borda": "#141414"}, "on": {"fundo": "#141414", "tinta": "#F2E8D5", "borda": "#141414"}};
+}
+componentDidMount() {
+this.monta();
+if (this.gl) this.pinta();
+}
+componentWillUnmount() {
+this.morto = true;
+cancelAnimationFrame(this.raf);
+clearTimeout(this.t);
+clearTimeout(this.espera);
+if (this.gl) this.gl.dispose();
+}
+monta() {
+if (this.gl || this.morto || !this.tela) return;
+const C = this.cfg();
+const T = window.THREE;
+const M = window[C.g];
+if (!T || !M) {
+this.tentativas = (this.tentativas || 0) + 1;
+if (this.tentativas > 30) return;
+clearTimeout(this.espera);
+this.espera = setTimeout(() => this.monta(), 100);
+return;
+}
+try {
+const gl = new T.WebGLRenderer({ canvas: this.tela, antialias: true, alpha: true });
+gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+gl.setSize(390, 844, false);
+gl.setClearColor(0x000000, 0);
+const cena = new T.Scene();
+const cam = new T.PerspectiveCamera(28, 390 / 844, 10, 5000);
+cam.position.set(0, 0, 422 / Math.tan((14 * Math.PI) / 180));
+const cor = new T.Color(this.corAtual || C.cor);
+const luzC = C.luz === 'COR' ? cor : new T.Color(C.luz);
+cena.add(new T.AmbientLight(0xffffff, 0.75));
+const sol = new T.DirectionalLight(0xffffff, 2.6);
+sol.position.set(-300, 500, 800);
+cena.add(sol);
+const grupo = new T.Group();
+grupo.position.set(C.gx, C.gy, 0);
+grupo.scale.setScalar(C.esc);
+cena.add(grupo);
+const bytes = (t) => { const b = atob(t); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+const q = new Int16Array(bytes(M.p));
+const pos = new Float32Array(q.length);
+for (let i = 0; i < q.length; i++) pos[i] = q[i] * M.e;
+const geo = new T.BufferGeometry();
+geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+geo.setIndex(new T.BufferAttribute(new Uint16Array(bytes(M.i)), 1));
+geo.computeVertexNormals();
+const pele = new T.MeshStandardMaterial({ color: cor.clone(), roughness: 0.75, metalness: 0, emissive: luzC.clone(), emissiveIntensity: 0 });
+let ymin = Infinity;
+for (let i = 1; i < pos.length; i += 3) if (pos[i] < ymin) ymin = pos[i];
+pele.onBeforeCompile = (sh) => {
+sh.uniforms.uLim = { value: ymin + C.meia };
+sh.uniforms.uRim = { value: 0 };
+sh.uniforms.uRimCor = { value: luzC.clone() };
+pele.userData.sh = sh;
+sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;');
+sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlt;\nuniform float uLim;\nuniform float uRim;\nuniform vec3 uRimCor;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(vec3(0.888, 0.807, 0.665), diffuseColor.rgb, smoothstep(uLim, uLim + 1.5, vAlt));').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uRimCor * uRim * pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 3.0);');
+};
+
+grupo.add(new T.Mesh(geo, pele));
+const pontas = C.pts.map((p) => {
+const m = new T.Mesh(new T.SphereGeometry(C.rp, 16, 12), new T.MeshBasicMaterial({ color: luzC.clone(), transparent: true, opacity: 0, depthWrite: false }));
+m.position.set(p[0], p[1], p[2]);
+grupo.add(m);
+return m;
+});
+this.gl = gl;
+this.c3 = { T, cena, cam, grupo, pele, pontas, v: new T.Vector3() };
+this.pinta();
+} catch (err) {
+this.gl = null;
+}
+}
+pinta() {
+const C = this.cfg();
+if (this.fundo) this.fundo.style.transform = 'translate(' + (C.bx - this.ry.x * 70).toFixed(2) + 'px, ' + (C.by - this.rx.x * 70).toFixed(2) + 'px) scale(' + C.bs + ')';
+const p = C.nuvem ? Math.max(0, Math.min(1, this.luz.x)) : 0;
+if (this.escuro) this.escuro.style.opacity = Math.max(0, Math.min(1, this.breu.x)).toFixed(3);
+if (this.nuvem) {
+this.nuvem.style.transform = 'translate(' + (p * p * 230).toFixed(1) + 'px, ' + (-p * 170).toFixed(1) + 'px) rotate(' + (p * 28).toFixed(1) + 'deg) scale(' + (1 - p * 0.35).toFixed(3) + ')';
+this.nuvem.style.opacity = String(Math.max(0, Math.min(1, (1 - p) * 4)));
+}
+const o = this.c3;
+if (!o || !this.gl) return;
+const x = Math.max(0, Math.min(1.1, this.luz.x));
+const cor = this.corAtual || C.cor;
+if (cor !== this.corPosta) {
+this.corPosta = cor;
+const luzC = C.luz === 'COR' ? cor : C.luz;
+o.pele.color.set(cor);
+o.pele.emissive.set(luzC);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRimCor.value.set(luzC);
+o.pontas.forEach((s) => s.material.color.set(luzC));
+}
+o.pele.emissiveIntensity = x * C.emi;
+const g = Math.min(1, x);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRim.value = g * C.rim;
+o.pontas.forEach((s, i) => { s.material.opacity = Math.max(0, Math.min(1, this.l[i].x)) * 0.9; });
+o.grupo.rotation.y = this.ry.x;
+o.grupo.rotation.x = this.rx.x;
+o.grupo.rotation.z = -p * 0.07;
+o.grupo.scale.setScalar(C.esc * (1 + p * 0.06));
+o.grupo.updateMatrixWorld(true);
+this.b.forEach((el, i) => {
+if (!el) return;
+o.v.set(C.bt[i][0], C.bt[i][1], C.bt[i][2]).applyMatrix4(o.grupo.matrixWorld).project(o.cam);
+el.style.transform = 'translate(' + ((o.v.x * 0.5 + 0.5) * 390 - 22).toFixed(1) + 'px, ' + ((-o.v.y * 0.5 + 0.5) * 844 - 22).toFixed(1) + 'px)';
+el.style.visibility = 'visible';
+});
+this.gl.render(o.cena, o.cam);
+const brilha = Math.max(g, Math.max(this.l[0].x, this.l[1].x, this.l[2].x) * 0.6);
+[this.g1, this.g2].forEach((el, i) => {
+if (!el) return;
+if (brilha > 0.01) {
+const ctx = el.getContext('2d');
+ctx.clearRect(0, 0, el.width, el.height);
+ctx.drawImage(this.tela, 0, 0, el.width, el.height);
+}
+el.style.opacity = (Math.min(1, brilha) * (i === 0 ? 0.4 : 1)).toFixed(3);
+});
+}
+liga() {
+if (this.m) return;
+const C = this.cfg();
+const mola = () => ({ x: 0, v: 0, alvo: 0 });
+this.luz = mola(); this.ry = mola(); this.rx = mola(); this.breu = mola();
+this.l = [mola(), mola(), mola()];
+this.b = [null, null, null];
+this.sopro = 0; this.dedo = false; this.foi = false;
+const calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const avanco = (s, k, c, dt) => {
+s.v += ((s.alvo - s.x) * k - s.v * c) * dt;
+s.x += s.v * dt;
+return Math.abs(s.alvo - s.x) > 0.0005 || Math.abs(s.v) > 0.0005;
+};
+const acabou = () => {
+if (this.foi) return;
+this.foi = true;
+this.dedo = false;
+this.luz.alvo = 1; this.l.forEach((s) => { s.alvo = 1; });
+this.ry.alvo = 0; this.rx.alvo = 0;
+this.setState({ fim: true, on: [true, true, true] });
+clearTimeout(this.t);
+this.t = setTimeout(() => this.setState({ noite: true }), 3500);
+};
+const passo = (ts) => {
+const dt = Math.min(0.032, ((ts - (this.antes || ts)) / 1000) || 0.016);
+this.antes = ts;
+let vivo = false;
+vivo = avanco(this.luz, C.nuvem ? 60 : 170, C.nuvem ? 15 : 22, dt) || vivo;
+this.breu.alvo = this.foi ? 0.96 : this.luz.alvo * C.escuro;
+vivo = avanco(this.breu, 40, 13, dt) || vivo;
+vivo = avanco(this.ry, 120, 16, dt) || vivo;
+vivo = avanco(this.rx, 120, 16, dt) || vivo;
+this.l.forEach((s) => { vivo = avanco(s, 170, 20, dt) || vivo; });
+this.pinta();
+if (vivo) { this.raf = requestAnimationFrame(passo); } else { this.raf = null; this.antes = null; }
+};
+const anda = () => { if (!this.raf && !this.morto) { this.antes = null; this.raf = requestAnimationFrame(passo); } };
+const sitio = (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+return { x: ((e.clientX - r.left) / r.width) * 390, y: ((e.clientY - r.top) / r.height) * 844 };
+};
+const inclina = (p) => {
+if (calmo) return;
+const f = this.dedo ? 0.3 : 1;
+this.ry.alvo = ((p.x - 195) / 195) * 0.34 * f;
+this.rx.alvo = ((p.y - 450) / 422) * 0.22 * f;
+};
+const direito = () => { this.ry.alvo = 0; this.rx.alvo = 0; };
+const toca = (i) => () => {
+if (this.foi) return;
+const on = ((this.state && this.state.on) || [false, false, false]).slice();
+if (on[i]) return;
+on[i] = true;
+try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+this.l[i].alvo = 1;
+this.luz.alvo = on.filter(Boolean).length / 3;
+anda();
+if (on.every(Boolean)) { acabou(); } else { this.setState({ on }); }
+};
+this.m = {
+refTela: (el) => { this.tela = el; if (el) this.monta(); },
+refFundo: (el) => { this.fundo = el; },
+refEscuro: (el) => { this.escuro = el; },
+refG1: (el) => { this.g1 = el; },
+refG2: (el) => { this.g2 = el; },
+refNuvem: (el) => { this.nuvem = el; },
+refB0: (el) => { this.b[0] = el; if (el && this.gl) this.pinta(); },
+refB1: (el) => { this.b[1] = el; if (el && this.gl) this.pinta(); },
+refB2: (el) => { this.b[2] = el; if (el && this.gl) this.pinta(); },
+tocas: [toca(0), toca(1), toca(2)],
+entras: [0, 1, 2].map((i) => (e) => { if (e.buttons > 0) toca(i)(); }),
+pega: (e) => { const p = sitio(e); this.ini = { x: p.x, y: p.y, t: Date.now() }; inclina(p); anda(); },
+mexe: (e) => { inclina(sitio(e)); anda(); },
+larga: (e) => {
+const ini = this.ini; this.ini = null;
+if (ini && e && e.type === 'pointerup' && !this.foi) {
+const p = sitio(e);
+if (Math.hypot(p.x - ini.x, p.y - ini.y) < 12 && Date.now() - ini.t < 500 && p.y > 200 && p.y < 610) {
+const on = (this.state && this.state.on) || [false, false, false];
+const i = on.indexOf(false);
+if (i >= 0) toca(i)();
+}
+}
+direito(); anda();
+},
+sai: () => { if (!this.dedo) { direito(); anda(); } },
+fazTudo: () => { acabou(); anda(); },
+recomeca: () => {
+clearTimeout(this.t);
+this.foi = false; this.dedo = false;
+this.luz.alvo = 0; this.l.forEach((s) => { s.alvo = 0; });
+direito(); anda();
+this.setState({ fim: false, noite: false, on: [false, false, false] });
+}
+};
+}
+renderVals() {
+this.liga();
+const C = this.cfg();
+const fim = !!(this.state && this.state.fim);
+const noite = !!(this.state && this.state.noite);
+const on = (this.state && this.state.on) || [false, false, false];
+const cor = this.props.cor ?? C.cor;
+if (cor !== this.corAtual) { this.corAtual = cor; if (this.gl) this.pinta(); }
+const prox = fim ? -1 : on.indexOf(false);
+const bola = (i) => ({ anim: i === prox ? 'pulso 2.4s ease-in-out infinite' : 'none', on: on[i], toca: this.m.tocas[i], entra: this.m.entras[i], fundo: i === prox ? '#141414' : '#F2E8D5', tinta: i === prox ? '#F2E8D5' : '#141414', borda: i === prox ? '#F2E8D5' : '#141414', escala: 'scale(1)', op: on[i] ? 0.5 : 1 });
+return Object.assign({}, this.m, {
+cor, b0: bola(0), b1: bola(1), b2: bola(2),
+opA: fim ? 0 : 1, peA: fim ? 'none' : 'auto', tabA: fim ? -1 : 0,
+opB: fim && !noite ? 1 : 0, trB: fim ? 'translateY(0)' : 'translateY(8px)',
+trBoa: noite ? 'opacity 1600ms ease' : 'opacity 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms, transform 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms',
+opR: noite ? 0.55 : 0, opN: 0, peN: noite ? 'auto' : 'none', tabN: noite ? 0 : -1,
+trN: noite ? 'opacity 3000ms ease' : 'opacity 300ms cubic-bezier(0.23, 1, 0.32, 1)'
+});
+}
+}
+return Component;
+} },
+breu: { mesh: "breu3d.js", css: "\n.toque{appearance:none;border:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,color 200ms ease}\n.toque:active{transform:scale(0.95)}\n.toque:focus-visible{outline:3px solid #F2E8D5;outline-offset:4px}\n@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(242,232,213,0)}50%{box-shadow:0 0 0 8px rgba(242,232,213,0.6)}}\n@media (prefers-reduced-motion: reduce){.toque:active{transform:none}.bola{animation:none!important}}\n", tpl: "<div style=\"position: relative; width: 390px; height: 844px; overflow: hidden; background: #141414; color: #F2E8D5; font-family: Fredoka, system-ui, sans-serif; user-select: none; -webkit-user-select: none\">\n<img ref=\"{{ refFundo }}\" src=\"bg_breu.jpg\" alt=\"\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; object-fit: cover; transform: translate(0px, -39px) scale(1.45); will-change: transform\">\n<div aria-hidden=\"true\" style=\"position: absolute; left: 140px; top: 561px; width: 110px; height: 22px; border-radius: 50%; background: #000000; opacity: 0.5\"><\/div>\n<div ref=\"{{ refEscuro }}\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: #0B0B14; opacity: 0; pointer-events: none; will-change: opacity\"><\/div>\n<canvas ref=\"{{ refTela }}\" role=\"img\" aria-label=\"O modelo 3D do Breu. Ao tocar nas três pontas da cabeça, elas acendem-se\" onPointerDown=\"{{ pega }}\" onPointerMove=\"{{ mexe }}\" onPointerUp=\"{{ larga }}\" onPointerCancel=\"{{ larga }}\" onPointerLeave=\"{{ sai }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; touch-action: none; cursor: grab\"><\/canvas>\n<canvas ref=\"{{ refG1 }}\" width=\"195\" height=\"422\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(7px) saturate(1.2) brightness(1.1); will-change: opacity\"><\/canvas>\n<canvas ref=\"{{ refG2 }}\" width=\"98\" height=\"211\" aria-hidden=\"true\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none; opacity: 0; mix-blend-mode: screen; filter: blur(34px) saturate(1.6) brightness(2.6); will-change: opacity\"><\/canvas>\n<div ref=\"{{ refB0 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Ponta 1\" aria-pressed=\"{{ b0.on }}\" onClick=\"{{ b0.toca }}\" onPointerEnter=\"{{ b0.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b0.borda }}; border-radius: 50%; background: {{ b0.fundo }}; color: {{ b0.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b0.anim }}; transform: {{ b0.escala }}; opacity: {{ b0.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">1<\/span><\/button><\/div>\n<div ref=\"{{ refB1 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Ponta 2\" aria-pressed=\"{{ b1.on }}\" onClick=\"{{ b1.toca }}\" onPointerEnter=\"{{ b1.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b1.borda }}; border-radius: 50%; background: {{ b1.fundo }}; color: {{ b1.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b1.anim }}; transform: {{ b1.escala }}; opacity: {{ b1.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">2<\/span><\/button><\/div>\n<div ref=\"{{ refB2 }}\" style=\"position: absolute; left: 0; top: 0; width: 44px; height: 44px; visibility: hidden; will-change: transform\"><button type=\"button\" class=\"toque\" aria-label=\"Ponta 3\" aria-pressed=\"{{ b2.on }}\" onClick=\"{{ b2.toca }}\" onPointerEnter=\"{{ b2.entra }}\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 800ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\"><span class=\"bola\" style=\"display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid {{ b2.borda }}; border-radius: 50%; background: {{ b2.fundo }}; color: {{ b2.tinta }}; font-size: 14px; font-weight: 600; line-height: 1; animation: {{ b2.anim }}; transform: {{ b2.escala }}; opacity: {{ b2.op }}; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)\">3<\/span><\/button><\/div>\n<div style=\"position: absolute; left: 0; top: 54px; width: 390px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: none; opacity: {{ opA }}; transition: opacity 1200ms ease\">\n<h1 style=\"margin: 0; color: #F2E8D5; -webkit-text-stroke: 7px #141414; paint-order: stroke fill; font-size: 104px; font-weight: 700; line-height: 0.9; white-space: nowrap\">BREU<\/h1>\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 4px #141414; paint-order: stroke fill; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: 0.02em; white-space: nowrap\">GUARDIÕES DOS SONHOS<\/div>\n<\/div>\n<div style=\"position: absolute; left: 32px; top: 628px; width: 326px; height: 150px\">\n<button type=\"button\" class=\"toque\" onClick=\"{{ fazTudo }}\" tabindex=\"{{ tabA }}\" style=\"position: absolute; left: 0; top: 0; width: 326px; box-sizing: border-box; padding: 14px 18px; border: 2.5px solid #141414; border-radius: 22px; background: #F2E8D5; box-shadow: 0 4px 0 #141414; color: #141414; text-align: center; font-size: 20px; font-weight: 600; line-height: 1.3; opacity: {{ opA }}; pointer-events: {{ peA }}; transition: opacity 300ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1)\">Toca nas pontas do Breu: um, dois, três.<\/button>\n<div aria-live=\"polite\" style=\"position: absolute; left: 0; top: 0; width: 326px; padding: 14px 8px; box-sizing: border-box; text-align: center; opacity: {{ opB }}; transform: {{ trB }}; transition: {{ trBoa }}; pointer-events: none\">\n<div style=\"color: #F2E8D5; -webkit-text-stroke: 6px #141414; paint-order: stroke fill; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap\">Boa noite<\/div>\n<\/div>\n<\/div>\n<div aria-hidden=\"true\" style=\"position: absolute; left: 0; bottom: 44px; width: 390px; text-align: center; color: #F2E8D5; font-size: 15px; font-weight: 500; line-height: 1; opacity: {{ opR }}; transition: opacity 1200ms ease 1200ms; pointer-events: none\">Toca para recomeçar<\/div>\n<button type=\"button\" class=\"toque\" onClick=\"{{ recomeca }}\" aria-label=\"Recomeçar\" tabindex=\"{{ tabN }}\" style=\"position: absolute; left: 0; top: 0; width: 390px; height: 844px; padding: 0; background: #141414; opacity: {{ opN }}; pointer-events: {{ peN }}; transition: {{ trN }}\"><\/button>\n<\/div>", make: function (DCLogic) {
+class Component extends DCLogic {
+cfg() {
+return {"rim": 1.3, "rp": 4.2, "escuro": 0.42, "g": "BREU_3D", "cor": "#1C1C1C", "nuvem": false, "luz": "#F2E8D5", "emi": 0, "bs": 1.45, "bx": 0, "by": -39, "esc": 0.9, "gx": 0, "gy": -0.5, "meia": 20, "pts": [[-21.8, 152.7, -2.0], [-0.2, 165.0, -2.4], [22.2, 154.4, -2.4]], "bt": [[-42, 172, 0], [0, 197, 0], [42, 172, 0]], "barriga": [0, 20, 30], "off": {"fundo": "rgba(20, 20, 20, 0.55)", "tinta": "#F2E8D5", "borda": "#F2E8D5"}, "on": {"fundo": "#F2E8D5", "tinta": "#141414", "borda": "#F2E8D5"}};
+}
+componentDidMount() {
+this.monta();
+if (this.gl) this.pinta();
+}
+componentWillUnmount() {
+this.morto = true;
+cancelAnimationFrame(this.raf);
+clearTimeout(this.t);
+clearTimeout(this.espera);
+if (this.gl) this.gl.dispose();
+}
+monta() {
+if (this.gl || this.morto || !this.tela) return;
+const C = this.cfg();
+const T = window.THREE;
+const M = window[C.g];
+if (!T || !M) {
+this.tentativas = (this.tentativas || 0) + 1;
+if (this.tentativas > 30) return;
+clearTimeout(this.espera);
+this.espera = setTimeout(() => this.monta(), 100);
+return;
+}
+try {
+const gl = new T.WebGLRenderer({ canvas: this.tela, antialias: true, alpha: true });
+gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+gl.setSize(390, 844, false);
+gl.setClearColor(0x000000, 0);
+const cena = new T.Scene();
+const cam = new T.PerspectiveCamera(28, 390 / 844, 10, 5000);
+cam.position.set(0, 0, 422 / Math.tan((14 * Math.PI) / 180));
+const cor = new T.Color(this.corAtual || C.cor);
+const luzC = C.luz === 'COR' ? cor : new T.Color(C.luz);
+cena.add(new T.AmbientLight(0xffffff, 0.75));
+const sol = new T.DirectionalLight(0xffffff, 2.6);
+sol.position.set(-300, 500, 800);
+cena.add(sol);
+const grupo = new T.Group();
+grupo.position.set(C.gx, C.gy, 0);
+grupo.scale.setScalar(C.esc);
+cena.add(grupo);
+const bytes = (t) => { const b = atob(t); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+const q = new Int16Array(bytes(M.p));
+const pos = new Float32Array(q.length);
+for (let i = 0; i < q.length; i++) pos[i] = q[i] * M.e;
+const geo = new T.BufferGeometry();
+geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+geo.setIndex(new T.BufferAttribute(new Uint16Array(bytes(M.i)), 1));
+geo.computeVertexNormals();
+const pele = new T.MeshStandardMaterial({ color: cor.clone(), roughness: 0.75, metalness: 0, emissive: luzC.clone(), emissiveIntensity: 0 });
+let ymin = Infinity;
+for (let i = 1; i < pos.length; i += 3) if (pos[i] < ymin) ymin = pos[i];
+pele.onBeforeCompile = (sh) => {
+sh.uniforms.uLim = { value: ymin + C.meia };
+sh.uniforms.uRim = { value: 0 };
+sh.uniforms.uRimCor = { value: luzC.clone() };
+pele.userData.sh = sh;
+sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;');
+sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlt;\nuniform float uLim;\nuniform float uRim;\nuniform vec3 uRimCor;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(vec3(0.888, 0.807, 0.665), diffuseColor.rgb, smoothstep(uLim, uLim + 1.5, vAlt));').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uRimCor * uRim * pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 3.0);');
+};
+
+grupo.add(new T.Mesh(geo, pele));
+const pontas = C.pts.map((p) => {
+const m = new T.Mesh(new T.SphereGeometry(C.rp, 16, 12), new T.MeshBasicMaterial({ color: luzC.clone(), transparent: true, opacity: 0, depthWrite: false }));
+m.position.set(p[0], p[1], p[2]);
+grupo.add(m);
+return m;
+});
+this.gl = gl;
+this.c3 = { T, cena, cam, grupo, pele, pontas, v: new T.Vector3() };
+this.pinta();
+} catch (err) {
+this.gl = null;
+}
+}
+pinta() {
+const C = this.cfg();
+if (this.fundo) this.fundo.style.transform = 'translate(' + (C.bx - this.ry.x * 70).toFixed(2) + 'px, ' + (C.by - this.rx.x * 70).toFixed(2) + 'px) scale(' + C.bs + ')';
+const p = C.nuvem ? Math.max(0, Math.min(1, this.luz.x)) : 0;
+if (this.escuro) this.escuro.style.opacity = Math.max(0, Math.min(1, this.breu.x)).toFixed(3);
+if (this.nuvem) {
+this.nuvem.style.transform = 'translate(' + (p * p * 230).toFixed(1) + 'px, ' + (-p * 170).toFixed(1) + 'px) rotate(' + (p * 28).toFixed(1) + 'deg) scale(' + (1 - p * 0.35).toFixed(3) + ')';
+this.nuvem.style.opacity = String(Math.max(0, Math.min(1, (1 - p) * 4)));
+}
+const o = this.c3;
+if (!o || !this.gl) return;
+const x = Math.max(0, Math.min(1.1, this.luz.x));
+const cor = this.corAtual || C.cor;
+if (cor !== this.corPosta) {
+this.corPosta = cor;
+const luzC = C.luz === 'COR' ? cor : C.luz;
+o.pele.color.set(cor);
+o.pele.emissive.set(luzC);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRimCor.value.set(luzC);
+o.pontas.forEach((s) => s.material.color.set(luzC));
+}
+o.pele.emissiveIntensity = x * C.emi;
+const g = Math.min(1, x);
+if (o.pele.userData.sh) o.pele.userData.sh.uniforms.uRim.value = g * C.rim;
+o.pontas.forEach((s, i) => { s.material.opacity = Math.max(0, Math.min(1, this.l[i].x)) * 0.9; });
+o.grupo.rotation.y = this.ry.x;
+o.grupo.rotation.x = this.rx.x;
+o.grupo.rotation.z = -p * 0.07;
+o.grupo.scale.setScalar(C.esc * (1 + p * 0.06));
+o.grupo.updateMatrixWorld(true);
+this.b.forEach((el, i) => {
+if (!el) return;
+o.v.set(C.bt[i][0], C.bt[i][1], C.bt[i][2]).applyMatrix4(o.grupo.matrixWorld).project(o.cam);
+el.style.transform = 'translate(' + ((o.v.x * 0.5 + 0.5) * 390 - 22).toFixed(1) + 'px, ' + ((-o.v.y * 0.5 + 0.5) * 844 - 22).toFixed(1) + 'px)';
+el.style.visibility = 'visible';
+});
+this.gl.render(o.cena, o.cam);
+const brilha = Math.max(g, Math.max(this.l[0].x, this.l[1].x, this.l[2].x) * 0.6);
+[this.g1, this.g2].forEach((el, i) => {
+if (!el) return;
+if (brilha > 0.01) {
+const ctx = el.getContext('2d');
+ctx.clearRect(0, 0, el.width, el.height);
+ctx.drawImage(this.tela, 0, 0, el.width, el.height);
+}
+el.style.opacity = (Math.min(1, brilha) * (i === 0 ? 0.4 : 1)).toFixed(3);
+});
+}
+liga() {
+if (this.m) return;
+const C = this.cfg();
+const mola = () => ({ x: 0, v: 0, alvo: 0 });
+this.luz = mola(); this.ry = mola(); this.rx = mola(); this.breu = mola();
+this.l = [mola(), mola(), mola()];
+this.b = [null, null, null];
+this.sopro = 0; this.dedo = false; this.foi = false;
+const calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const avanco = (s, k, c, dt) => {
+s.v += ((s.alvo - s.x) * k - s.v * c) * dt;
+s.x += s.v * dt;
+return Math.abs(s.alvo - s.x) > 0.0005 || Math.abs(s.v) > 0.0005;
+};
+const acabou = () => {
+if (this.foi) return;
+this.foi = true;
+this.dedo = false;
+this.luz.alvo = 1; this.l.forEach((s) => { s.alvo = 1; });
+this.ry.alvo = 0; this.rx.alvo = 0;
+this.setState({ fim: true, on: [true, true, true] });
+clearTimeout(this.t);
+this.t = setTimeout(() => this.setState({ noite: true }), 3500);
+};
+const passo = (ts) => {
+const dt = Math.min(0.032, ((ts - (this.antes || ts)) / 1000) || 0.016);
+this.antes = ts;
+let vivo = false;
+vivo = avanco(this.luz, C.nuvem ? 60 : 170, C.nuvem ? 15 : 22, dt) || vivo;
+this.breu.alvo = this.foi ? 0.96 : this.luz.alvo * C.escuro;
+vivo = avanco(this.breu, 40, 13, dt) || vivo;
+vivo = avanco(this.ry, 120, 16, dt) || vivo;
+vivo = avanco(this.rx, 120, 16, dt) || vivo;
+this.l.forEach((s) => { vivo = avanco(s, 170, 20, dt) || vivo; });
+this.pinta();
+if (vivo) { this.raf = requestAnimationFrame(passo); } else { this.raf = null; this.antes = null; }
+};
+const anda = () => { if (!this.raf && !this.morto) { this.antes = null; this.raf = requestAnimationFrame(passo); } };
+const sitio = (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+return { x: ((e.clientX - r.left) / r.width) * 390, y: ((e.clientY - r.top) / r.height) * 844 };
+};
+const inclina = (p) => {
+if (calmo) return;
+const f = this.dedo ? 0.3 : 1;
+this.ry.alvo = ((p.x - 195) / 195) * 0.34 * f;
+this.rx.alvo = ((p.y - 450) / 422) * 0.22 * f;
+};
+const direito = () => { this.ry.alvo = 0; this.rx.alvo = 0; };
+const toca = (i) => () => {
+if (this.foi) return;
+const on = ((this.state && this.state.on) || [false, false, false]).slice();
+if (on[i]) return;
+on[i] = true;
+try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+this.l[i].alvo = 1;
+this.luz.alvo = on.filter(Boolean).length / 3;
+anda();
+if (on.every(Boolean)) { acabou(); } else { this.setState({ on }); }
+};
+this.m = {
+refTela: (el) => { this.tela = el; if (el) this.monta(); },
+refFundo: (el) => { this.fundo = el; },
+refEscuro: (el) => { this.escuro = el; },
+refG1: (el) => { this.g1 = el; },
+refG2: (el) => { this.g2 = el; },
+refNuvem: (el) => { this.nuvem = el; },
+refB0: (el) => { this.b[0] = el; if (el && this.gl) this.pinta(); },
+refB1: (el) => { this.b[1] = el; if (el && this.gl) this.pinta(); },
+refB2: (el) => { this.b[2] = el; if (el && this.gl) this.pinta(); },
+tocas: [toca(0), toca(1), toca(2)],
+entras: [0, 1, 2].map((i) => (e) => { if (e.buttons > 0) toca(i)(); }),
+pega: (e) => { const p = sitio(e); this.ini = { x: p.x, y: p.y, t: Date.now() }; inclina(p); anda(); },
+mexe: (e) => { inclina(sitio(e)); anda(); },
+larga: (e) => {
+const ini = this.ini; this.ini = null;
+if (ini && e && e.type === 'pointerup' && !this.foi) {
+const p = sitio(e);
+if (Math.hypot(p.x - ini.x, p.y - ini.y) < 12 && Date.now() - ini.t < 500 && p.y > 200 && p.y < 610) {
+const on = (this.state && this.state.on) || [false, false, false];
+const i = on.indexOf(false);
+if (i >= 0) toca(i)();
+}
+}
+direito(); anda();
+},
+sai: () => { if (!this.dedo) { direito(); anda(); } },
+fazTudo: () => { acabou(); anda(); },
+recomeca: () => {
+clearTimeout(this.t);
+this.foi = false; this.dedo = false;
+this.luz.alvo = 0; this.l.forEach((s) => { s.alvo = 0; });
+direito(); anda();
+this.setState({ fim: false, noite: false, on: [false, false, false] });
+}
+};
+}
+renderVals() {
+this.liga();
+const C = this.cfg();
+const fim = !!(this.state && this.state.fim);
+const noite = !!(this.state && this.state.noite);
+const on = (this.state && this.state.on) || [false, false, false];
+const cor = this.props.cor ?? C.cor;
+if (cor !== this.corAtual) { this.corAtual = cor; if (this.gl) this.pinta(); }
+const prox = fim ? -1 : on.indexOf(false);
+const bola = (i) => ({ anim: i === prox ? 'pulso 2.4s ease-in-out infinite' : 'none', on: on[i], toca: this.m.tocas[i], entra: this.m.entras[i], fundo: i === prox ? '#141414' : '#F2E8D5', tinta: i === prox ? '#F2E8D5' : '#141414', borda: i === prox ? '#F2E8D5' : '#141414', escala: 'scale(1)', op: on[i] ? 0.5 : 1 });
+return Object.assign({}, this.m, {
+cor, b0: bola(0), b1: bola(1), b2: bola(2),
+opA: fim ? 0 : 1, peA: fim ? 'none' : 'auto', tabA: fim ? -1 : 0,
+opB: fim && !noite ? 1 : 0, trB: fim ? 'translateY(0)' : 'translateY(8px)',
+trBoa: noite ? 'opacity 1600ms ease' : 'opacity 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms, transform 400ms cubic-bezier(0.23, 1, 0.32, 1) 200ms',
+opR: noite ? 0.55 : 0, opN: 0, peN: noite ? 'auto' : 'none', tabN: noite ? 0 : -1,
+trN: noite ? 'opacity 3000ms ease' : 'opacity 300ms cubic-bezier(0.23, 1, 0.32, 1)'
+});
+}
+}
+return Component;
+} }
+};
+function DCLogic() { this.props = {}; this.state = null; }
+DCLogic.prototype.setState = function (o) { this.state = Object.assign({}, this.state || {}, o); if (this._pinta) this._pinta(); };
+var palco = document.getElementById('palco'), casa = document.getElementById('casa'), ritual = document.getElementById('ritual');
+var voltar = document.getElementById('voltar'), aviso = document.getElementById('aviso'), cssG = document.getElementById('css-guardiao');
+var atual = null, carregados = {};
+function ajusta() {
+var s = Math.min(window.innerWidth / 390, window.innerHeight / 844);
+palco.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+}
+window.addEventListener('resize', ajusta); ajusta();
+function carrega(src, feito) {
+if (carregados[src]) { feito(); return; }
+var el = document.createElement('script');
+el.src = src;
+el.onload = function () { carregados[src] = true; feito(); };
+el.onerror = function () { aviso.textContent = 'Não foi possível carregar o guardião.'; };
+document.head.appendChild(el);
+}
+function desmonta() {
+if (atual) { try { atual.componentWillUnmount && atual.componentWillUnmount(); } catch (e) {} atual = null; }
+ritual.innerHTML = '';
+}
+function monta(chave) {
+var g = G[chave];
+desmonta();
+casa.style.display = 'none'; ritual.style.display = 'block'; voltar.style.display = 'flex'; aviso.style.display = 'block'; aviso.textContent = 'A acordar o guardião…';
+carrega(g.mesh, function () {
+if (location.hash.slice(1) !== chave) return;
+aviso.style.display = 'none';
+cssG.textContent = g.css;
+var Comp = g.make(DCLogic);
+var inst = new Comp();
+var vals = inst.renderVals();
+var busca = function (p) { return p.trim().split('.').reduce(function (a, b) { return a == null ? a : a[b]; }, vals); };
+var html = g.tpl.replace(/ ([a-zA-Z-]+)="([^"]*\{\{[^"]*)"/g, function (m, nome, valor) { return ' data-b-' + nome.toLowerCase() + '="' + valor + '"'; });
+ritual.innerHTML = html;
+var ligacoes = [];
+ritual.querySelectorAll('*').forEach(function (el) {
+Array.prototype.slice.call(el.attributes).forEach(function (at) {
+if (at.name.indexOf('data-b-') !== 0) return;
+var nome = at.name.slice(7), molde = at.value;
+el.removeAttribute(at.name);
+var caminho = molde.replace(/[{}]/g, '').trim();
+if (nome === 'ref') { var f = busca(caminho); if (f) f(el); return; }
+if (nome.indexOf('on') === 0) { el.addEventListener(nome.slice(2), function (e) { var h = busca(caminho); if (h) h(e); }); return; }
+ligacoes.push({ el: el, nome: nome, molde: molde });
+});
+});
+var aplica = function () {
+ligacoes.forEach(function (l) {
+var v = l.molde.replace(/\{\{([^}]+)\}\}/g, function (m, p) { return String(busca(p)); });
+if (l.el.getAttribute(l.nome) !== v) l.el.setAttribute(l.nome, v);
+});
+};
+aplica();
+inst._pinta = function () { vals = inst.renderVals(); aplica(); };
+atual = inst;
+if (inst.componentDidMount) inst.componentDidMount();
+});
+}
+function rota() {
+var chave = location.hash.slice(1);
+if (chave === 'buzio') { location.replace('#bazz'); return; }
+if (G[chave]) { monta(chave); }
+else { desmonta(); ritual.style.display = 'none'; casa.style.display = 'flex'; voltar.style.display = 'none'; aviso.style.display = 'none'; }
+}
+voltar.addEventListener('click', function () { location.hash = ''; });
+window.addEventListener('hashchange', rota);
+rota();
+})();
+</script>
+</body>
+</html>
