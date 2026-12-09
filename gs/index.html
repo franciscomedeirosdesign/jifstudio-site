@@ -8,11 +8,10 @@
 <meta name="theme-color" content="#F2E8D5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
-:root{--bege:#F2E8D5;--tinta:#141414;--fundo:var(--bege);--texto:var(--tinta);--risca:var(--tinta);--bolha:rgba(20,20,20,.055);--abas:16rem;--ease:cubic-bezier(.23,1,.32,1)}
+:root{--bege:#F2E8D5;--tinta:#141414;--fundo:var(--bege);--texto:var(--tinta);--risca:var(--tinta);--bolha:rgba(20,20,20,.055);--abas:20.5rem;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--fundo);color:var(--texto);font-family:Fredoka,system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body:not([data-pg=inicio]){--abas:20.5rem}
 body[data-pg=zephyr]{--fundo:#00AEEF;--bolha:rgba(255,255,255,.16)}
 body[data-pg=bazz]{--fundo:#EC008C;--bolha:rgba(255,255,255,.14)}
 body[data-pg=lume]{--fundo:#FFC800;--bolha:rgba(255,255,255,.26)}
@@ -43,8 +42,6 @@ a{color:inherit}
 .aba{position:relative;width:4rem;background:var(--cor);color:var(--tinta);border-left:3px solid var(--risca);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1.1rem 0;overflow:hidden;transition:width .55s var(--ease),border-color .4s}
 .aba-breu{color:var(--bege)}
 .aba-nome{writing-mode:vertical-rl;rotate:180deg;font-weight:600;font-size:1.05rem;letter-spacing:.02em;white-space:nowrap;transition:font-size .55s var(--ease)}
-.aba-forma{--tam:5.2rem;position:absolute;top:1.2rem;left:50%;translate:-50% 0;width:min(78%,calc(var(--tam) * var(--far)));aspect-ratio:var(--far);background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:width .55s var(--ease)}
-.aba.aqui .aba-forma{--tam:9.5rem}
 .aba.aqui{width:8.5rem}
 .aba.aqui .aba-nome{font-size:4.6rem;font-weight:700;line-height:1;letter-spacing:-.02em}
 .aba:focus-visible{outline-offset:-6px;outline-color:currentColor}
@@ -92,18 +89,24 @@ a{color:inherit}
 @media (hover:hover) and (pointer:fine){.selo:hover{transform:scale(1.08) rotate(-6deg)}.botao:hover{transform:translateY(-2px)}.aba:not(.aqui):hover{width:5rem}.casa:hover img{transform:rotate(-14deg) scale(1.1)}.amigo:hover img{scale:1.12;rotate:-5deg}}
 
 /* início */
-.pg-inicio .grelha{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(1rem,2.5vw,2.5rem)}
+.pg-inicio .grelha{grid-template-columns:1fr;align-items:center}
+.cenario{position:absolute;inset:0;overflow:hidden;background:var(--bege)}
+.cen{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .7s ease;animation:paira 34s ease-in-out infinite alternate}
+.cen.on{opacity:1}
+@keyframes paira{from{transform:translate(-1.6%,-1%) scale(1)}to{transform:translate(1.6%,1.2%) scale(1.06)}}
+.pg-inicio .rolo{position:relative}
+.pg-inicio .conto{background:var(--bege);color:var(--tinta);border:2.5px solid var(--tinta);border-radius:1.4rem;box-shadow:0 4px 0 var(--tinta);padding:.9rem 1.2rem}
 .coluna{display:grid;gap:clamp(1.25rem,3vh,2.25rem);min-width:0}
-.espreita{position:relative;justify-self:center;width:min(100%,26rem,56vh);aspect-ratio:1}
+.espreita{display:block;position:absolute;right:clamp(1rem,4%,4rem);bottom:9%;width:min(38%,58vh);aspect-ratio:1}
 .esp{position:absolute;left:50%;top:50%;height:calc(96% * min(1, 1.02 / var(--ar)));width:auto;translate:-50% -50%;opacity:0;scale:.6;rotate:-10deg;filter:drop-shadow(0 1.1rem 1.4rem rgba(20,20,20,.3));transition:opacity .25s ease,scale .45s cubic-bezier(.3,1.6,.5,1),rotate .45s cubic-bezier(.3,1.6,.5,1);animation:flutua 5.5s ease-in-out infinite}
 .esp-breu{height:100%}
 .esp.on{opacity:1;scale:1;rotate:0deg}
-.pg-inicio h1{font-size:clamp(3.2rem,min(6.3vw,19vh),10.5rem);letter-spacing:-.015em}
+.pg-inicio h1{font-size:clamp(3.2rem,min(6.8vw,19vh),10.5rem);letter-spacing:-.015em}
 .pg-inicio h1 span{display:block;white-space:nowrap}
 .pg-inicio h1 span+span{margin-left:.9em}
 .cabeca{display:flex;align-items:flex-end;gap:clamp(1rem,2.5vw,2.5rem);max-width:100%}
 .cabeca .selo{position:relative;left:auto;bottom:auto;flex:none;width:clamp(6rem,9vw,8.5rem);margin-bottom:.4rem}
-.conto{max-width:34rem;font-size:clamp(1.3rem,2.1vw,1.9rem);line-height:1.35;font-weight:500;margin:0}
+.conto{max-width:min(27rem,52%);font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;font-weight:500;margin:0}
 .amigos{display:flex;align-items:flex-end;gap:clamp(.75rem,3vw,3rem);margin-top:.5rem}
 .amigo{display:grid;justify-items:center;gap:.5rem;text-decoration:none}
 .amigo img{display:block;height:clamp(5.5rem,calc(22vh * min(1.25, 1 / var(--ar))),19rem);width:auto;animation:flutua calc(4.6s + var(--i) * .7s) ease-in-out infinite;animation-delay:calc(var(--i) * -1.3s);transition:scale .4s cubic-bezier(.3,1.6,.5,1),rotate .4s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 .7rem .7rem rgba(20,20,20,.22))}
@@ -136,15 +139,15 @@ a{color:inherit}
  .abas{top:auto;left:0;height:calc(4.25rem + env(safe-area-inset-bottom));border-top:3px solid var(--risca)}
  .aba{flex:1;width:auto;border-left:0;flex-direction:column;justify-content:center;align-items:center;gap:.2rem;padding:0 0 env(safe-area-inset-bottom);transition:flex-grow .5s var(--ease)}
  .aba+.aba{border-left:3px solid var(--risca)}
- .aba-nome{writing-mode:horizontal-tb;rotate:0deg;font-size:.8rem;line-height:1}
- .aba-forma,.aba.aqui .aba-forma{position:static;translate:none;height:2rem;width:auto;max-width:90%}
+ .aba-nome{writing-mode:horizontal-tb;rotate:0deg;font-size:1rem;line-height:1}
  .aba.aqui{width:auto;flex-grow:1.9}
- .aba.aqui .aba-nome{font-size:1.05rem;letter-spacing:0}
+ .aba.aqui .aba-nome{font-size:1.5rem;letter-spacing:0}
  .painel{inset:0 0 calc(4.25rem + env(safe-area-inset-bottom)) 0}
  .rolo{padding-top:5rem}
  .grelha,.pg-inicio .grelha{grid-template-columns:1fr;gap:1.25rem;align-items:start}
  .pg-inicio .grelha{align-content:center}
- .espreita{display:none}
+ .conto{max-width:none}
+ .espreita{position:relative;right:auto;bottom:auto;justify-self:center;width:min(70vw,19rem);margin-top:.5rem}
  .figura{order:-1;width:min(78vw,22rem)}
  .texto h2{font-size:clamp(4.2rem,23vw,8rem)}
  .pg-inicio h1{font-size:clamp(2.4rem,12vw,6rem)}
@@ -168,6 +171,7 @@ a{color:inherit}
 <header class="topo"><a class="casa" href="#" data-pg="inicio" aria-label="Guardiões dos Sonhos, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a></header>
 <main>
 <section class="painel pg-inicio on" id="pg-inicio" data-pg="inicio" aria-labelledby="t-inicio">
+<div class="cenario" aria-hidden="true"><img class="cen" data-esp="zephyr" src="boa-noite/bg_zephyr.jpg" alt=""><img class="cen" data-esp="bazz" src="boa-noite/bg_bazz.jpg" alt=""><img class="cen" data-esp="lume" src="boa-noite/bg_lume.jpg" alt=""><img class="cen" data-esp="breu" src="boa-noite/bg_breu.jpg" alt=""></div>
 <div class="rolo"><div class="grelha">
 <div class="coluna">
 <div class="cabeca entra" style="--e:0"><h1 class="lettering" id="t-inicio"><span>Guardiões</span><span>dos Sonhos</span></h1>
@@ -177,7 +181,7 @@ a{color:inherit}
 
 <p class="acoes entra" style="--e:2"><a class="botao" href="boa-noite/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hora de dormir: dizer boa noite</a></p>
 </div>
-<div class="espreita" aria-hidden="true"><img class="esp esp-zephyr" data-esp="zephyr" src="zephyr/3d.webp" alt="" style="--ar:0.707"><img class="esp esp-bazz" data-esp="bazz" src="bazz/3d.webp" alt="" style="--ar:1.328"><img class="esp esp-lume" data-esp="lume" src="lume/3d.webp" alt="" style="--ar:0.874"><img class="esp esp-breu" data-esp="breu" src="breu/3d.webp" alt="" style="--ar:0.203"></div>
+<a class="espreita" href="#zephyr" data-pg="zephyr" aria-label="Conhecer o Zephyr"><img class="esp esp-zephyr" data-esp="zephyr" src="zephyr/3d.webp" alt="" style="--ar:0.707"><img class="esp esp-bazz" data-esp="bazz" src="bazz/3d.webp" alt="" style="--ar:1.328"><img class="esp esp-lume" data-esp="lume" src="lume/3d.webp" alt="" style="--ar:0.874"><img class="esp esp-breu" data-esp="breu" src="breu/3d.webp" alt="" style="--ar:0.203"></a>
 </div></div>
 </section>
 <section class="painel pg-zephyr" id="pg-zephyr" data-pg="zephyr" style="--cor:#00AEEF" aria-labelledby="t-zephyr" hidden>
@@ -253,7 +257,7 @@ a{color:inherit}
 </div></div>
 </section>
 </main>
-<nav class="abas" aria-label="Os quatro Guardiões dos Sonhos"><a class="aba aba-zephyr" href="#zephyr" data-pg="zephyr" style="--cor:#00AEEF"><span class="aba-forma" aria-hidden="true" style="--m:url(zephyr/contorno.png);--far:0.727"></span><span class="aba-nome">Zephyr</span></a><a class="aba aba-bazz" href="#bazz" data-pg="bazz" style="--cor:#EC008C"><span class="aba-forma" aria-hidden="true" style="--m:url(bazz/contorno.png);--far:1.304"></span><span class="aba-nome">Bazz</span></a><a class="aba aba-lume" href="#lume" data-pg="lume" style="--cor:#FFC800"><span class="aba-forma" aria-hidden="true" style="--m:url(lume/contorno.png);--far:0.884"></span><span class="aba-nome">Lume</span></a><a class="aba aba-breu" href="#breu" data-pg="breu" style="--cor:#141414"><span class="aba-forma" aria-hidden="true" style="--m:url(breu/contorno.png);--far:0.260"></span><span class="aba-nome">Breu</span></a></nav>
+<nav class="abas" aria-label="Os quatro Guardiões dos Sonhos"><a class="aba aba-zephyr" href="#zephyr" data-pg="zephyr" style="--cor:#00AEEF"><span class="aba-nome">Zephyr</span></a><a class="aba aba-bazz" href="#bazz" data-pg="bazz" style="--cor:#EC008C"><span class="aba-nome">Bazz</span></a><a class="aba aba-lume" href="#lume" data-pg="lume" style="--cor:#FFC800"><span class="aba-nome">Lume</span></a><a class="aba aba-breu" href="#breu" data-pg="breu" style="--cor:#141414"><span class="aba-nome">Breu</span></a></nav>
 <svg class="onda" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o1"/><path class="o2"/></svg>
 <div class="sala" role="dialog" aria-modal="true" aria-label="Vídeo" hidden>
 <div class="ecra"><video playsinline preload="none"></video><p class="qual"><span class="lettering"></span></p></div>
@@ -267,12 +271,15 @@ a{color:inherit}
   var corpo=document.body,paineis={},abas=[].slice.call(document.querySelectorAll('.aba'));
   [].forEach.call(document.querySelectorAll('.painel'),function(p){paineis[p.dataset.pg]=p});
   var onda=document.querySelector('.onda'),o1=onda.querySelector('.o1'),o2=onda.querySelector('.o2');
-  var atual='inicio',ocupado=false;
+  var atual='inicio',ocupado=false,sel='zephyr',toque=false;
+  window.addEventListener('pointerdown',function(ev){toque=ev.pointerType==='touch'},true);
+  // no início há sempre uma aba aberta: a da personagem que está à vista
+  function marca(){abas.forEach(function(a){var k=a.dataset.pg,e=atual==='inicio'?k===sel:k===atual;a.classList.toggle('aqui',e);if(e&&atual!=='inicio')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 
   function mostra(pg){
     Object.keys(paineis).forEach(function(k){var p=paineis[k],e=k===pg;p.hidden=!e;p.classList.remove('on');if(e){p.offsetWidth;p.classList.add('on');p.querySelector('.rolo').scrollTop=0}});
     corpo.dataset.pg=pg;atual=pg;
-    abas.forEach(function(a){var e=a.dataset.pg===pg;a.classList.toggle('aqui',e);if(e)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(NOMES[pg])sel=pg;marca();if(typeof escolhe==='function'&&NOMES[pg])escolhe(pg);
     document.title=(NOMES[pg]?NOMES[pg]+' · ':'')+'Guardiões dos Sonhos';
   }
   // onda: sobe a tapar o ecrã na cor do destino, troca a página, e continua a subir a destapar
@@ -302,17 +309,25 @@ a{color:inherit}
   }
   document.addEventListener('click',function(ev){
     var a=ev.target.closest('[data-pg]');if(!a||a.classList.contains('painel'))return;
-    ev.preventDefault();vai(a.dataset.pg);
+    ev.preventDefault();
+    // no telemóvel, o primeiro toque numa aba mostra a personagem no início; o segundo entra na página dela
+    if(toque&&atual==='inicio'&&a.classList.contains('aba')&&a.dataset.pg!==sel){escolhe(a.dataset.pg);return}
+    vai(a.dataset.pg);
   });
   // no início, a personagem só aparece enquanto a sua aba está apontada ou focada, uma de cada vez
-  var esps=[].slice.call(document.querySelectorAll('.esp'));
-  function espreita(k){esps.forEach(function(e){e.classList.toggle('on',e.dataset.esp===k)})}
+  var esps=[].slice.call(document.querySelectorAll('.esp,.cen'));
+  var palco=document.querySelector('.espreita');
+  function escolhe(k){
+    if(!NOMES[k])return;sel=k;
+    esps.forEach(function(e){e.classList.toggle('on',e.dataset.esp===k)});
+    palco.dataset.pg=k;palco.setAttribute('href','#'+k);palco.setAttribute('aria-label','Conhecer o '+NOMES[k]);
+    if(atual==='inicio')marca();
+  }
   abas.forEach(function(a){
-    a.addEventListener('pointerenter',function(ev){if(ev.pointerType!=='touch')espreita(a.dataset.pg)});
-    a.addEventListener('pointerleave',function(){espreita(null)});
-    a.addEventListener('focus',function(){espreita(a.dataset.pg)});
-    a.addEventListener('blur',function(){espreita(null)});
+    a.addEventListener('pointerenter',function(ev){if(ev.pointerType!=='touch'&&atual==='inicio'&&!ocupado)escolhe(a.dataset.pg)});
+    a.addEventListener('focus',function(){if(!toque&&atual==='inicio'&&!ocupado)escolhe(a.dataset.pg)});
   });
+  escolhe(sel);
   function daHash(){var h=location.hash.replace('#','');return paineis[h]?h:'inicio'}
   window.addEventListener('popstate',function(){vai(daHash(),true)});
   if(daHash()!=='inicio')mostra(daHash());
