@@ -509,7 +509,7 @@ html.abre,html.abre body{overflow:hidden}
   var rz;window.addEventListener('resize',function(){if(!mqL.matches)return;clearTimeout(rz);rz=setTimeout(coloca,250)});
   seres.forEach(function(e){
     var breu=e.classList.contains('ser-breu');
-    var on=function(){if(!mqL.matches||toque)return;ab.dataset.ser=e.dataset.nome;nome.textContent=e.dataset.nome;nome.style.setProperty('--cor',breu?'#141414':getComputedStyle(e).getPropertyValue('--cor'))};
+    var on=function(){if(!mqL.matches||toque)return;ab.dataset.ser=e.dataset.nome;nome.textContent=e.dataset.nome;nome.style.setProperty('--cor',breu?'var(--bege)':getComputedStyle(e).getPropertyValue('--cor'))};
     var off=function(){delete ab.dataset.ser};
     e.addEventListener('pointerenter',on);e.addEventListener('pointerleave',off);e.addEventListener('focus',on);e.addEventListener('blur',off);
   });
