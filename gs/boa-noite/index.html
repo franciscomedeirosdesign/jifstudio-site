@@ -32,23 +32,31 @@ body{position:fixed;inset:0;width:100%}
 body.centro #pano{background:#F2E8D5}
 body.centro #pano i{opacity:0}
 #palco{z-index:1;box-shadow:0 0 0 3px #141414,0 1.5rem 4rem rgba(11,11,20,.45)}
-#sair{position:fixed;z-index:30;left:max(.6rem,env(safe-area-inset-left));top:max(.5rem,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.2rem 1rem .2rem .55rem;border-radius:999px;background:#F2E8D5;color:#141414;border:2.5px solid #141414;box-shadow:0 3px 0 #141414;font-weight:600;font-size:1rem;line-height:1;text-decoration:none;transition:opacity .8s ease,transform 160ms cubic-bezier(.23,1,.32,1)}
-#sair svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#sair:active{transform:scale(.96)}
-#sair:focus-visible{outline:3px solid #F2E8D5;outline-offset:3px}
-#abas{display:none}
+/* moldura comum a todas as páginas dos Guardiões: botão do topo e abas dos quatro */
+.gs-topo{position:fixed;z-index:30;left:0;top:0;padding:clamp(.7rem,1.6vw,1.1rem) clamp(1rem,3vw,2.25rem)}
+.gs-casa{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.25rem 1rem .25rem .3rem;border-radius:999px;background:#F2E8D5;color:#141414;border:2.5px solid #141414;box-shadow:0 3px 0 #141414;text-decoration:none;font:600 .8rem/1.5 Fredoka,system-ui,sans-serif;letter-spacing:.12em;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .8s ease}
+.gs-casa img{width:2.4rem;height:2.4rem;display:block}
+.gs-casa:active{transform:scale(.97)}
+.gs-casa:focus-visible{outline:3px solid #F2E8D5;outline-offset:3px}
+.gs-abas{position:fixed;z-index:20;right:0;top:0;bottom:0;display:flex}
+.gs-aba{width:4rem;background:var(--cor);border-left:3px solid var(--gs-risca,#141414);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1.1rem 0;overflow:hidden;transition:width .55s cubic-bezier(.23,1,.32,1),border-color .4s}
+.gs-aba span{writing-mode:vertical-rl;rotate:180deg;font:700 2.1rem/1 Fredoka,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:#F2E8D5;-webkit-text-stroke:.16em #141414;paint-order:stroke fill}
+.gs-aba.aqui{width:7rem}
+.gs-aba:focus-visible{outline:3px solid #F2E8D5;outline-offset:-6px}
+@media (max-width:820px){
+ .gs-abas{top:auto;left:0;height:calc(4.25rem + env(safe-area-inset-bottom));border-top:3px solid var(--gs-risca,#141414)}
+ .gs-aba{flex:1;width:auto;border-left:0;justify-content:center;padding:0 0 env(safe-area-inset-bottom);transition:flex-grow .5s cubic-bezier(.23,1,.32,1)}
+ .gs-aba+.gs-aba{border-left:3px solid var(--gs-risca,#141414)}
+ .gs-aba span{writing-mode:horizontal-tb;rotate:0deg;font-size:1.2rem}
+ .gs-aba.aqui{width:auto;flex-grow:1.9}
+}
+@media (prefers-reduced-motion:reduce){.gs-casa,.gs-aba{transition:none}}
 body.largo #palco{box-shadow:none}
 body.largo #casa{padding:72px 48px 32px;gap:28px;justify-content:center}
 body.largo #casa h1{font-size:64px}
 body.largo #casa p{font-size:22px}
 body.largo .grelha{flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;width:100%;max-width:1000px;margin:0 auto;height:420px}
-@media (min-width:900px) and (min-aspect-ratio:1/1){
- #abas{position:fixed;z-index:20;right:0;top:0;bottom:0;display:flex}
- #abas a{width:4rem;background:var(--cor);border-left:3px solid #141414;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1.1rem 0;transition:width .55s cubic-bezier(.23,1,.32,1)}
- #abas a.aqui{width:7rem}
- #abas span{writing-mode:vertical-rl;rotate:180deg;font-weight:700;font-size:2.1rem;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:#F2E8D5;-webkit-text-stroke:.16em #141414;paint-order:stroke fill}
- #abas a:focus-visible{outline:3px solid #F2E8D5;outline-offset:-6px}
-}
+
 #aviso{position:absolute;left:24px;right:24px;top:45%;text-align:center;font-size:18px;font-weight:500;display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -56,8 +64,8 @@ body.largo .grelha{flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:2
 </head>
 <body>
 <div id="pano" aria-hidden="true"><img alt=""><i></i></div>
-<a id="sair" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg><span>Guardiões</span></a>
-<nav id="abas" aria-label="Dizer boa noite a outro guardião"><a href="#zephyr" data-g="zephyr" style="--cor:#00AEEF"><span>Zephyr</span></a><a href="#bazz" data-g="bazz" style="--cor:#EC008C"><span>Bazz</span></a><a href="#lume" data-g="lume" style="--cor:#FFC800"><span>Lume</span></a><a href="#breu" data-g="breu" style="--cor:#141414"><span>Breu</span></a></nav>
+<div class="gs-topo"><a class="gs-casa" id="sair" href="../"><img src="../cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a></div>
+<nav class="gs-abas" id="abas" aria-label="Os quatro Guardiões dos Sonhos"><a class="gs-aba" href="#zephyr" data-g="zephyr" style="--cor:#00AEEF"><span>Zephyr</span></a><a class="gs-aba" href="#bazz" data-g="bazz" style="--cor:#EC008C"><span>Bazz</span></a><a class="gs-aba" href="#lume" data-g="lume" style="--cor:#FFC800"><span>Lume</span></a><a class="gs-aba" href="#breu" data-g="breu" style="--cor:#141414"><span>Breu</span></a></nav>
 <div id="palco">
 <div id="casa">
 <h1>Guardiões dos Sonhos</h1>
@@ -1086,12 +1094,13 @@ var voltar = document.getElementById('voltar'), aviso = document.getElementById(
 var atual = null, carregados = {};
 var SITIO = '../', NOMES = { zephyr: 'Zephyr', bazz: 'Bazz', lume: 'Lume', breu: 'Breu' };
 var pano = document.getElementById('pano'), panoImg = pano.querySelector('img'), panoEsc = pano.querySelector('i'), sair = document.getElementById('sair'), abasG = document.querySelectorAll('#abas a');
-var largo = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)');
+var largo = matchMedia('(min-width:821px)');
 // à volta do palco: o fundo do guardião, que escurece com ele; a saída para o site; e, em ecrãs largos, as abas dos quatro
 function arredor(chave) {
 document.body.classList.toggle('centro', !chave);
 if (chave) { panoImg.src = 'bg_' + chave + '.jpg'; panoImg.classList.add('on'); } else panoImg.classList.remove('on');
 sair.setAttribute('href', SITIO + (chave ? '#' + chave : ''));
+document.body.style.setProperty('--gs-risca', chave === 'breu' ? '#F2E8D5' : '#141414');
 sair.setAttribute('aria-label', chave ? 'Sair e voltar ao ' + NOMES[chave] : 'Voltar aos Guardiões dos Sonhos');
 abasG.forEach(function (a) { var e = a.dataset.g === chave; a.classList.toggle('aqui', e); if (e) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
@@ -1105,12 +1114,13 @@ sair.style.opacity = o > .8 ? '.45' : '';
 }
 var LW = 390, remonta;
 function ajusta() {
-var aw = window.innerWidth - (largo.matches ? 19 * parseFloat(getComputedStyle(document.documentElement).fontSize) : 0), ah = window.innerHeight;
+var rem = parseFloat(getComputedStyle(document.documentElement).fontSize), lado = largo.matches ? 19 * rem : 0, base = largo.matches ? 0 : 4.25 * rem, cima = largo.matches ? 0 : 30;
+var aw = window.innerWidth - lado, ah = window.innerHeight - base - cima;
 // em ecrãs largos o palco estica para os lados e ocupa a área toda; em estreitos mantém os 390 de largura
 var w = Math.round(aw * 844 / ah); if (w < 600) w = 390; if (w > 1700) w = 1700;
 var s = Math.min(aw / w, ah / 844);
 palco.style.width = w + 'px';
-palco.style.transform = 'translate(' + ((aw - w) / 2).toFixed(1) + 'px, ' + ((ah - 844) / 2).toFixed(1) + 'px) scale(' + s + ')';
+palco.style.transform = 'translate(' + ((aw - w) / 2).toFixed(1) + 'px, ' + (cima + (ah - 844) / 2).toFixed(1) + 'px) scale(' + s + ')';
 document.body.classList.toggle('largo', w > 390);
 window.GS_W = w;
 if (w !== LW) { LW = w; clearTimeout(remonta); remonta = setTimeout(function () { if (atual) rota(); }, 200); }

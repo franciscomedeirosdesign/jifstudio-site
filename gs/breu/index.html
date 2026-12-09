@@ -21,8 +21,26 @@ button{font:inherit;cursor:pointer}
 .botao:hover{transform:translateY(-2px)}
 .botao:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
 .botao svg{width:1.4rem;height:1.4rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.volta{position:fixed;z-index:5;top:calc(.9rem + env(safe-area-inset-top));left:.9rem;box-shadow:0 3px 0 var(--tinta);padding-left:.7rem}
-.abre3d{position:fixed;z-index:5;top:calc(.9rem + env(safe-area-inset-top));right:.9rem;box-shadow:0 3px 0 var(--tinta)}
+/* moldura comum a todas as páginas dos Guardiões: botão do topo e abas dos quatro */
+.gs-topo{position:fixed;z-index:30;left:0;top:0;padding:clamp(.7rem,1.6vw,1.1rem) clamp(1rem,3vw,2.25rem)}
+.gs-casa{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.25rem 1rem .25rem .3rem;border-radius:999px;background:#F2E8D5;color:#141414;border:2.5px solid #141414;box-shadow:0 3px 0 #141414;text-decoration:none;font:600 .8rem/1.5 Fredoka,system-ui,sans-serif;letter-spacing:.12em;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .8s ease}
+.gs-casa img{width:2.4rem;height:2.4rem;display:block}
+.gs-casa:active{transform:scale(.97)}
+.gs-casa:focus-visible{outline:3px solid #F2E8D5;outline-offset:3px}
+.gs-abas{position:fixed;z-index:20;right:0;top:0;bottom:0;display:flex}
+.gs-aba{width:4rem;background:var(--cor);border-left:3px solid var(--gs-risca,#141414);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1.1rem 0;overflow:hidden;transition:width .55s cubic-bezier(.23,1,.32,1),border-color .4s}
+.gs-aba span{writing-mode:vertical-rl;rotate:180deg;font:700 2.1rem/1 Fredoka,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:#F2E8D5;-webkit-text-stroke:.16em #141414;paint-order:stroke fill}
+.gs-aba.aqui{width:7rem}
+.gs-aba:focus-visible{outline:3px solid #F2E8D5;outline-offset:-6px}
+@media (max-width:820px){
+ .gs-abas{top:auto;left:0;height:calc(4.25rem + env(safe-area-inset-bottom));border-top:3px solid var(--gs-risca,#141414)}
+ .gs-aba{flex:1;width:auto;border-left:0;justify-content:center;padding:0 0 env(safe-area-inset-bottom);transition:flex-grow .5s cubic-bezier(.23,1,.32,1)}
+ .gs-aba+.gs-aba{border-left:3px solid var(--gs-risca,#141414)}
+ .gs-aba span{writing-mode:horizontal-tb;rotate:0deg;font-size:1.2rem}
+ .gs-aba.aqui{width:auto;flex-grow:1.9}
+}
+@media (prefers-reduced-motion:reduce){.gs-casa,.gs-aba{transition:none}}
+.abre3d{position:fixed;z-index:5;top:calc(.9rem + env(safe-area-inset-top));box-shadow:0 3px 0 var(--tinta)}
 .faixa{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--cor);color:var(--sobre);text-align:center;transform:translateY(110%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
 .faixa.visivel{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .faixa p{margin:0 0 .2rem;font-weight:700;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.05}
@@ -41,11 +59,21 @@ model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent;--progres
 .quarto{background:var(--cor);color:var(--sobre);font-size:1.2rem;min-height:56px;padding:.7rem 1.6rem .7rem 1.2rem;box-shadow:0 4px 0 var(--tinta)}
 .quarto[hidden],.sem-ar[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.faixa,.faixa.visivel,.ver3d,.ver3d.aberto,.botao{transition:none}}
+:root{--abas:19rem;--barra:0px}
+@media (max-width:820px){:root{--abas:0rem;--barra:calc(4.25rem + env(safe-area-inset-bottom))}}
+html,body{background:var(--cor)}
+body{box-sizing:border-box;padding:0 var(--abas) var(--barra) 0;--gs-risca:#F2E8D5}
+video{max-height:calc(100dvh - var(--barra));background:transparent}
+.abre3d{right:calc(.9rem + var(--abas))}
+.faixa{right:var(--abas);bottom:var(--barra)}
+.ver3d{inset:0 var(--abas) var(--barra) 0}
+.ver3d header{padding-top:calc(4.6rem + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
 <video src="breu.mp4" controls playsinline preload="metadata" aria-label="Vídeo do Breu, um dos Guardiões dos Sonhos"></video>
-<a class="botao volta" href="../#breu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Guardiões</a>
+<div class="gs-topo"><a class="gs-casa" href="../#breu" aria-label="Guardiões dos Sonhos, voltar ao Breu"><img src="../cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a></div>
+<nav class="gs-abas" aria-label="Os quatro Guardiões dos Sonhos"><a class="gs-aba" href="../zephyr/" data-g="zephyr" style="--cor:#00AEEF"><span>Zephyr</span></a><a class="gs-aba" href="../bazz/" data-g="bazz" style="--cor:#EC008C"><span>Bazz</span></a><a class="gs-aba" href="../lume/" data-g="lume" style="--cor:#FFC800"><span>Lume</span></a><a class="gs-aba aqui" href="../breu/" data-g="breu" style="--cor:#141414" aria-current="page"><span>Breu</span></a></nav>
 <button class="botao abre3d" type="button" data-abre><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg><span>Ver em 3D</span></button>
 <aside class="faixa" aria-label="Mais Guardiões dos Sonhos">
 <p>Boa noite, Breu!</p>
