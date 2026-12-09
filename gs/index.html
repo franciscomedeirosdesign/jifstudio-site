@@ -226,7 +226,7 @@ img{max-width:none}
 .rituais .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rituais .fig{position:absolute;left:50%;bottom:24%;height:36%;width:auto;translate:-50% 0}
 .rituais .ser-breu .fig{height:52%;bottom:20%}
-.rituais .ser-buzio .fig{height:26%;bottom:27%}
+.rituais .ser-bazz .fig{height:26%;bottom:27%}
 .rituais span{position:absolute;left:0;right:0;bottom:.5em;text-align:center;font-size:clamp(1.4rem,3vw,2.6rem);-webkit-text-stroke:.2em var(--tinta)}
 .cap .ver3d svg{width:1.6rem;height:1.6rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ritual{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,3vw,3rem);align-items:center;margin-top:1.5rem;max-width:44rem}
@@ -273,7 +273,7 @@ img{max-width:none}
  .cap-fig{height:min(50svh,74vw,calc(72vw / var(--far)));will-change:auto}
  .cap-texto,.cap.vira .cap-texto{min-height:0;padding:0 var(--pad) 4.5rem;align-items:stretch;max-width:46rem;margin-inline:auto;width:100%}
  .cap h2,.cap.vira h2{font-size:clamp(5.5rem,25vw,12rem);margin:-.55em 0 .3rem;align-self:flex-start;transform-origin:left bottom}
- #buzio h2{font-size:clamp(5rem,23vw,12rem)}
+ #bazz h2{font-size:clamp(5rem,23vw,12rem)}
  #zephyr h2{font-size:clamp(4.5rem,20vw,11rem)}
  .tinta{order:-1;position:absolute;top:calc(-1 * min(74svh,110vw) + 4.5rem);left:var(--pad);color:var(--tinta)}
  .escuro .tinta{color:var(--bege)}
@@ -334,7 +334,7 @@ html.abre,html.abre body{overflow:hidden}
 </script>
 <a class="marca" href="#" aria-label="CMYK, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"></a>
 <div class="barra">
-<nav aria-label="Os quatro Guardiões dos Sonhos"><a href="#zephyr" data-cap="zephyr" title="Zephyr" aria-label="Zephyr" style="--cor:#00AEEF"><i aria-hidden="true"></i><span>Zephyr</span></a><a href="#buzio" data-cap="buzio" title="Búzio" aria-label="Búzio" style="--cor:#EC008C"><i aria-hidden="true"></i><span>Búzio</span></a><a href="#lume" data-cap="lume" title="Lume" aria-label="Lume" style="--cor:#FFC800"><i aria-hidden="true"></i><span>Lume</span></a><a href="#breu" data-cap="breu" title="Breu" aria-label="Breu" style="--cor:#141414"><i aria-hidden="true"></i><span>Breu</span></a></nav>
+<nav aria-label="Os quatro Guardiões dos Sonhos"><a href="#zephyr" data-cap="zephyr" title="Zephyr" aria-label="Zephyr" style="--cor:#00AEEF"><i aria-hidden="true"></i><span>Zephyr</span></a><a href="#bazz" data-cap="bazz" title="Bazz" aria-label="Bazz" style="--cor:#EC008C"><i aria-hidden="true"></i><span>Bazz</span></a><a href="#lume" data-cap="lume" title="Lume" aria-label="Lume" style="--cor:#FFC800"><i aria-hidden="true"></i><span>Lume</span></a><a href="#breu" data-cap="breu" title="Breu" aria-label="Breu" style="--cor:#141414"><i aria-hidden="true"></i><span>Breu</span></a></nav>
 <button class="luz" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Apagar a luz</span></button>
 </div>
 <main>
@@ -348,7 +348,7 @@ html.abre,html.abre body{overflow:hidden}
 <a class="desce" href="#conto"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></i>Conhece os quatro</a>
 <div class="soltos">
 <a class="ser ser-zephyr" href="#zephyr" data-nome="Zephyr" style="--cor:#00AEEF;--i:0;--ar:0.707"><span class="cai"><span class="bob"><img class="fig" src="zephyr/3d.webp" alt="" width="537" height="760"></span></span><span class="lettering etq">Zephyr</span></a>
-<a class="ser ser-buzio" href="#buzio" data-nome="Búzio" style="--cor:#EC008C;--i:1;--ar:1.328"><span class="cai"><span class="bob"><img class="fig" src="buzio/3d.webp" alt="" width="676" height="509"></span></span><span class="lettering etq">Búzio</span></a>
+<a class="ser ser-bazz" href="#bazz" data-nome="Bazz" style="--cor:#EC008C;--i:1;--ar:1.328"><span class="cai"><span class="bob"><img class="fig" src="bazz/3d.webp" alt="" width="676" height="509"></span></span><span class="lettering etq">Bazz</span></a>
 <a class="ser ser-lume" href="#lume" data-nome="Lume" style="--cor:#FFC800;--i:2;--ar:0.874"><span class="cai"><span class="bob"><img class="fig" src="lume/3d.webp" alt="" width="664" height="760"></span></span><span class="lettering etq">Lume</span></a>
 <a class="ser ser-breu" href="#breu" data-nome="Breu" style="--cor:#141414;--i:3;--ar:0.203"><span class="cai"><span class="bob"><img class="fig" src="breu/3d.webp" alt="" width="154" height="760"></span></span><span class="lettering etq">Breu</span></a>
 </div>
@@ -401,22 +401,22 @@ html.abre,html.abre body{overflow:hidden}
 </div>
 </div>
 </section>
-<section class="cap vira" id="buzio" style="--cor:#EC008C">
-<div class="cap-arte"><img class="arte" src="buzio/arte.webp" alt="" width="838" height="1191" loading="lazy" decoding="async"><img class="cap-fig" style="--far:1.328" src="buzio/3d.webp" alt="Búzio, um dos Guardiões dos Sonhos, magenta" width="676" height="509" loading="lazy"></div>
+<section class="cap vira" id="bazz" style="--cor:#EC008C">
+<div class="cap-arte"><img class="arte" src="bazz/arte.webp" alt="" width="838" height="1191" loading="lazy" decoding="async"><img class="cap-fig" style="--far:1.328" src="bazz/3d.webp" alt="Bazz, um dos Guardiões dos Sonhos, magenta" width="676" height="509" loading="lazy"></div>
 <div class="cap-texto">
 <p class="tinta"><b aria-hidden="true">M</b>Tinta magenta</p>
-<h2 class="lettering">Búzio</h2>
-<p class="lead">O Búzio foi criado no laboratório do CMYK. É magenta como uma concha do mar. Tem bolinhas nas costas.</p>
-<p>Quando vem um sonho mau, o Búzio apanha-o e enrola, enrola, enrola... até ele ficar pequenino como uma ervilha. Um sonho mau é só um sonho bom todo despenteado. Bem enroladinho, fica penteadinho. De manhã já é um sonho bom, e o Búzio guarda-o numa bolinha das costas.</p>
-<p class="origem"><b>De onde vem o nome?</b> «Búzio» vem do latim <i lang="la">bucina</i>, uma corneta. É a concha em espiral onde se ouve o mar.</p>
+<h2 class="lettering">Bazz</h2>
+<p class="lead">O Bazz foi criado no laboratório do CMYK. É magenta como uma concha do mar. Tem bolinhas nas costas.</p>
+<p>Quando vem um sonho mau, o Bazz apanha-o e enrola, enrola, enrola... até ele ficar pequenino como uma ervilha. Um sonho mau é só um sonho bom todo despenteado. Bem enroladinho, fica penteadinho. De manhã já é um sonho bom, e o Bazz guarda-o numa bolinha das costas.</p>
+<p class="origem"><b>De onde vem o nome?</b> «Bazz» vem de búzio, a concha em espiral onde se ouve o mar.</p>
 <div class="ritual">
 <div>
 <h3>Antes de dormir</h3>
-<ol><li>Toca em três bolinhas nas costas do Búzio: um, dois, três. Em cada uma, guarda uma coisa boa do teu dia.</li><li>Diz baixinho: «Boa noite, Búzio!»</li></ol>
-<a class="faz" href="ritual/#buzio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Fazer o ritual com o Búzio</a>
-<a class="ver3d" href="buzio/#3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg>Ver o Búzio em 3D e no teu quarto</a>
+<ol><li>Toca em três bolinhas nas costas do Bazz: um, dois, três. Em cada uma, guarda uma coisa boa do teu dia.</li><li>Diz baixinho: «Boa noite, Bazz!»</li></ol>
+<a class="faz" href="ritual/#bazz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Fazer o ritual com o Bazz</a>
+<a class="ver3d" href="bazz/#3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg>Ver o Bazz em 3D e no teu quarto</a>
 </div>
-<video controls playsinline preload="none" poster="buzio/poster.jpg" src="buzio/buzio.mp4" aria-label="Vídeo do Búzio"></video>
+<video controls playsinline preload="none" poster="bazz/poster.jpg" src="bazz/bazz.mp4" aria-label="Vídeo do Bazz"></video>
 </div>
 </div>
 </section>
@@ -463,14 +463,14 @@ html.abre,html.abre body{overflow:hidden}
 <p>Escolhe um guardião e faz o ritual de boa noite. Tocas três vezes, ele acende, e o quarto fica escurinho.</p>
 <ul>
 <li><a class="ser-zephyr" href="ritual/#zephyr" style="--cor:#00AEEF"><img class="fundo" src="ritual/bg_zephyr.jpg" alt="" width="752" height="1344" loading="lazy" decoding="async"><img class="fig" src="zephyr/3d.webp" alt="" width="537" height="760" loading="lazy"><span class="lettering">Zephyr</span></a></li>
-<li><a class="ser-buzio" href="ritual/#buzio" style="--cor:#EC008C"><img class="fundo" src="ritual/bg_buzio.jpg" alt="" width="752" height="1344" loading="lazy" decoding="async"><img class="fig" src="buzio/3d.webp" alt="" width="676" height="509" loading="lazy"><span class="lettering">Búzio</span></a></li>
+<li><a class="ser-bazz" href="ritual/#bazz" style="--cor:#EC008C"><img class="fundo" src="ritual/bg_bazz.jpg" alt="" width="752" height="1344" loading="lazy" decoding="async"><img class="fig" src="bazz/3d.webp" alt="" width="676" height="509" loading="lazy"><span class="lettering">Bazz</span></a></li>
 <li><a class="ser-lume" href="ritual/#lume" style="--cor:#FFC800"><img class="fundo" src="ritual/bg_lume.jpg" alt="" width="752" height="1344" loading="lazy" decoding="async"><img class="fig" src="lume/3d.webp" alt="" width="664" height="760" loading="lazy"><span class="lettering">Lume</span></a></li>
 <li><a class="ser-breu" href="ritual/#breu" style="--cor:#141414"><img class="fundo" src="ritual/bg_breu.jpg" alt="" width="752" height="1344" loading="lazy" decoding="async"><img class="fig" src="breu/3d.webp" alt="" width="154" height="760" loading="lazy"><span class="lettering">Breu</span></a></li>
 </ul>
 </section>
 <footer class="fim">
 <p class="lettering">Boa noite.<br>Bons sonhos.</p>
-<div class="fila"><a href="#zephyr" aria-label="Zephyr" class="ser-zephyr" style="--cor:#00AEEF"><img src="zephyr/3d.webp" alt="" width="537" height="760" loading="lazy"></a><a href="#buzio" aria-label="Búzio" class="ser-buzio" style="--cor:#EC008C"><img src="buzio/3d.webp" alt="" width="676" height="509" loading="lazy"></a><a href="#lume" aria-label="Lume" class="ser-lume" style="--cor:#FFC800"><img src="lume/3d.webp" alt="" width="664" height="760" loading="lazy"></a><a href="#breu" aria-label="Breu" class="ser-breu" style="--cor:#141414"><img src="breu/3d.webp" alt="" width="154" height="760" loading="lazy"></a></div>
+<div class="fila"><a href="#zephyr" aria-label="Zephyr" class="ser-zephyr" style="--cor:#00AEEF"><img src="zephyr/3d.webp" alt="" width="537" height="760" loading="lazy"></a><a href="#bazz" aria-label="Bazz" class="ser-bazz" style="--cor:#EC008C"><img src="bazz/3d.webp" alt="" width="676" height="509" loading="lazy"></a><a href="#lume" aria-label="Lume" class="ser-lume" style="--cor:#FFC800"><img src="lume/3d.webp" alt="" width="664" height="760" loading="lazy"></a><a href="#breu" aria-label="Breu" class="ser-breu" style="--cor:#141414"><img src="breu/3d.webp" alt="" width="154" height="760" loading="lazy"></a></div>
 <p><span>Feitos à mão, camada a camada, no laboratório do CMYK.</span><a href="#">Voltar ao início</a></p>
 </footer>
 </main>
