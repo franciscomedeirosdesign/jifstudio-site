@@ -10,6 +10,7 @@
 <style>
 :root{--bege:#F2E8D5;--tinta:#141414;--fundo:var(--bege);--texto:var(--tinta);--risca:var(--tinta);--bolha:rgba(20,20,20,.055);--abas:19rem;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
+html{font-size:clamp(16px,.42vw + 10.6px,21px)}
 html,body{margin:0;height:100%}
 body{background:var(--fundo);color:var(--texto);font-family:Fredoka,system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body[data-pg=zephyr]{--fundo:#00AEEF;--bolha:rgba(255,255,255,.16)}
@@ -58,11 +59,11 @@ a{color:inherit}
 /* painéis */
 .painel{position:fixed;inset:0 var(--abas) 0 0;transition:none}
 .painel[hidden]{display:none}
-.rolo{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(5.25rem,12vh,7rem) clamp(1.25rem,4vw,3.5rem) clamp(1.5rem,4vh,3rem)}
+.rolo{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(4.75rem,10vh,7rem) clamp(1.25rem,4vw,3.5rem) clamp(1.5rem,4vh,3rem)}
 .grelha{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:76rem}
-.texto{display:flex;flex-direction:column;gap:.9rem;max-width:36rem}
+.texto{display:flex;flex-direction:column;gap:.75rem;max-width:36rem}
 .texto p{margin:0}
-.texto h2{font-size:clamp(4rem,10vw,9.5rem);letter-spacing:-.02em;margin:0 0 .1em -.04em}
+.texto h2{font-size:clamp(4rem,min(8.5vw,17vh),9.5rem);letter-spacing:-.02em;margin:0 0 .1em -.04em}
 .tinta{display:flex;align-items:center;gap:.7rem;font-weight:600}
 .tinta b{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--bege);border:2.5px solid var(--tinta);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
 .lead{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.35;font-weight:500}
@@ -146,6 +147,16 @@ a{color:inherit}
 .qual{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;pointer-events:none}
 .qual span{font-size:1.6rem;-webkit-text-stroke:.22em var(--tinta)}
 
+@media (min-width:821px) and (max-width:1100px){
+ :root{--abas:15.1rem}
+ .aba{width:3.2rem}
+ .aba.aqui{width:5.5rem}
+ .aba-nome{font-size:1.8rem}
+ .conto{max-width:46%}
+ .lg{display:none}
+ .liga{white-space:nowrap}
+ .espreita{width:min(36%,52vh)}
+}
 @media (max-width:820px){
  :root{--abas:0rem}
  .abas{top:auto;left:0;height:calc(4.25rem + env(safe-area-inset-bottom));border-top:3px solid var(--risca)}
@@ -155,14 +166,16 @@ a{color:inherit}
  .aba.aqui{width:auto;flex-grow:1.9}
  .painel{inset:0 0 calc(4.25rem + env(safe-area-inset-bottom)) 0}
  .rolo{padding-top:5rem}
- .grelha,.pg-inicio .grelha{grid-template-columns:1fr;gap:1.25rem;align-items:start}
+ .grelha,.pg-inicio .grelha{grid-template-columns:1fr;gap:1rem;align-items:start}
  .pg-inicio .grelha{align-content:center}
  .lg{display:none}
  .liga{white-space:nowrap}
  .acoes .botao{font-size:1rem;padding:.6rem 1.1rem .6rem .9rem}
- .conto{max-width:none}
- .espreita{position:relative;right:auto;bottom:auto;justify-self:center;width:min(70vw,19rem);margin-top:.5rem}
- .figura{order:-1;width:min(78vw,22rem)}
+ .conto{max-width:none;order:2;font-size:1.08rem;padding:.8rem 1rem}
+ .coluna{display:contents}
+ .pg-inicio .acoes{order:3}
+ .espreita{position:relative;right:auto;bottom:auto;justify-self:center;order:1;width:min(76vw,38vh,30rem);margin:0}
+ .figura{order:-1;width:min(78vw,44vh,30rem)}
  .texto h2{font-size:clamp(4.2rem,23vw,8rem)}
  .pg-inicio h1{font-size:clamp(2.4rem,12vw,6rem)}
  .pg-inicio h1 span+span{margin-left:0}
@@ -211,7 +224,7 @@ a{color:inherit}
 <div class="rolo"><div class="grelha">
 <div class="coluna">
 <div class="cabeca entra" style="--e:0"><h1 class="lettering" id="t-inicio"><span>Guardiões</span><span>dos Sonhos</span></h1>
-<button class="selo" type="button" data-video="todos" aria-label="Ver os vídeos dos quatro Guardiões dos Sonhos"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-inicio" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-inicio" textLength="432">VER OS QUATRO · VER OS QUATRO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button class="selo" type="button" data-video="escolhido" aria-label="Ver o vídeo do Zephyr"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-inicio" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-inicio" textLength="432">VER O VÍDEO · VER O VÍDEO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
 <div class="conto entra" style="--e:1" aria-live="polite"><p class="hist" data-esp="zephyr">O Zephyr guarda o vento na barriga. Sopra uma vez, e as nuvens fazem cócegas à lua. Sopra duas, e os papagaios de papel aprendem a dançar. Sopra três, fffff!, e o sonho mau vai parar ao outro lado do mar.</p><p class="hist" data-esp="bazz">O Bazz faz coleção de sonhos. Apanha os que andam despenteados e enrola, enrola, enrola, até virarem berlindes cor-de-rosa. Tem as costas cheias deles! Esta noite guarda lá um só para ti.</p><p class="hist" data-esp="lume">O Lume tem uma estrela a morar na barriga. Quando as antenas fazem trrrr, trrrr, ela acorda e acende-se. O quarto fica dourado como o mel, e o sonho mau, envergonhado, sai em bicos de pés.</p><p class="hist" data-esp="breu">O Breu é feito do bocadinho mais fofo da noite. Abre os braços e o escuro vira um cobertor com cheiro a lua. Lá dentro ninguém te encontra: só os sonhos bons é que têm a chave.</p></div>
 
@@ -357,6 +370,7 @@ a{color:inherit}
     if(!NOMES[k])return;sel=k;
     esps.forEach(function(e){e.classList.toggle('on',e.dataset.esp===k)});
     palco.dataset.pg=k;palco.setAttribute('href','#'+k);palco.setAttribute('aria-label','Conhecer o '+NOMES[k]);
+    var sv=document.querySelector('.cabeca .selo');if(sv)sv.setAttribute('aria-label','Ver o vídeo do '+NOMES[k]);
     if(atual==='inicio')marca();
   }
   abas.forEach(function(a){
@@ -381,7 +395,7 @@ a{color:inherit}
     setTimeout(function(){sala.hidden=true},320);if(quem)quem.focus();
   }
   video.addEventListener('ended',function(){if(++vez<fila.length)toca();else sai()});
-  [].forEach.call(document.querySelectorAll('.selo'),function(b){b.addEventListener('click',function(){abre(b.dataset.video,b)})});
+  [].forEach.call(document.querySelectorAll('.selo'),function(b){b.addEventListener('click',function(){abre(b.dataset.video==='escolhido'?sel:b.dataset.video,b)})});
   fecha.addEventListener('click',sai);
   sala.addEventListener('click',function(ev){if(ev.target===sala)sai()});
   window.addEventListener('keydown',function(ev){if(ev.key==='Escape')sai()});
