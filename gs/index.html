@@ -106,6 +106,8 @@ a{color:inherit}
 @keyframes paira{from{transform:translate(-1.6%,-1%) scale(1)}to{transform:translate(1.6%,1.2%) scale(1.06)}}
 .pg-inicio .rolo{position:relative}
 .pg-inicio .conto{background:var(--bege);color:var(--tinta);border:2.5px solid var(--tinta);border-radius:1.4rem;box-shadow:0 4px 0 var(--tinta);padding:.9rem 1.2rem}
+.hist{margin:0;display:none}
+.hist.on{display:block;animation:entra .5s var(--ease) both}
 .coluna{display:grid;gap:clamp(1.25rem,3vh,2.25rem);min-width:0}
 .espreita{display:block;position:absolute;right:clamp(1rem,4%,4rem);bottom:9%;width:min(38%,58vh);aspect-ratio:1}
 .esp{position:absolute;left:50%;top:50%;height:calc(96% * min(1, 1.02 / var(--ar)));width:auto;translate:-50% -50%;opacity:0;scale:.6;rotate:-10deg;filter:drop-shadow(0 1.1rem 1.4rem rgba(20,20,20,.3));transition:opacity .25s ease,scale .45s cubic-bezier(.3,1.6,.5,1),rotate .45s cubic-bezier(.3,1.6,.5,1);animation:flutua 5.5s ease-in-out infinite}
@@ -211,7 +213,7 @@ a{color:inherit}
 <div class="cabeca entra" style="--e:0"><h1 class="lettering" id="t-inicio"><span>Guardiões</span><span>dos Sonhos</span></h1>
 <button class="selo" type="button" data-video="todos" aria-label="Ver os vídeos dos quatro Guardiões dos Sonhos"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-inicio" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-inicio" textLength="432">VER OS QUATRO · VER OS QUATRO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
-<p class="conto entra" style="--e:1">Era uma vez quatro seres que não existiam. São pequeninos. São corajosos. Ficam de vigia. Guardam o teu sono a noite inteira!</p>
+<div class="conto entra" style="--e:1" aria-live="polite"><p class="hist" data-esp="zephyr">Era uma vez um sonho mau que entrou pela janela. O Zephyr encheu a barriga de ar e soprou com a tromba. Fffff! O sonho mau voou para muito longe e nunca mais soube o caminho de volta.</p><p class="hist" data-esp="bazz">Era uma vez um sonho mau todo despenteado. O Bazz enrolou, enrolou, enrolou, até ele ficar do tamanho de uma ervilha. De manhã já era um sonho bom, guardado numa bolinha das costas.</p><p class="hist" data-esp="lume">Era uma vez uma noite muito escura. As antenas do Lume começaram a tremer. Trrrr! Ele acendeu a luzinha da barriga, e o sonho mau ficou tão baralhado que não encontrou a porta.</p><p class="hist" data-esp="breu">Era uma vez uma criança com medo do escuro. O Breu abriu o escuro como um cobertor e tapou-a até ao nariz. O sonho mau procurou aqui, procurou ali, e foi-se embora sem a encontrar.</p></div>
 
 <p class="acoes entra" style="--e:2"><a class="botao" href="boa-noite/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hora de dormir: dizer boa noite</a></p>
 </div>
@@ -349,7 +351,7 @@ a{color:inherit}
     vai(a.dataset.pg);
   });
   // no início, a personagem só aparece enquanto a sua aba está apontada ou focada, uma de cada vez
-  var esps=[].slice.call(document.querySelectorAll('.esp,.cen'));
+  var esps=[].slice.call(document.querySelectorAll('.esp,.cen,.hist'));
   var palco=document.querySelector('.espreita');
   function escolhe(k){
     if(!NOMES[k])return;sel=k;
