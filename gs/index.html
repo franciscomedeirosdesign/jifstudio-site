@@ -14,7 +14,7 @@ html{font-size:clamp(16px,.42vw + 10.6px,21px)}
 html,body{margin:0;height:100%}
 body{background:var(--fundo);color:var(--texto);font-family:Fredoka,system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body[data-pg=zephyr]{--fundo:#00AEEF;--bolha:rgba(255,255,255,.16)}
-body[data-pg=bazz]{--fundo:#EC008C;--bolha:rgba(255,255,255,.14)}
+body[data-pg=bazz]{--texto:#000;--fundo:#EC008C;--bolha:rgba(255,255,255,.14)}
 body[data-pg=lume]{--fundo:#FFC800;--bolha:rgba(255,255,255,.26)}
 body[data-pg=breu]{--fundo:#141414;--texto:var(--bege);--risca:var(--bege);--bolha:rgba(242,232,213,.06)}
 a{color:inherit}
@@ -119,6 +119,10 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 .espreita{display:block;position:absolute;right:clamp(1rem,4%,4rem);bottom:9%;width:min(38%,58vh);aspect-ratio:1}
 .esp{position:absolute;left:50%;top:50%;height:calc(96% * min(1, 1.02 / var(--ar)));width:auto;translate:-50% -50%;opacity:0;scale:.6;rotate:-10deg;filter:drop-shadow(0 1.1rem 1.4rem rgba(20,20,20,.3));transition:opacity .25s ease,scale .45s cubic-bezier(.3,1.6,.5,1),rotate .45s cubic-bezier(.3,1.6,.5,1);animation:flutua 5.5s ease-in-out infinite}
 .esp-breu{height:100%}
+.conhece{position:absolute;left:50%;bottom:0;translate:-50% 0;display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.3rem .7rem .3rem 1rem;border-radius:999px;background:var(--bege);color:var(--tinta);border:2.5px solid var(--tinta);box-shadow:0 3px 0 var(--tinta);font-weight:600;font-size:1rem;line-height:1;white-space:nowrap;transition:transform .16s var(--ease)}
+.conhece svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.espreita{text-decoration:none}
+.espreita:active .conhece{transform:scale(.96)}
 .esp.on{opacity:1;scale:1;rotate:0deg}
 .pg-inicio h1{font-size:clamp(3.2rem,min(6.8vw,19vh),10.5rem);letter-spacing:-.015em}
 .pg-inicio h1 span{display:block;white-space:nowrap}
@@ -240,7 +244,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 
 <p class="acoes entra" style="--e:2"><a class="botao" href="boa-noite/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hora de dormir: dizer boa noite</a></p>
 </div>
-<a class="espreita" href="#zephyr" data-pg="zephyr" aria-label="Conhecer o Zephyr"><img class="esp esp-zephyr" data-esp="zephyr" src="zephyr/3d.webp" alt="" style="--ar:0.707"><img class="esp esp-bazz" data-esp="bazz" src="bazz/3d.webp" alt="" style="--ar:1.328"><img class="esp esp-lume" data-esp="lume" src="lume/3d.webp" alt="" style="--ar:0.874"><img class="esp esp-breu" data-esp="breu" src="breu/3d.webp" alt="" style="--ar:0.203"></a>
+<a class="espreita" href="#zephyr" data-pg="zephyr" aria-label="Conhecer o Zephyr"><img class="esp esp-zephyr" data-esp="zephyr" src="zephyr/3d.webp" alt="" style="--ar:0.707"><img class="esp esp-bazz" data-esp="bazz" src="bazz/3d.webp" alt="" style="--ar:1.328"><img class="esp esp-lume" data-esp="lume" src="lume/3d.webp" alt="" style="--ar:0.874"><img class="esp esp-breu" data-esp="breu" src="breu/3d.webp" alt="" style="--ar:0.203"><span class="conhece"><span>Conhecer o Zephyr</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></span></a>
 </div></div>
 </section>
 <section class="painel pg-zephyr" id="pg-zephyr" data-pg="zephyr" style="--cor:#00AEEF" aria-labelledby="t-zephyr" hidden>
@@ -384,6 +388,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
     if(!NOMES[k])return;sel=k;
     esps.forEach(function(e){e.classList.toggle('on',e.dataset.esp===k)});
     palco.dataset.pg=k;palco.setAttribute('href','#'+k);palco.setAttribute('aria-label','Conhecer o '+NOMES[k]);
+    var cn=palco.querySelector('.conhece span');if(cn)cn.textContent='Conhecer o '+NOMES[k];
     var sv=document.querySelector('.cabeca .selo');if(sv)sv.setAttribute('aria-label','Ver o vídeo do '+NOMES[k]);
     if(atual==='inicio')marca();
   }
