@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2E8D5">
 <title>Guardiões dos Sonhos</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#F2E8D5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 :root{--bege:#F2E8D5;--tinta:#141414;--fundo:var(--bege);--texto:var(--tinta);--risca:var(--tinta);--bolha:rgba(20,20,20,.055);--abas:19rem;--ease:cubic-bezier(.23,1,.32,1)}
@@ -42,6 +42,11 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 .casa{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.25rem 1rem .25rem .3rem;border-radius:999px;background:var(--bege);color:var(--tinta);border:2.5px solid var(--tinta);box-shadow:0 3px 0 var(--tinta);text-decoration:none;font-weight:600;letter-spacing:.12em;font-size:.8rem;transition:transform .16s var(--ease)}
 .casa img{width:2.4rem;height:2.4rem;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .casa:active{transform:scale(.96)}
+.somb{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bege);color:var(--tinta);border:2.5px solid var(--tinta);box-shadow:0 3px 0 var(--tinta);cursor:pointer;transition:transform .16s var(--ease)}
+.somb:active{transform:scale(.96)}
+.somb .off{display:none}
+.somb[aria-pressed=false] .on1,.somb[aria-pressed=false] .on2{display:none}
+.somb[aria-pressed=false] .off{display:block}
 
 /* entrada: a animação do logótipo CMYK, que no fim voa para o botão do topo */
 .entrada{position:fixed;inset:0;z-index:100;background:#F4EFE8;overflow:hidden;cursor:pointer;transition:opacity .9s ease,visibility 0s .9s}
@@ -231,7 +236,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 })();
 </script>
 <div class="fundo" aria-hidden="true"><i class="bolha b1"></i><i class="bolha b2"></i><i class="bolha b3"></i></div>
-<header class="topo"><a class="casa" href="#" data-pg="inicio" aria-label="Guardiões dos Sonhos, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a></header>
+<header class="topo"><a class="casa" href="#" data-pg="inicio" aria-label="Guardiões dos Sonhos, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a><button class="somb" type="button" aria-pressed="true" aria-label="Som dos guardiões ligado"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="on2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></header>
 <main>
 <section class="painel pg-inicio on" id="pg-inicio" data-pg="inicio" aria-labelledby="t-inicio">
 <div class="cenario" aria-hidden="true"><img class="cen" data-esp="zephyr" src="boa-noite/bg_zephyr.jpg" alt=""><img class="cen" data-esp="bazz" src="boa-noite/bg_bazz.jpg" alt=""><img class="cen" data-esp="lume" src="boa-noite/bg_lume.jpg" alt=""><img class="cen" data-esp="breu" src="boa-noite/bg_breu.jpg" alt=""></div>
@@ -336,6 +341,17 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
   var onda=document.querySelector('.onda'),o1=onda.querySelector('.o1'),o2=onda.querySelector('.o2');
   var atual='inicio',ocupado=false,sel='zephyr',toque=false;
   window.addEventListener('pointerdown',function(ev){toque=ev.pointerType==='touch'},true);
+  var SOM={},mudo=false,ultimo='',quando=0,somb=document.querySelector('.somb');
+  try{mudo=localStorage.getItem('gs-som')==='0'}catch(e){}
+  function pintaSom(){somb.setAttribute('aria-pressed',mudo?'false':'true');somb.setAttribute('aria-label',mudo?'Som dos guardiões desligado':'Som dos guardiões ligado')}
+  function calaSom(){Object.keys(SOM).forEach(function(k){SOM[k].pause()})}
+  function barulho(k){
+    if(mudo||!NOMES[k])return;var agora=Date.now();if(k===ultimo&&agora-quando<1800)return;ultimo=k;quando=agora;
+    calaSom();var a=SOM[k]||(SOM[k]=new Audio(k+'/som.mp3'));a.volume=.8;try{a.currentTime=0}catch(e){}
+    var p=a.play();if(p&&p.catch)p.catch(function(){ultimo=''});
+  }
+  somb.addEventListener('click',function(){mudo=!mudo;try{localStorage.setItem('gs-som',mudo?'0':'1')}catch(e){}pintaSom();if(mudo)calaSom();else barulho(NOMES[atual]?atual:sel)});
+  pintaSom();
   // no início há sempre uma aba aberta: a da personagem que está à vista
   function marca(){abas.forEach(function(a){var k=a.dataset.pg,e=atual==='inicio'?k===sel:k===atual;a.classList.toggle('aqui',e);if(e&&atual!=='inicio')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 
@@ -378,8 +394,8 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
     var a=ev.target.closest('[data-pg]');if(!a||a.classList.contains('painel'))return;
     ev.preventDefault();
     // no telemóvel, o primeiro toque numa aba mostra a personagem no início; o segundo entra na página dela
-    if(toque&&atual==='inicio'&&a.classList.contains('aba')&&a.dataset.pg!==sel){escolhe(a.dataset.pg);return}
-    vai(a.dataset.pg);
+    if(toque&&atual==='inicio'&&a.classList.contains('aba')&&a.dataset.pg!==sel){escolhe(a.dataset.pg);barulho(a.dataset.pg);return}
+    barulho(a.dataset.pg);vai(a.dataset.pg);
   });
   // no início, a personagem só aparece enquanto a sua aba está apontada ou focada, uma de cada vez
   var esps=[].slice.call(document.querySelectorAll('.esp,.cen,.hist'));
@@ -393,7 +409,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
     if(atual==='inicio')marca();
   }
   abas.forEach(function(a){
-    a.addEventListener('pointerenter',function(ev){if(ev.pointerType!=='touch'&&atual==='inicio'&&!ocupado)escolhe(a.dataset.pg)});
+    a.addEventListener('pointerenter',function(ev){if(ev.pointerType!=='touch'&&atual==='inicio'&&!ocupado){escolhe(a.dataset.pg);barulho(a.dataset.pg)}});
     a.addEventListener('focus',function(){if(!toque&&atual==='inicio'&&!ocupado)escolhe(a.dataset.pg)});
   });
   escolhe(sel);
@@ -406,7 +422,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
   function toca(){var k=fila[vez];video.src=k+'/'+k+'.mp4';video.poster=k+'/poster.jpg';qual.textContent=NOMES[k];video.controls=true;var p=video.play();if(p&&p.catch)p.catch(function(){})}
   function abre(alvo,de){
     fila=alvo==='todos'?['zephyr','bazz','lume','breu']:[alvo];vez=0;quem=de;
-    sala.hidden=false;sala.offsetWidth;sala.classList.add('on');toca();fecha.focus();
+    calaSom();sala.hidden=false;sala.offsetWidth;sala.classList.add('on');toca();fecha.focus();
   }
   function sai(){
     if(!sala.classList.contains('on'))return;
