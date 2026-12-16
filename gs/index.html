@@ -132,6 +132,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 .pg-inicio h1{font-size:clamp(3.2rem,min(6.8vw,19vh),10.5rem);letter-spacing:-.015em}
 .pg-inicio h1 span{display:block;white-space:nowrap}
 .pg-inicio h1 span+span{margin-left:.9em}
+.subt{margin:0;font-size:clamp(1.05rem,1.45vw,1.35rem);font-weight:600;line-height:1.3;max-width:min(27rem,52%);text-wrap:balance}
 .cabeca{display:flex;align-items:flex-end;gap:clamp(1rem,2.5vw,2.5rem);max-width:100%}
 .cabeca .selo{position:relative;left:auto;bottom:auto;flex:none;width:clamp(6rem,9vw,8.5rem);margin-bottom:.4rem}
 .conto{max-width:min(27rem,52%);font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;font-weight:500;margin:0}
@@ -189,6 +190,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
  .lg{display:none}
  .liga{white-space:nowrap}
  .acoes .botao{font-size:1rem;padding:.6rem 1.1rem .6rem .9rem}
+ .subt{display:none}
  .conto{max-width:none;order:2;font-size:1.08rem;padding:.8rem 1rem}
  .coluna{display:contents}
  .pg-inicio .acoes{order:3}
@@ -236,18 +238,19 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 })();
 </script>
 <div class="fundo" aria-hidden="true"><i class="bolha b1"></i><i class="bolha b2"></i><i class="bolha b3"></i></div>
-<header class="topo"><a class="casa" href="#" data-pg="inicio" aria-label="Guardiões dos Sonhos, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a><button class="somb" type="button" aria-pressed="true" aria-label="Som dos guardiões ligado"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="on2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></header>
+<header class="topo"><a class="casa" href="#" data-pg="inicio" aria-label="Guardiões dos Sonhos, voltar ao início"><img src="cmyk.webp" alt="" width="420" height="420"><span>GUARDIÕES</span></a><button class="somb" type="button" aria-pressed="true" aria-label="Som dos guardiões"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="on1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="on2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></header>
 <main>
 <section class="painel pg-inicio on" id="pg-inicio" data-pg="inicio" aria-labelledby="t-inicio">
 <div class="cenario" aria-hidden="true"><img class="cen" data-esp="zephyr" src="boa-noite/bg_zephyr.jpg" alt=""><img class="cen" data-esp="bazz" src="boa-noite/bg_bazz.jpg" alt=""><img class="cen" data-esp="lume" src="boa-noite/bg_lume.jpg" alt=""><img class="cen" data-esp="breu" src="boa-noite/bg_breu.jpg" alt=""></div>
 <div class="rolo"><div class="grelha">
 <div class="coluna">
 <div class="cabeca entra" style="--e:0"><h1 class="lettering" id="t-inicio"><span>Guardiões</span><span>dos Sonhos</span></h1>
-<button class="selo" type="button" data-video="escolhido" aria-label="Ver o vídeo do Zephyr"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-inicio" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-inicio" textLength="432">VER O VÍDEO · VER O VÍDEO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button class="selo" type="button" data-video="escolhido" aria-label="Ver a história do Zephyr"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-inicio" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-inicio" textLength="432">VER A HISTÓRIA · VER A HISTÓRIA · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
-<div class="conto entra" style="--e:1" aria-live="polite"><p class="hist" data-esp="zephyr">O Zephyr guarda o vento na barriga. Sopra uma vez, e as nuvens fazem cócegas à lua. Sopra duas, e os papagaios de papel aprendem a dançar. Sopra três, fffff!, e o sonho mau vai parar ao outro lado do mar.</p><p class="hist" data-esp="bazz">O Bazz faz coleção de sonhos. Apanha os que andam despenteados e enrola, enrola, enrola, até virarem berlindes cor-de-rosa. Tem as costas cheias deles! Esta noite guarda lá um só para ti.</p><p class="hist" data-esp="lume">O Lume tem uma estrela a morar na barriga. Quando as antenas fazem trrrr, trrrr, ela acorda e acende-se. O quarto fica dourado como o mel, e o sonho mau, envergonhado, sai em bicos de pés.</p><p class="hist" data-esp="breu">O Breu é feito do bocadinho mais fofo da noite. Abre os braços e o escuro vira um cobertor com cheiro a lua. Lá dentro ninguém te encontra: só os sonhos bons é que têm a chave.</p></div>
+<p class="subt entra" style="--e:1">Quatro amigos que guardam o teu sono a noite inteira.</p>
+<div class="conto entra" style="--e:1" aria-live="polite"><p class="hist" data-esp="zephyr">O Zephyr guarda o vento na barriga. Sopra uma vez, e as nuvens fazem cócegas à lua. Sopra duas, e os papagaios de papel aprendem a dançar. Sopra três… fffff! E o sonho mau vai parar ao outro lado do mar.</p><p class="hist" data-esp="bazz">O Bazz faz coleção de sonhos. Apanha os que andam despenteados e enrola, enrola, enrola, até virarem berlindes cor-de-rosa. Tem as costas cheias deles! Esta noite, guardou um só para ti.</p><p class="hist" data-esp="lume">O Lume tem uma estrela a morar na barriga. Quando as antenas fazem trrrr, trrrr, ela acorda e acende-se. O quarto fica dourado como o mel, e o sonho mau, envergonhado, sai em bicos de pés.</p><p class="hist" data-esp="breu">O Breu é feito do bocadinho mais fofo da noite. Abre os braços e o escuro vira um cobertor com cheiro a lua. Lá dentro, nada de mau entra: só os sonhos bons é que têm a chave.</p></div>
 
-<p class="acoes entra" style="--e:2"><a class="botao" href="boa-noite/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hora de dormir: dizer boa noite</a></p>
+<p class="acoes entra" style="--e:2"><a class="botao" href="boa-noite/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dizer boa noite</a></p>
 </div>
 <a class="espreita" href="#zephyr" data-pg="zephyr" aria-label="Conhecer o Zephyr"><img class="esp esp-zephyr" data-esp="zephyr" src="zephyr/3d.webp" alt="" style="--ar:0.707"><img class="esp esp-bazz" data-esp="bazz" src="bazz/3d.webp" alt="" style="--ar:1.328"><img class="esp esp-lume" data-esp="lume" src="lume/3d.webp" alt="" style="--ar:0.874"><img class="esp esp-breu" data-esp="breu" src="breu/3d.webp" alt="" style="--ar:0.203"><span class="conhece"><span>Conhecer o Zephyr</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></span></a>
 </div></div>
@@ -257,8 +260,8 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 <div class="texto">
 <p class="tinta entra" style="--e:0"><b aria-hidden="true">C</b>Tinta ciano</p>
 <h2 class="lettering entra" id="t-zephyr" style="--e:1">Zephyr</h2>
-<p class="lead entra" style="--e:2">O Zephyr foi criado no laboratório do CMYK. É azul como o céu. Tem uma tromba comprida e antenas às ondas nas costas.</p>
-<p class="entra" style="--e:3">O Zephyr guarda o vento na barriga. Sopra uma vez, e as nuvens fazem cócegas à lua. Sopra duas, e os papagaios de papel aprendem a dançar. Sopra três, fffff!, e o sonho mau vai parar ao outro lado do mar.</p>
+<p class="lead entra" style="--e:2">O Zephyr nasceu no laboratório de cores CMYK. É azul como o céu. Tem uma tromba comprida e antenas aos caracóis.</p>
+<p class="entra" style="--e:3">O Zephyr guarda o vento na barriga. Sopra uma vez, e as nuvens fazem cócegas à lua. Sopra duas, e os papagaios de papel aprendem a dançar. Sopra três… fffff! E o sonho mau vai parar ao outro lado do mar.</p>
 <div class="antes entra" style="--e:4"><h3>Antes de dormir</h3><ol><li>Toca na tromba do Zephyr: um, dois, três. E sopra com ele, devagarinho. Fffff!</li><li>Diz baixinho: «Boa noite, Zephyr!»</li></ol></div>
 <p class="acoes entra" style="--e:5"><a class="botao" href="boa-noite/#zephyr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dizer boa noite ao Zephyr</a><a class="liga" href="zephyr/#3d" aria-label="Ver o Zephyr em 3D e no teu quarto">Ver <span class="lg">o Zephyr </span>em 3D<span class="lg"> e no teu quarto</span></a></p>
 <p class="origem entra" style="--e:6"><b>De onde vem o nome?</b> «Zephyr» vem do grego <i lang="el-Latn">Zéphyros</i>, o vento do oeste. É o nome de uma brisa suave.</p>
@@ -266,7 +269,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 <div class="figura entra" style="--e:2;--ar:0.707">
 <div class="disco"><img src="zephyr/arte.webp" alt="" loading="lazy" decoding="async"></div>
 <img class="boneco" src="zephyr/3d.webp" alt="Zephyr, um dos Guardiões dos Sonhos">
-<button class="selo" type="button" data-video="zephyr" aria-label="Ver o vídeo do Zephyr"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-zephyr" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-zephyr" textLength="432">VER O VÍDEO · VER O VÍDEO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button class="selo" type="button" data-video="zephyr" aria-label="Ver a história do Zephyr"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-zephyr" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-zephyr" textLength="432">VER A HISTÓRIA · VER A HISTÓRIA · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
 </div></div>
 </section>
@@ -275,25 +278,25 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 <div class="texto">
 <p class="tinta entra" style="--e:0"><b aria-hidden="true">M</b>Tinta magenta</p>
 <h2 class="lettering entra" id="t-bazz" style="--e:1">Bazz</h2>
-<p class="lead entra" style="--e:2">O Bazz foi criado no laboratório do CMYK. É magenta como uma concha do mar. Tem bolinhas nas costas.</p>
-<p class="entra" style="--e:3">O Bazz faz coleção de sonhos. Apanha os que andam despenteados e enrola, enrola, enrola, até virarem berlindes cor-de-rosa. Tem as costas cheias deles! Esta noite guarda lá um só para ti.</p>
-<div class="antes entra" style="--e:4"><h3>Antes de dormir</h3><ol><li>Toca em três bolinhas nas costas do Bazz: um, dois, três. Em cada uma, guarda uma coisa boa do teu dia.</li><li>Diz baixinho: «Boa noite, Bazz!»</li></ol></div>
+<p class="lead entra" style="--e:2">O Bazz é magenta como uma concha do mar. Tem as costas cheias de berlindes de sonhos.</p>
+<p class="entra" style="--e:3">O Bazz faz coleção de sonhos. Apanha os que andam despenteados e enrola, enrola, enrola, até virarem berlindes cor-de-rosa. Tem as costas cheias deles! Esta noite, guardou um só para ti.</p>
+<div class="antes entra" style="--e:4"><h3>Antes de dormir</h3><ol><li>Toca em três berlindes do Bazz. Em cada um, guarda uma coisa boa do teu dia.</li><li>Diz baixinho: «Boa noite, Bazz!»</li></ol></div>
 <p class="acoes entra" style="--e:5"><a class="botao" href="boa-noite/#bazz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dizer boa noite ao Bazz</a><a class="liga" href="bazz/#3d" aria-label="Ver o Bazz em 3D e no teu quarto">Ver <span class="lg">o Bazz </span>em 3D<span class="lg"> e no teu quarto</span></a></p>
 <p class="origem entra" style="--e:6"><b>De onde vem o nome?</b> «Bazz» vem de búzio, a concha em espiral onde se ouve o mar.</p>
 </div>
 <div class="figura entra" style="--e:2;--ar:1.328">
 <div class="disco"><img src="bazz/arte.webp" alt="" loading="lazy" decoding="async"></div>
 <img class="boneco" src="bazz/3d.webp" alt="Bazz, um dos Guardiões dos Sonhos">
-<button class="selo" type="button" data-video="bazz" aria-label="Ver o vídeo do Bazz"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-bazz" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-bazz" textLength="432">VER O VÍDEO · VER O VÍDEO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button class="selo" type="button" data-video="bazz" aria-label="Ver a história do Bazz"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-bazz" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-bazz" textLength="432">VER A HISTÓRIA · VER A HISTÓRIA · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
 </div></div>
 </section>
 <section class="painel pg-lume" id="pg-lume" data-pg="lume" style="--cor:#FFC800" aria-labelledby="t-lume" hidden>
 <div class="rolo"><div class="grelha">
 <div class="texto">
-<p class="tinta entra" style="--e:0"><b aria-hidden="true">Y</b>Tinta amarelo</p>
+<p class="tinta entra" style="--e:0"><b aria-hidden="true">Y</b>Tinta amarela</p>
 <h2 class="lettering entra" id="t-lume" style="--e:1">Lume</h2>
-<p class="lead entra" style="--e:2">O Lume foi criado no laboratório do CMYK. É amarelo como uma luzinha. Tem duas antenas muito compridas. Com elas, sente os sonhos a chegar. Mesmo de longe!</p>
+<p class="lead entra" style="--e:2">O Lume é amarelo como uma luzinha. Tem duas antenas muito compridas. Com elas, sente os sonhos a chegar. Mesmo de longe!</p>
 <p class="entra" style="--e:3">O Lume tem uma estrela a morar na barriga. Quando as antenas fazem trrrr, trrrr, ela acorda e acende-se. O quarto fica dourado como o mel, e o sonho mau, envergonhado, sai em bicos de pés.</p>
 <div class="antes entra" style="--e:4"><h3>Antes de dormir</h3><ol><li>Toca nas antenas do Lume: um, dois, três. A luzinha acende!</li><li>Diz baixinho: «Boa noite, Lume!»</li></ol></div>
 <p class="acoes entra" style="--e:5"><a class="botao" href="boa-noite/#lume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dizer boa noite ao Lume</a><a class="liga" href="lume/#3d" aria-label="Ver o Lume em 3D e no teu quarto">Ver <span class="lg">o Lume </span>em 3D<span class="lg"> e no teu quarto</span></a></p>
@@ -302,25 +305,25 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
 <div class="figura entra" style="--e:2;--ar:0.874">
 <div class="disco"><img src="lume/arte.webp" alt="" loading="lazy" decoding="async"></div>
 <img class="boneco" src="lume/3d.webp" alt="Lume, um dos Guardiões dos Sonhos">
-<button class="selo" type="button" data-video="lume" aria-label="Ver o vídeo do Lume"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-lume" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-lume" textLength="432">VER O VÍDEO · VER O VÍDEO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button class="selo" type="button" data-video="lume" aria-label="Ver a história do Lume"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-lume" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-lume" textLength="432">VER A HISTÓRIA · VER A HISTÓRIA · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
 </div></div>
 </section>
 <section class="painel pg-breu" id="pg-breu" data-pg="breu" style="--cor:#141414" aria-labelledby="t-breu" hidden>
 <div class="rolo"><div class="grelha">
 <div class="texto">
-<p class="tinta entra" style="--e:0"><b aria-hidden="true">K</b>Tinta preto</p>
+<p class="tinta entra" style="--e:0"><b aria-hidden="true">K</b>Tinta preta</p>
 <h2 class="lettering entra" id="t-breu" style="--e:1">Breu</h2>
-<p class="lead entra" style="--e:2">O Breu foi criado no laboratório do CMYK. É preto como a noite. É alto, alto, alto, e tem três pontas na cabeça, como uma coroa.</p>
-<p class="entra" style="--e:3">O Breu é feito do bocadinho mais fofo da noite. Abre os braços e o escuro vira um cobertor com cheiro a lua. Lá dentro ninguém te encontra: só os sonhos bons é que têm a chave.</p>
-<div class="antes entra" style="--e:4"><h3>Antes de dormir</h3><ol><li>Toca nas três pontas do Breu: um, dois, três.</li><li>Diz baixinho: «Boa noite, Breu!»</li></ol></div>
+<p class="lead entra" style="--e:2">O Breu é preto como a noite. É alto, alto, alto, e tem três pontas na cabeça, como uma coroa.</p>
+<p class="entra" style="--e:3">O Breu é feito do bocadinho mais fofo da noite. Abre os braços e o escuro vira um cobertor com cheiro a lua. Lá dentro, nada de mau entra: só os sonhos bons é que têm a chave.</p>
+<div class="antes entra" style="--e:4"><h3>Antes de dormir</h3><ol><li>Toca nas três pontas do Breu: um, dois, três. A coroa acende!</li><li>Diz baixinho: «Boa noite, Breu!»</li></ol></div>
 <p class="acoes entra" style="--e:5"><a class="botao" href="boa-noite/#breu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dizer boa noite ao Breu</a><a class="liga" href="breu/#3d" aria-label="Ver o Breu em 3D e no teu quarto">Ver <span class="lg">o Breu </span>em 3D<span class="lg"> e no teu quarto</span></a></p>
 <p class="origem entra" style="--e:6"><b>De onde vem o nome?</b> «Breu» vem do francês <i lang="fr">brai</i>, um alcatrão muito preto. Por isso se diz «escuro como breu».</p>
 </div>
 <div class="figura entra" style="--e:2;--ar:0.203">
 <div class="disco"><img src="breu/arte.webp" alt="" loading="lazy" decoding="async"></div>
 <img class="boneco" src="breu/3d.webp" alt="Breu, um dos Guardiões dos Sonhos">
-<button class="selo" type="button" data-video="breu" aria-label="Ver o vídeo do Breu"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-breu" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-breu" textLength="432">VER O VÍDEO · VER O VÍDEO · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button class="selo" type="button" data-video="breu" aria-label="Ver a história do Breu"><span class="selo-forma" aria-hidden="true"></span><svg class="selo-roda" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r-breu" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text><textPath href="#r-breu" textLength="432">VER A HISTÓRIA · VER A HISTÓRIA · </textPath></text></svg><svg class="selo-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
 </div>
 </div></div>
 </section>
@@ -343,7 +346,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
   window.addEventListener('pointerdown',function(ev){toque=ev.pointerType==='touch'},true);
   var SOM={},mudo=false,ultimo='',quando=0,somb=document.querySelector('.somb');
   try{mudo=localStorage.getItem('gs-som')==='0'}catch(e){}
-  function pintaSom(){somb.setAttribute('aria-pressed',mudo?'false':'true');somb.setAttribute('aria-label',mudo?'Som dos guardiões desligado':'Som dos guardiões ligado')}
+  function pintaSom(){somb.setAttribute('aria-pressed',mudo?'false':'true');somb.setAttribute('aria-label','Som dos guardiões')}
   function calaSom(){Object.keys(SOM).forEach(function(k){SOM[k].pause()})}
   function barulho(k){
     if(mudo||!NOMES[k])return;var agora=Date.now();if(k===ultimo&&agora-quando<1800)return;ultimo=k;quando=agora;
@@ -405,7 +408,7 @@ body[data-pg=inicio] .bolha,.cen:not(.on),.esp:not(.on){animation-play-state:pau
     esps.forEach(function(e){e.classList.toggle('on',e.dataset.esp===k)});
     palco.dataset.pg=k;palco.setAttribute('href','#'+k);palco.setAttribute('aria-label','Conhecer o '+NOMES[k]);
     var cn=palco.querySelector('.conhece span');if(cn)cn.textContent='Conhecer o '+NOMES[k];
-    var sv=document.querySelector('.cabeca .selo');if(sv)sv.setAttribute('aria-label','Ver o vídeo do '+NOMES[k]);
+    var sv=document.querySelector('.cabeca .selo');if(sv)sv.setAttribute('aria-label','Ver a história do '+NOMES[k]);
     if(atual==='inicio')marca();
   }
   abas.forEach(function(a){
